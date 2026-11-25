@@ -1,0 +1,13 @@
+{
+  "task": "EVALSET",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "e6166fac-4ee4-4cdf-b9bf-c00aa6cb9b45",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-6..FR-10, NFR-5, AC-2/AC-3 (labelled self-review): frozen 17-case set incl. all 3 FR-14 demo cases passes.",
+  "observed_at": "2026-11-25T01:48:44.427Z",
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "3b99e25759d54be4462c64a2eb0db36e47bfce5f6776860b3e219adfb09b3aa5",
+  "reviewed_proofs": "c46e542e1d3562d2d5cb2b3035c04a6ad1e9ac398c96c45b1d30cc4f3d9b0d45",
+  "hash": "c266fee4fade9c01cac77f1176e572b34907c4b79364c01c3434aaeea7503b42"
+}

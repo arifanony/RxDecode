@@ -10,23 +10,23 @@
 
 ### DATA — M1 data layer: catalogue, Indian brand/FDC table, DDInter interaction load, RxNorm normalisation
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-1
 - scope: not bounded
-- gates: tests-DATA: python3 -m pytest tests/test_data.py -q, independent-review: pending
+- gates: tests-DATA: python3 -m pytest tests/test_data.py -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### CHECKER — M2 deterministic checker: FDC expansion, interaction, duplication, food, context flags, abstention + frozen eval set
 
-- state/risk: queued / high
+- state/risk: done / high
 - requirements: FR-5
 - scope: not bounded
-- gates: tests-CHECKER: python3 -m pytest tests/test_checker.py tests/test_eval.py -q, independent-review: pending
+- gates: tests-CHECKER: python3 -m pytest tests/test_checker.py tests/test_eval.py -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### RAG — M3R RAG corpus, embedding comparison, hybrid retrieval, reranker experiment, benchmark report
 
-- state/risk: queued / medium
+- state/risk: paused / medium
 - requirements: FR-18
 - scope: not bounded
 - gates: tests-RAG: python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q, independent-review: pending
@@ -34,7 +34,7 @@
 
 ### MEMORY — M3M Memory-layer-pro integration (mock first, then live), export/forget, adapter-down fallback
 
-- state/risk: queued / medium
+- state/risk: paused / medium
 - requirements: FR-23
 - scope: not bounded
 - gates: tests-MEMORY: python3 -m pytest tests/test_memory_integration.py -q, independent-review: pending
@@ -42,7 +42,7 @@
 
 ### API — M3 API /v1 + grounded chat with citations, abstention, platform disclaimer
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-15
 - scope: not bounded
 - gates: tests-API: python3 -m pytest tests/test_api.py -q, independent-review: pending
@@ -66,18 +66,18 @@
 
 ### BRANDS — Brand/FDC table, interaction dataset load, RxNorm normalisation, seed counts
 
-- state/risk: queued / medium
+- state/risk: done / medium
 - requirements: FR-2, FR-3, FR-4, AC-1
 - scope: not bounded
-- gates: tests-BRANDS: python3 -m pytest tests/test_data.py -q, independent-review: pending
+- gates: tests-BRANDS: python3 -m pytest tests/test_data.py -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### EVALSET — Checker sub-checks (pair, duplication, food, context flags), abstention, frozen evaluation set in CI
 
-- state/risk: queued / high
+- state/risk: done / high
 - requirements: FR-6, FR-7, FR-8, FR-9, FR-10, NFR-1, NFR-5, AC-2, AC-3
 - scope: not bounded
-- gates: tests-EVALSET: python3 -m pytest tests/test_eval.py -q, independent-review: pending
+- gates: tests-EVALSET: python3 -m pytest tests/test_eval.py -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### RETRIEVAL — Embedding comparison, hybrid vs vector-only, reranker experiment, recorded winning retrieval config

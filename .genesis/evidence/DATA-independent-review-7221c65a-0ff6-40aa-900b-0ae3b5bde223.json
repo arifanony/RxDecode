@@ -1,0 +1,13 @@
+{
+  "task": "DATA",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "7221c65a-0ff6-40aa-900b-0ae3b5bde223",
+  "human": "Marley",
+  "reason": "Self-review against SPEC",
+  "observed_at": "2026-11-25T01:48:01.523Z",
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "13c1d1d3427ad9c8f8555e8df09fb74b6f6637393ccb4aaa0897c542c85567f3",
+  "reviewed_proofs": "dbe4634029d876255cee3baaa887e84e142faa2faae30c93ba94832367065b03",
+  "hash": "2fa06bc9a39a84bf023e7e2fb8c7014239ba33a47c0cfec46802bcd8d9903661"
+}

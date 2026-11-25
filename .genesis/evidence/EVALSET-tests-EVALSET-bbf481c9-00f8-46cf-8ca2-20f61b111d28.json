@@ -1,0 +1,30 @@
+{
+  "task": "EVALSET",
+  "gate": "tests-EVALSET",
+  "kind": "command",
+  "attempt": "bbf481c9-00f8-46cf-8ca2-20f61b111d28",
+  "command": "python3 -m pytest tests/test_eval.py -q",
+  "started_at": "2026-11-25T01:48:41.849Z",
+  "observed_at": "2026-11-25T01:48:43.529Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "..                                                                       [100%]\n2 passed in 0.14s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "298aaa755d2eeb696602f6ce4c39a316b70bcdfa",
+    "dirty": true
+  },
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "3b99e25759d54be4462c64a2eb0db36e47bfce5f6776860b3e219adfb09b3aa5",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "60c75cba0915b5b0e9ad21ff6251e54e81e289a51bac76dd71cc195b0c9c0bdd"
+}

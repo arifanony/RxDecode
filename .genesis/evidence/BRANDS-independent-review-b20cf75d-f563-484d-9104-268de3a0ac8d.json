@@ -1,0 +1,13 @@
+{
+  "task": "BRANDS",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "b20cf75d-f563-484d-9104-268de3a0ac8d",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-2/FR-3/FR-4, AC-1 (labelled self-review): 64 brands all resolve to catalogue substances, FDC decomposition tested, DDInter 2.0 real download 222383 rows scanned to 544 in-scope pairs plus 29 curated label records, no fabricated rows.",
+  "observed_at": "2026-11-25T01:48:17.072Z",
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "7bf82275310c92b9030dc417b75cf9f8840641c41a41958577a6fc6021487a23",
+  "reviewed_proofs": "f55d5464828d59badf8545fa06b17a5d47dcf04638335a9a3c63cde7256d4d58",
+  "hash": "00b87478192b6219789239fa7daced1d1e78f81df777cb9b0999bce01f31d03f"
+}

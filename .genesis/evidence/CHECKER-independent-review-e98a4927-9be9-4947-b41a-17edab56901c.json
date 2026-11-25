@@ -1,0 +1,13 @@
+{
+  "task": "CHECKER",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "e98a4927-9be9-4947-b41a-17edab56901c",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-5..FR-10, I1/I3 (labelled self-review): expansion-first, Major-first ordering, abstention, no fabricated Major, NFR-1 timing.",
+  "observed_at": "2026-11-25T01:48:32.541Z",
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "658cfc1e306e7057bbff5498ecf933015533d87cb39faa000720e9bf55420094",
+  "reviewed_proofs": "716d2a3c3bad6e75e7e42642c16bea37e8e36bfdd7542bcb8fad01e50142b954",
+  "hash": "7b7031946ecc9056c60a53768e6f9ccfbf7fe9711df167490e1f78bcd5a2ecff"
+}

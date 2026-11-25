@@ -1,0 +1,652 @@
+{
+ "dataset": "rxdecode-catalogue",
+ "version": "0.1.0",
+ "note": "All records review_state=draft (SPEC I4; no PharmD sign-off yet, Q4).",
+ "generics": [
+  {
+   "id": "metformin",
+   "name": "Metformin",
+   "drug_class": "biguanide",
+   "class_label": "Biguanides",
+   "atc": "A10BA02",
+   "rxcui": "6809",
+   "mechanism": "Decreases liver glucose production and intestinal glucose absorption; improves insulin sensitivity.",
+   "handling": {
+    "absorption": "Absorbed from the gut; food delays and slightly reduces absorption.",
+    "metabolism": "Not metabolised; excreted unchanged.",
+    "excretion": "Excreted unchanged in urine by tubular secretion; clearance falls as kidney function falls."
+   },
+   "side_effects": [
+    "nausea",
+    "diarrhoea",
+    "abdominal discomfort",
+    "vitamin B12 deficiency with long use",
+    "lactic acidosis (rare, risk rises in kidney failure)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "glimepiride",
+   "name": "Glimepiride",
+   "drug_class": "sulfonylurea",
+   "class_label": "Sulfonylureas",
+   "atc": "A10BB12",
+   "rxcui": "25789",
+   "mechanism": "Stimulates insulin release from pancreatic beta cells by blocking ATP-sensitive potassium channels.",
+   "handling": {
+    "absorption": "Completely absorbed from the gut; peak in 2-3 hours.",
+    "metabolism": "Metabolised in the liver, mainly by CYP2C9.",
+    "excretion": "Metabolites excreted in urine (~60%) and faeces (~40%)."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "weight gain",
+    "nausea",
+    "dizziness"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "gliclazide",
+   "name": "Gliclazide",
+   "drug_class": "sulfonylurea",
+   "class_label": "Sulfonylureas",
+   "atc": "A10BB09",
+   "rxcui": "4816",
+   "mechanism": "Stimulates insulin release from pancreatic beta cells; modified-release form releases drug over 24 hours.",
+   "handling": {
+    "absorption": "Well absorbed; modified-release tablets peak later and last a full day.",
+    "metabolism": "Extensively metabolised in the liver, mainly by CYP2C9.",
+    "excretion": "Metabolites excreted mainly in urine; inactive metabolites."
+   },
+   "side_effects": [
+    "hypoglycaemia (less frequent than glibenclamide)",
+    "weight gain",
+    "GI upset"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "glipizide",
+   "name": "Glipizide",
+   "drug_class": "sulfonylurea",
+   "class_label": "Sulfonylureas",
+   "atc": "A10BB07",
+   "rxcui": "4821",
+   "mechanism": "Stimulates insulin release from pancreatic beta cells.",
+   "handling": {
+    "absorption": "Rapidly and completely absorbed; food delays absorption slightly.",
+    "metabolism": "Metabolised in the liver, mainly by CYP2C9, to inactive metabolites.",
+    "excretion": "Metabolites excreted mainly in urine."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "weight gain",
+    "nausea"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "glibenclamide",
+   "name": "Glibenclamide (glyburide)",
+   "drug_class": "sulfonylurea",
+   "class_label": "Sulfonylureas",
+   "atc": "A10BB01",
+   "rxcui": "4815",
+   "mechanism": "Stimulates insulin release from pancreatic beta cells; long-acting with active metabolites.",
+   "handling": {
+    "absorption": "Well absorbed from the gut.",
+    "metabolism": "Metabolised in the liver by CYP2C9 to weakly active metabolites.",
+    "excretion": "Metabolites excreted in urine and bile; effect can persist in kidney impairment."
+   },
+   "side_effects": [
+    "hypoglycaemia (prolonged, higher risk in elderly/kidney impairment)",
+    "weight gain"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "sitagliptin",
+   "name": "Sitagliptin",
+   "drug_class": "dpp4_inhibitor",
+   "class_label": "DPP-4 inhibitors",
+   "atc": "A10BH01",
+   "rxcui": "593411",
+   "mechanism": "Blocks DPP-4, raising incretin (GLP-1/GIP) levels so insulin release rises and glucagon falls, glucose-dependently.",
+   "handling": {
+    "absorption": "Rapidly absorbed; peak in 1-4 hours; food has no meaningful effect.",
+    "metabolism": "Largely not metabolised; minor CYP3A4/2C8 contribution.",
+    "excretion": "Excreted mostly unchanged in urine (~87%) by active tubular secretion."
+   },
+   "side_effects": [
+    "nasopharyngitis",
+    "headache",
+    "pancreatitis (rare)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "vildagliptin",
+   "name": "Vildagliptin",
+   "drug_class": "dpp4_inhibitor",
+   "class_label": "DPP-4 inhibitors",
+   "atc": "A10BH02",
+   "rxcui": "596554",
+   "mechanism": "Blocks DPP-4, raising incretin levels and glucose-dependent insulin release.",
+   "handling": {
+    "absorption": "Rapidly absorbed; peak in ~1.7 hours.",
+    "metabolism": "Mainly hydrolysed (not CYP-mediated) to an inactive metabolite.",
+    "excretion": "Metabolite and parent excreted mainly in urine."
+   },
+   "side_effects": [
+    "dizziness",
+    "headache",
+    "peripheral oedema",
+    "liver enzyme rise (monitor LFTs)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "teneligliptin",
+   "name": "Teneligliptin",
+   "drug_class": "dpp4_inhibitor",
+   "class_label": "DPP-4 inhibitors",
+   "atc": "A10BH08",
+   "rxcui": null,
+   "mechanism": "Blocks DPP-4, raising incretin levels; widely used in India and Japan.",
+   "handling": {
+    "absorption": "Absorbed with peak in 1-2 hours.",
+    "metabolism": "Metabolised partly by CYP3A4 and flavin monooxygenase; about a third excreted unchanged.",
+    "excretion": "Excreted in urine and faeces."
+   },
+   "side_effects": [
+    "hypoglycaemia when combined with sulfonylurea",
+    "constipation",
+    "headache"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "linagliptin",
+   "name": "Linagliptin",
+   "drug_class": "dpp4_inhibitor",
+   "class_label": "DPP-4 inhibitors",
+   "atc": "A10BH05",
+   "rxcui": "1100699",
+   "mechanism": "Blocks DPP-4, raising incretin levels; notable for biliary excretion, so no dose change in kidney impairment.",
+   "handling": {
+    "absorption": "Absorbed with peak in ~1.5 hours.",
+    "metabolism": "Minor metabolism via CYP3A4; most drug excreted unchanged.",
+    "excretion": "Excreted mainly via bile/faeces (~85%); only ~5% in urine."
+   },
+   "side_effects": [
+    "nasopharyngitis",
+    "pancreatitis (rare)",
+    "joint pain (rare)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "saxagliptin",
+   "name": "Saxagliptin",
+   "drug_class": "dpp4_inhibitor",
+   "class_label": "DPP-4 inhibitors",
+   "atc": "A10BH03",
+   "rxcui": "857974",
+   "mechanism": "Blocks DPP-4, raising incretin levels and glucose-dependent insulin release.",
+   "handling": {
+    "absorption": "Rapidly absorbed; peak in ~2 hours (active metabolite ~4 hours).",
+    "metabolism": "Metabolised by CYP3A4/5 to an active metabolite (half the potency).",
+    "excretion": "Excreted in urine as parent and metabolite; dose reduced in kidney impairment."
+   },
+   "side_effects": [
+    "upper respiratory infection",
+    "headache",
+    "increased hospitalisation for heart failure seen in one outcomes trial"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "dapagliflozin",
+   "name": "Dapagliflozin",
+   "drug_class": "sglt2_inhibitor",
+   "class_label": "SGLT2 inhibitors",
+   "atc": "A10BK01",
+   "rxcui": "1488564",
+   "mechanism": "Blocks SGLT2 in the kidney so glucose is excreted in urine; also benefits heart failure and kidney disease.",
+   "handling": {
+    "absorption": "Rapidly absorbed; peak in ~2 hours; food effect not clinically relevant.",
+    "metabolism": "Metabolised mainly by UGT1A9 glucuronidation to an inactive metabolite.",
+    "excretion": "Metabolite excreted in urine; parent drug minimally in urine."
+   },
+   "side_effects": [
+    "genital fungal infections",
+    "urinary tract infections",
+    "volume depletion/dizziness",
+    "euglycaemic ketoacidosis (rare)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "empagliflozin",
+   "name": "Empagliflozin",
+   "drug_class": "sglt2_inhibitor",
+   "class_label": "SGLT2 inhibitors",
+   "atc": "A10BK03",
+   "rxcui": "1545653",
+   "mechanism": "Blocks SGLT2 in the kidney so glucose is excreted in urine; proven cardiovascular and kidney benefits.",
+   "handling": {
+    "absorption": "Absorbed with peak in ~1.5 hours.",
+    "metabolism": "Metabolised by glucuronidation (UGT enzymes) to inactive metabolites.",
+    "excretion": "Excreted in urine and faeces, largely unchanged."
+   },
+   "side_effects": [
+    "genital fungal infections",
+    "urinary tract infections",
+    "volume depletion",
+    "euglycaemic ketoacidosis (rare)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "canagliflozin",
+   "name": "Canagliflozin",
+   "drug_class": "sglt2_inhibitor",
+   "class_label": "SGLT2 inhibitors",
+   "atc": "A10BK02",
+   "rxcui": "1373458",
+   "mechanism": "Blocks SGLT2 in the kidney so glucose is excreted in urine; weak SGLT1 effect in the gut.",
+   "handling": {
+    "absorption": "Absorbed with peak in 1-2 hours.",
+    "metabolism": "Metabolised by UGT1A9/UGT2B4 glucuronidation to inactive metabolites.",
+    "excretion": "Excreted in faeces (~42%) and urine (~33%) as metabolites."
+   },
+   "side_effects": [
+    "genital fungal infections",
+    "volume depletion",
+    "increased amputation signal in one trial (CANVAS)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "remogliflozin",
+   "name": "Remogliflozin etabonate",
+   "drug_class": "sglt2_inhibitor",
+   "class_label": "SGLT2 inhibitors",
+   "atc": "A10BK07",
+   "rxcui": null,
+   "mechanism": "Prodrug converted to remogliflozin, which blocks SGLT2 so glucose is excreted in urine; India-market molecule.",
+   "handling": {
+    "absorption": "Prodrug absorbed and converted rapidly; active drug peaks in ~1 hour.",
+    "metabolism": "Metabolised by glucuronidation and CYP pathways.",
+    "excretion": "Excreted mainly in urine as metabolites."
+   },
+   "side_effects": [
+    "urinary tract infections",
+    "genital fungal infections",
+    "hypoglycaemia when combined with sulfonylurea/insulin"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "semaglutide",
+   "name": "Semaglutide",
+   "drug_class": "glp1_ra",
+   "class_label": "GLP-1 receptor agonists",
+   "atc": "A10BJ06",
+   "rxcui": "1991302",
+   "mechanism": "GLP-1 receptor agonist: glucose-dependent insulin release, less glucagon, slower stomach emptying, reduced appetite. Weekly injection or daily tablet.",
+   "handling": {
+    "absorption": "Injection: absorbed over 1-3 days. Oral: absorbed in the stomach, must be taken fasting with a small sip of water.",
+    "metabolism": "Metabolised by proteolytic cleavage and beta-oxidation of the fatty-acid side chain; not one CYP pathway.",
+    "excretion": "Excreted in urine and faeces as metabolites; ~1 week half-life."
+   },
+   "side_effects": [
+    "nausea",
+    "vomiting",
+    "diarrhoea",
+    "delayed stomach emptying",
+    "pancreatitis (rare)",
+    "gallbladder disease"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "liraglutide",
+   "name": "Liraglutide",
+   "drug_class": "glp1_ra",
+   "class_label": "GLP-1 receptor agonists",
+   "atc": "A10BJ02",
+   "rxcui": "475968",
+   "mechanism": "GLP-1 receptor agonist given as a daily injection; glucose-dependent insulin release and appetite reduction.",
+   "handling": {
+    "absorption": "Absorbed slowly after subcutaneous injection; peak in 8-12 hours.",
+    "metabolism": "Degraded by proteolysis like a large protein; no single organ clears it.",
+    "excretion": "Metabolites excreted in urine and faeces; intact drug barely detectable."
+   },
+   "side_effects": [
+    "nausea",
+    "vomiting",
+    "diarrhoea",
+    "pancreatitis (rare)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "dulaglutide",
+   "name": "Dulaglutide",
+   "drug_class": "glp1_ra",
+   "class_label": "GLP-1 receptor agonists",
+   "atc": "A10BJ05",
+   "rxcui": "1551291",
+   "mechanism": "GLP-1 receptor agonist given as a weekly injection; glucose-dependent insulin release and appetite reduction.",
+   "handling": {
+    "absorption": "Absorbed after subcutaneous injection; peak in ~48 hours.",
+    "metabolism": "Degraded by general protein catabolism.",
+    "excretion": "Excreted as degradation products; half-life ~5 days."
+   },
+   "side_effects": [
+    "nausea",
+    "diarrhoea",
+    "vomiting",
+    "decreased appetite"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "tirzepatide",
+   "name": "Tirzepatide",
+   "drug_class": "dual_gip_glp1",
+   "class_label": "Dual GIP/GLP-1 receptor agonists",
+   "atc": "A10BX16",
+   "rxcui": "2601723",
+   "mechanism": "Dual GIP + GLP-1 receptor agonist (modelled separately from pure GLP-1 RAs per SPEC FR-1): strong glucose lowering and weight reduction, weekly injection.",
+   "handling": {
+    "absorption": "Absorbed after subcutaneous injection; peak in 8-72 hours.",
+    "metabolism": "Metabolised by proteolytic cleavage, beta-oxidation of the fatty-diacid moiety, and amide hydrolysis.",
+    "excretion": "Metabolites excreted in urine and faeces; half-life ~5 days."
+   },
+   "side_effects": [
+    "nausea",
+    "diarrhoea",
+    "vomiting",
+    "decreased appetite",
+    "delayed stomach emptying"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "pioglitazone",
+   "name": "Pioglitazone",
+   "drug_class": "thiazolidinedione",
+   "class_label": "Thiazolidinediones",
+   "atc": "A10BG03",
+   "rxcui": "33738",
+   "mechanism": "PPAR-gamma agonist: improves insulin sensitivity in fat and muscle; slow onset over weeks.",
+   "handling": {
+    "absorption": "Absorbed with peak in ~2 hours; food delays slightly.",
+    "metabolism": "Metabolised in the liver by CYP2C8 (major) and CYP3A4 to active metabolites.",
+    "excretion": "Excreted mainly in bile/faeces; metabolites also in urine."
+   },
+   "side_effects": [
+    "weight gain",
+    "fluid retention/oedema",
+    "heart failure worsening",
+    "bone fractures",
+    "bladder cancer signal (avoid in active bladder cancer)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "voglibose",
+   "name": "Voglibose",
+   "drug_class": "alpha_glucosidase_inhibitor",
+   "class_label": "Alpha-glucosidase inhibitors",
+   "atc": "A10BF03",
+   "rxcui": null,
+   "mechanism": "Blocks alpha-glucosidase enzymes in the gut so carbohydrate digestion and glucose rise after meals are slowed; widely used in India.",
+   "handling": {
+    "absorption": "Minimally absorbed \u2014 acts locally in the gut.",
+    "metabolism": "Not significantly metabolised systemically.",
+    "excretion": "Excreted largely unchanged in faeces."
+   },
+   "side_effects": [
+    "flatulence",
+    "abdominal bloating",
+    "diarrhoea"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "acarbose",
+   "name": "Acarbose",
+   "drug_class": "alpha_glucosidase_inhibitor",
+   "class_label": "Alpha-glucosidase inhibitors",
+   "atc": "A10BF01",
+   "rxcui": "16681",
+   "mechanism": "Blocks alpha-glucosidase enzymes in the gut, slowing carbohydrate digestion and post-meal glucose rise.",
+   "handling": {
+    "absorption": "Less than 2% absorbed as active drug; acts locally in the gut.",
+    "metabolism": "Degraded by intestinal enzymes and gut bacteria.",
+    "excretion": "Excreted in faeces; absorbed fraction in urine."
+   },
+   "side_effects": [
+    "flatulence",
+    "diarrhoea",
+    "abdominal pain",
+    "liver enzyme rise (rare)"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "repaglinide",
+   "name": "Repaglinide",
+   "drug_class": "meglitinide",
+   "class_label": "Meglitinides",
+   "atc": "A10BX02",
+   "rxcui": "73044",
+   "mechanism": "Short-acting insulin secretagogue taken before meals; stimulates beta-cell insulin release via potassium channels (different binding site from sulfonylureas).",
+   "handling": {
+    "absorption": "Rapidly absorbed; peak in ~1 hour; short half-life (~1 hour).",
+    "metabolism": "Metabolised in the liver by CYP3A4 and CYP2C8 to inactive metabolites.",
+    "excretion": "Metabolites excreted mainly in bile/faeces (~90%)."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "weight gain",
+    "upper respiratory symptoms"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "nateglinide",
+   "name": "Nateglinide",
+   "drug_class": "meglitinide",
+   "class_label": "Meglitinides",
+   "atc": "A10BX03",
+   "rxcui": "274332",
+   "mechanism": "Short-acting insulin secretagogue taken before meals; fast on/fast off insulin release.",
+   "handling": {
+    "absorption": "Rapidly absorbed; peak within 1 hour.",
+    "metabolism": "Metabolised in the liver, mainly by CYP2C9 (and CYP3A4), to weakly active metabolites.",
+    "excretion": "Metabolites excreted mainly in urine (~83%)."
+   },
+   "side_effects": [
+    "hypoglycaemia (less than sulfonylureas)",
+    "weight gain",
+    "dizziness"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_glargine",
+   "name": "Insulin glargine",
+   "drug_class": "insulin_basal",
+   "class_label": "Insulins \u2014 basal (long-acting)",
+   "atc": "A10AE04",
+   "rxcui": "274783",
+   "mechanism": "Long-acting basal insulin: precipitates at body pH after injection and releases slowly over ~24 hours with no sharp peak.",
+   "handling": {
+    "absorption": "Slow, steady absorption from the injection depot; onset 1-2 hours, duration ~24 hours.",
+    "metabolism": "Partly converted at the injection site and in circulation to active metabolite M1; then degraded like endogenous insulin.",
+    "excretion": "Degraded products cleared by liver and kidney; dose needs fall in kidney failure."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "injection-site reactions",
+    "weight gain"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_degludec",
+   "name": "Insulin degludec",
+   "drug_class": "insulin_basal",
+   "class_label": "Insulins \u2014 basal (long-acting)",
+   "atc": "A10AE06",
+   "rxcui": "1670007",
+   "mechanism": "Ultra-long-acting basal insulin: forms multi-hexamers at the injection site; duration beyond 42 hours, very flat profile.",
+   "handling": {
+    "absorption": "Slow absorption from the depot; steady state in 2-3 days.",
+    "metabolism": "Degraded by proteolysis like endogenous insulin.",
+    "excretion": "Cleared by liver and kidney after degradation."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "injection-site reactions",
+    "weight gain"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_aspart",
+   "name": "Insulin aspart",
+   "drug_class": "insulin_rapid",
+   "class_label": "Insulins \u2014 rapid-acting",
+   "atc": "A10AB05",
+   "rxcui": "51428",
+   "mechanism": "Rapid-acting mealtime insulin: onset 10-20 minutes, peak 1-3 hours, duration 3-5 hours.",
+   "handling": {
+    "absorption": "Absorbed quickly from subcutaneous tissue due to reduced self-association.",
+    "metabolism": "Degraded by proteolysis like endogenous insulin.",
+    "excretion": "Cleared by liver and kidney after degradation."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "injection-site reactions",
+    "weight gain"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_lispro",
+   "name": "Insulin lispro",
+   "drug_class": "insulin_rapid",
+   "class_label": "Insulins \u2014 rapid-acting",
+   "atc": "A10AB04",
+   "rxcui": "86009",
+   "mechanism": "Rapid-acting mealtime insulin: onset ~15 minutes, peak 0.5-1.5 hours, duration 3-5 hours.",
+   "handling": {
+    "absorption": "Absorbed quickly from subcutaneous tissue.",
+    "metabolism": "Degraded by proteolysis like endogenous insulin.",
+    "excretion": "Cleared by liver and kidney after degradation."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "injection-site reactions",
+    "weight gain"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_regular",
+   "name": "Insulin regular (human)",
+   "drug_class": "insulin_short",
+   "class_label": "Insulins \u2014 short-acting",
+   "atc": "A10AB01",
+   "rxcui": "253182",
+   "mechanism": "Short-acting human insulin: onset ~30 minutes, peak 2-4 hours, duration 6-8 hours; also the IV insulin used in hospitals.",
+   "handling": {
+    "absorption": "Absorbed from subcutaneous tissue over ~30 minutes.",
+    "metabolism": "Degraded by proteolysis in liver, kidney and muscle.",
+    "excretion": "Cleared mainly by kidney and liver after degradation."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "weight gain",
+    "hypokalaemia at high doses"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_biphasic_human",
+   "name": "Biphasic human insulin 30/70",
+   "drug_class": "insulin_mixed",
+   "class_label": "Insulins \u2014 premixed",
+   "atc": "A10AD01",
+   "rxcui": null,
+   "mechanism": "Premixed human insulin: 30% regular + 70% NPH \u2014 covers meals and background in one injection, twice daily.",
+   "handling": {
+    "absorption": "Onset ~30 minutes; dual peaks from the two components; duration up to ~24 hours.",
+    "metabolism": "Degraded by proteolysis like endogenous insulin.",
+    "excretion": "Cleared by liver and kidney after degradation."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "weight gain",
+    "injection-site reactions"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "insulin_detemir",
+   "name": "Insulin detemir",
+   "drug_class": "insulin_basal",
+   "class_label": "Insulins \u2014 basal (long-acting)",
+   "atc": "A10AE05",
+   "rxcui": "139825",
+   "mechanism": "Long-acting basal insulin bound to albumin; duration up to 24 hours, often twice daily.",
+   "handling": {
+    "absorption": "Slow absorption; binds albumin in the depot and circulation.",
+    "metabolism": "Degraded by proteolysis after dissociation from albumin.",
+    "excretion": "Cleared by liver and kidney after degradation."
+   },
+   "side_effects": [
+    "hypoglycaemia",
+    "injection-site reactions",
+    "weight gain"
+   ],
+   "source": "openFDA/DailyMed drug label (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  }
+ ]
+}

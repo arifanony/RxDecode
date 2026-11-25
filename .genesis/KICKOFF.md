@@ -4,11 +4,11 @@
 
 - objective: Define the project objective.
 - phase/status: build/active
-- active task: DATA — M1 data layer: catalogue, Indian brand/FDC table, DDInter interaction load, RxNorm normalisation
+- active task: API — M3 API /v1 + grounded chat with citations, abstention, platform disclaimer
 - blocker: none
 - next action: Run the task pre-flight.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: tests-DATA:pending, independent-review:pending
+- gates: tests-API:pending, independent-review:pending
 - recent failures: none
 
 ## Resume
@@ -17,7 +17,8 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: bc79ee8924b97daca48a82953c5362ca57ada61f4420bf14b500f6c7c0c4075a. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: 22f6ef46a3b5b2cf7e439fde5ef0ca50b2fa8d9d13d1712ba60a97cf154b2119. Use --since only after receiving that full packet; kickoff is not the packet.
 - DECISION-7a19eac2: MVP budget: USD 50 cap, allocated to demo reliability, never data
+- KNOWLEDGE-6cee61bc: DDInter 2.0 bulk download works from this VM; RxClass API does not
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

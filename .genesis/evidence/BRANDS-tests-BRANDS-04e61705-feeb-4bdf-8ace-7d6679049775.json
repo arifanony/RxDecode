@@ -1,0 +1,30 @@
+{
+  "task": "BRANDS",
+  "gate": "tests-BRANDS",
+  "kind": "command",
+  "attempt": "04e61705-feeb-4bdf-8ace-7d6679049775",
+  "command": "python3 -m pytest tests/test_data.py -q",
+  "started_at": "2026-11-25T01:48:13.530Z",
+  "observed_at": "2026-11-25T01:48:16.452Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "........                                                                 [100%]\n8 passed in 0.09s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "298aaa755d2eeb696602f6ce4c39a316b70bcdfa",
+    "dirty": true
+  },
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "7bf82275310c92b9030dc417b75cf9f8840641c41a41958577a6fc6021487a23",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "5ae63b31418166acf7a4cded1fb8fb5bc8d49b007823c05884096f1a63018f06"
+}

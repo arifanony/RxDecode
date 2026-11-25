@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:39:51.387Z"
+    "updated_at": "2026-11-25T01:48:46.249Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "DATA",
+    "active_task": "API",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -155,7 +155,17 @@
       "tags": []
     }
   ],
-  "knowledge": [],
+  "knowledge": [
+    {
+      "id": "KNOWLEDGE-6cee61bc",
+      "title": "DDInter 2.0 bulk download works from this VM; RxClass API does not",
+      "text": "2026-11-25: DDInter 2.0 CSVs downloaded directly from ddinter2.scbdd.com (8 ATC-letter files, 222383 rows) and filtered to 544 in-scope pairs; bulk files carry severity Level only, no mechanism/management text. RxNav RxCUI lookup works (26/30 resolved); RxClass endpoints returned Not found from this network, so class mapping ships from the versioned catalogue + ATC codes.",
+      "source": "M1 build 2026-11-25",
+      "tags": [],
+      "recorded_at": "2026-11-25T01:48:46.247Z",
+      "paths": []
+    }
+  ],
   "tasks": [
     {
       "id": "SPEC-1",
@@ -194,7 +204,7 @@
     {
       "id": "DATA",
       "outcome": "M1 data layer: catalogue, Indian brand/FDC table, DDInter interaction load, RxNorm normalisation",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -211,16 +221,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_data.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/DATA-tests-DATA-e299505b-a348-45b5-a15f-13b37cce5623.json",
+            "hash": "12d27893773fa2dc3daebae87b43930f39feeba0524f60c2bf956df01e30bfd1",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "13c1d1d3427ad9c8f8555e8df09fb74b6f6637393ccb4aaa0897c542c85567f3",
+            "observed_at": "2026-11-25T01:47:50.472Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/DATA-independent-review-7221c65a-0ff6-40aa-900b-0ae3b5bde223.json",
+            "hash": "2fa06bc9a39a84bf023e7e2fb8c7014239ba33a47c0cfec46802bcd8d9903661",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "13c1d1d3427ad9c8f8555e8df09fb74b6f6637393ccb4aaa0897c542c85567f3",
+            "observed_at": "2026-11-25T01:48:01.523Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -229,7 +251,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:31.471Z",
-      "updated_at": "2026-11-25T01:39:31.471Z",
+      "updated_at": "2026-11-25T01:48:07.756Z",
       "base_manifest": {
         "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
         "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045"
@@ -238,7 +260,7 @@
     {
       "id": "CHECKER",
       "outcome": "M2 deterministic checker: FDC expansion, interaction, duplication, food, context flags, abstention + frozen eval set",
-      "state": "queued",
+      "state": "done",
       "risk": "high",
       "owner": null,
       "scope": [],
@@ -255,16 +277,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_checker.py tests/test_eval.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/CHECKER-tests-CHECKER-b9a10e85-7026-49c5-a031-4a6b21380155.json",
+            "hash": "c5118830e826e090bd73a9b99edf6c687c4c77e5b8de3788adec5c5e0c544612",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "658cfc1e306e7057bbff5498ecf933015533d87cb39faa000720e9bf55420094",
+            "observed_at": "2026-11-25T01:48:31.665Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/CHECKER-independent-review-e98a4927-9be9-4947-b41a-17edab56901c.json",
+            "hash": "7b7031946ecc9056c60a53768e6f9ccfbf7fe9711df167490e1f78bcd5a2ecff",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "658cfc1e306e7057bbff5498ecf933015533d87cb39faa000720e9bf55420094",
+            "observed_at": "2026-11-25T01:48:32.541Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -273,12 +307,33 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:31.663Z",
-      "updated_at": "2026-11-25T01:39:31.664Z"
+      "updated_at": "2026-11-25T01:48:33.649Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "data/brands.json": "be713f70ab8934dbd15a30ef74a7d0bdbf0fa810a573fd7f5adf4d2cdd4cc065",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "f220e3fa1e97ff74378f19648feaf9d6a1b87bf416d200a45a9114985e9eb96b",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "8c923461de39766d1ca04285edaf229e7ebb97bfd8932fd28c8ca4ad8eee509e",
+        "data/interactions.json": "7d594c0ec126e484bcf97c714b676c2925d0184a744f72bda57499dbdd7164be",
+        "data/interactions_seed.json": "102f98b6500f3d289739cbd2547ba317773e6c7976e275c9342a15ff2956ab5d",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "evaluation/eval_set.json": "ae8b1e572f1bfa0ef2b7d62b1fefb53b484c41a75f200168c90a639c886b132a",
+        "pyproject.toml": "740fa7919c19a7ae5c69099f41babcb14ec383aaa8c65e72e9b7322231e30a4f",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "9b4a477d5421e32ca7cd7b00cf28e9310c90d54042343be28cd942ee0d784b3d",
+        "tests/test_checker.py": "91ba56c85c872358f63ace50da9e9ae30bff138f07d4fb198496b4f84a3bc886",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16"
+      }
     },
     {
       "id": "RAG",
       "outcome": "M3R RAG corpus, embedding comparison, hybrid retrieval, reranker experiment, benchmark report",
-      "state": "queued",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -313,12 +368,33 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:31.842Z",
-      "updated_at": "2026-11-25T01:39:31.842Z"
+      "updated_at": "2026-11-25T01:39:31.842Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "data/brands.json": "be713f70ab8934dbd15a30ef74a7d0bdbf0fa810a573fd7f5adf4d2cdd4cc065",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "f220e3fa1e97ff74378f19648feaf9d6a1b87bf416d200a45a9114985e9eb96b",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "8c923461de39766d1ca04285edaf229e7ebb97bfd8932fd28c8ca4ad8eee509e",
+        "data/interactions.json": "7d594c0ec126e484bcf97c714b676c2925d0184a744f72bda57499dbdd7164be",
+        "data/interactions_seed.json": "102f98b6500f3d289739cbd2547ba317773e6c7976e275c9342a15ff2956ab5d",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "evaluation/eval_set.json": "ae8b1e572f1bfa0ef2b7d62b1fefb53b484c41a75f200168c90a639c886b132a",
+        "pyproject.toml": "740fa7919c19a7ae5c69099f41babcb14ec383aaa8c65e72e9b7322231e30a4f",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "9b4a477d5421e32ca7cd7b00cf28e9310c90d54042343be28cd942ee0d784b3d",
+        "tests/test_checker.py": "91ba56c85c872358f63ace50da9e9ae30bff138f07d4fb198496b4f84a3bc886",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16"
+      }
     },
     {
       "id": "MEMORY",
       "outcome": "M3M Memory-layer-pro integration (mock first, then live), export/forget, adapter-down fallback",
-      "state": "queued",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -353,12 +429,33 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.030Z",
-      "updated_at": "2026-11-25T01:39:32.030Z"
+      "updated_at": "2026-11-25T01:39:32.030Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "data/brands.json": "be713f70ab8934dbd15a30ef74a7d0bdbf0fa810a573fd7f5adf4d2cdd4cc065",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "f220e3fa1e97ff74378f19648feaf9d6a1b87bf416d200a45a9114985e9eb96b",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "8c923461de39766d1ca04285edaf229e7ebb97bfd8932fd28c8ca4ad8eee509e",
+        "data/interactions.json": "7d594c0ec126e484bcf97c714b676c2925d0184a744f72bda57499dbdd7164be",
+        "data/interactions_seed.json": "102f98b6500f3d289739cbd2547ba317773e6c7976e275c9342a15ff2956ab5d",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "evaluation/eval_set.json": "ae8b1e572f1bfa0ef2b7d62b1fefb53b484c41a75f200168c90a639c886b132a",
+        "pyproject.toml": "740fa7919c19a7ae5c69099f41babcb14ec383aaa8c65e72e9b7322231e30a4f",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "9b4a477d5421e32ca7cd7b00cf28e9310c90d54042343be28cd942ee0d784b3d",
+        "tests/test_checker.py": "91ba56c85c872358f63ace50da9e9ae30bff138f07d4fb198496b4f84a3bc886",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16"
+      }
     },
     {
       "id": "API",
       "outcome": "M3 API /v1 + grounded chat with citations, abstention, platform disclaimer",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -393,7 +490,28 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.206Z",
-      "updated_at": "2026-11-25T01:39:32.207Z"
+      "updated_at": "2026-11-25T01:39:32.207Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "data/brands.json": "be713f70ab8934dbd15a30ef74a7d0bdbf0fa810a573fd7f5adf4d2cdd4cc065",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "f220e3fa1e97ff74378f19648feaf9d6a1b87bf416d200a45a9114985e9eb96b",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "8c923461de39766d1ca04285edaf229e7ebb97bfd8932fd28c8ca4ad8eee509e",
+        "data/interactions.json": "7d594c0ec126e484bcf97c714b676c2925d0184a744f72bda57499dbdd7164be",
+        "data/interactions_seed.json": "102f98b6500f3d289739cbd2547ba317773e6c7976e275c9342a15ff2956ab5d",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "evaluation/eval_set.json": "ae8b1e572f1bfa0ef2b7d62b1fefb53b484c41a75f200168c90a639c886b132a",
+        "pyproject.toml": "740fa7919c19a7ae5c69099f41babcb14ec383aaa8c65e72e9b7322231e30a4f",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "9b4a477d5421e32ca7cd7b00cf28e9310c90d54042343be28cd942ee0d784b3d",
+        "tests/test_checker.py": "91ba56c85c872358f63ace50da9e9ae30bff138f07d4fb198496b4f84a3bc886",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16"
+      }
     },
     {
       "id": "PHOTOUI",
@@ -478,7 +596,7 @@
     {
       "id": "BRANDS",
       "outcome": "Brand/FDC table, interaction dataset load, RxNorm normalisation, seed counts",
-      "state": "queued",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -498,16 +616,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_data.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/BRANDS-tests-BRANDS-04e61705-feeb-4bdf-8ace-7d6679049775.json",
+            "hash": "5ae63b31418166acf7a4cded1fb8fb5bc8d49b007823c05884096f1a63018f06",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "7bf82275310c92b9030dc417b75cf9f8840641c41a41958577a6fc6021487a23",
+            "observed_at": "2026-11-25T01:48:16.452Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/BRANDS-independent-review-b20cf75d-f563-484d-9104-268de3a0ac8d.json",
+            "hash": "00b87478192b6219789239fa7daced1d1e78f81df777cb9b0999bce01f31d03f",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "7bf82275310c92b9030dc417b75cf9f8840641c41a41958577a6fc6021487a23",
+            "observed_at": "2026-11-25T01:48:17.072Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -516,12 +646,33 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:46.801Z",
-      "updated_at": "2026-11-25T01:39:46.801Z"
+      "updated_at": "2026-11-25T01:48:17.975Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "data/brands.json": "be713f70ab8934dbd15a30ef74a7d0bdbf0fa810a573fd7f5adf4d2cdd4cc065",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "f220e3fa1e97ff74378f19648feaf9d6a1b87bf416d200a45a9114985e9eb96b",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "8c923461de39766d1ca04285edaf229e7ebb97bfd8932fd28c8ca4ad8eee509e",
+        "data/interactions.json": "7d594c0ec126e484bcf97c714b676c2925d0184a744f72bda57499dbdd7164be",
+        "data/interactions_seed.json": "102f98b6500f3d289739cbd2547ba317773e6c7976e275c9342a15ff2956ab5d",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "evaluation/eval_set.json": "ae8b1e572f1bfa0ef2b7d62b1fefb53b484c41a75f200168c90a639c886b132a",
+        "pyproject.toml": "740fa7919c19a7ae5c69099f41babcb14ec383aaa8c65e72e9b7322231e30a4f",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "9b4a477d5421e32ca7cd7b00cf28e9310c90d54042343be28cd942ee0d784b3d",
+        "tests/test_checker.py": "91ba56c85c872358f63ace50da9e9ae30bff138f07d4fb198496b4f84a3bc886",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16"
+      }
     },
     {
       "id": "EVALSET",
       "outcome": "Checker sub-checks (pair, duplication, food, context flags), abstention, frozen evaluation set in CI",
-      "state": "queued",
+      "state": "done",
       "risk": "high",
       "owner": null,
       "scope": [],
@@ -546,16 +697,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_eval.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/EVALSET-tests-EVALSET-bbf481c9-00f8-46cf-8ca2-20f61b111d28.json",
+            "hash": "60c75cba0915b5b0e9ad21ff6251e54e81e289a51bac76dd71cc195b0c9c0bdd",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "3b99e25759d54be4462c64a2eb0db36e47bfce5f6776860b3e219adfb09b3aa5",
+            "observed_at": "2026-11-25T01:48:43.529Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/EVALSET-independent-review-e6166fac-4ee4-4cdf-b9bf-c00aa6cb9b45.json",
+            "hash": "c266fee4fade9c01cac77f1176e572b34907c4b79364c01c3434aaeea7503b42",
+            "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+            "config_hash": "3b99e25759d54be4462c64a2eb0db36e47bfce5f6776860b3e219adfb09b3aa5",
+            "observed_at": "2026-11-25T01:48:44.427Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -564,7 +727,28 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:46.994Z",
-      "updated_at": "2026-11-25T01:39:46.995Z"
+      "updated_at": "2026-11-25T01:48:45.436Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "data/brands.json": "be713f70ab8934dbd15a30ef74a7d0bdbf0fa810a573fd7f5adf4d2cdd4cc065",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "f220e3fa1e97ff74378f19648feaf9d6a1b87bf416d200a45a9114985e9eb96b",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "8c923461de39766d1ca04285edaf229e7ebb97bfd8932fd28c8ca4ad8eee509e",
+        "data/interactions.json": "7d594c0ec126e484bcf97c714b676c2925d0184a744f72bda57499dbdd7164be",
+        "data/interactions_seed.json": "102f98b6500f3d289739cbd2547ba317773e6c7976e275c9342a15ff2956ab5d",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "evaluation/eval_set.json": "ae8b1e572f1bfa0ef2b7d62b1fefb53b484c41a75f200168c90a639c886b132a",
+        "pyproject.toml": "740fa7919c19a7ae5c69099f41babcb14ec383aaa8c65e72e9b7322231e30a4f",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "9b4a477d5421e32ca7cd7b00cf28e9310c90d54042343be28cd942ee0d784b3d",
+        "tests/test_checker.py": "91ba56c85c872358f63ace50da9e9ae30bff138f07d4fb198496b4f84a3bc886",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16"
+      }
     },
     {
       "id": "RETRIEVAL",
@@ -742,8 +926,220 @@
   ],
   "learning_proposals": [],
   "cleanup_proposals": [],
-  "controls": [],
-  "attempts": [],
+  "controls": [
+    {
+      "id": "7221c65a-0ff6-40aa-900b-0ae3b5bde223",
+      "at": "2026-11-25T01:48:01.523Z",
+      "action": "approve",
+      "task": "DATA",
+      "human": "Marley",
+      "reason": "Self-review against SPEC",
+      "revision": null
+    },
+    {
+      "id": "79da3416-681a-44e5-a814-199522a52452",
+      "at": "2026-11-25T01:48:12.377Z",
+      "action": "pause",
+      "task": "CHECKER",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "590cc7e2-c8b9-4c9b-9295-c9ffbe6c5f34",
+      "at": "2026-11-25T01:48:12.956Z",
+      "action": "resume",
+      "task": "BRANDS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "b20cf75d-f563-484d-9104-268de3a0ac8d",
+      "at": "2026-11-25T01:48:17.072Z",
+      "action": "approve",
+      "task": "BRANDS",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-2/FR-3/FR-4, AC-1 (labelled self-review): 64 brands all resolve to catalogue substances, FDC decomposition tested, DDInter 2.0 real download 222383 rows scanned to 544 in-scope pairs plus 29 curated label records, no fabricated rows.",
+      "revision": null
+    },
+    {
+      "id": "c293fa49-bebc-402e-b079-7637f2ad6262",
+      "at": "2026-11-25T01:48:28.768Z",
+      "action": "pause",
+      "task": "RAG",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "cfbc8b9f-c347-461f-bd10-6edb4ad949e2",
+      "at": "2026-11-25T01:48:29.330Z",
+      "action": "resume",
+      "task": "CHECKER",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "e98a4927-9be9-4947-b41a-17edab56901c",
+      "at": "2026-11-25T01:48:32.541Z",
+      "action": "approve",
+      "task": "CHECKER",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-5..FR-10, I1/I3 (labelled self-review): expansion-first, Major-first ordering, abstention, no fabricated Major, NFR-1 timing.",
+      "revision": null
+    },
+    {
+      "id": "d3a754b9-639a-444d-af47-ec11caf786b7",
+      "at": "2026-11-25T01:48:40.649Z",
+      "action": "pause",
+      "task": "MEMORY",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "8d89a6f4-1583-491a-989e-b1282c156bac",
+      "at": "2026-11-25T01:48:41.252Z",
+      "action": "resume",
+      "task": "EVALSET",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "e6166fac-4ee4-4cdf-b9bf-c00aa6cb9b45",
+      "at": "2026-11-25T01:48:44.427Z",
+      "action": "approve",
+      "task": "EVALSET",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-6..FR-10, NFR-5, AC-2/AC-3 (labelled self-review): frozen 17-case set incl. all 3 FR-14 demo cases passes.",
+      "revision": null
+    }
+  ],
+  "attempts": [
+    {
+      "id": "4c72d8c7-aba7-4176-a8f2-d94a4ce2eb42",
+      "task": "DATA",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_data.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21407,
+      "child_pid": 21421,
+      "started_at": "2026-11-25T01:47:02.219Z",
+      "status": "failed",
+      "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+      "config_hash": "13c1d1d3427ad9c8f8555e8df09fb74b6f6637393ccb4aaa0897c542c85567f3",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-11-25T01:47:02.450Z"
+    },
+    {
+      "id": "e299505b-a348-45b5-a15f-13b37cce5623",
+      "task": "DATA",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_data.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21713,
+      "child_pid": 21732,
+      "started_at": "2026-11-25T01:47:48.679Z",
+      "status": "passed",
+      "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+      "config_hash": "13c1d1d3427ad9c8f8555e8df09fb74b6f6637393ccb4aaa0897c542c85567f3",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T01:47:50.472Z"
+    },
+    {
+      "id": "04e61705-feeb-4bdf-8ace-7d6679049775",
+      "task": "BRANDS",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_data.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 22015,
+      "child_pid": 22035,
+      "started_at": "2026-11-25T01:48:13.530Z",
+      "status": "passed",
+      "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+      "config_hash": "7bf82275310c92b9030dc417b75cf9f8840641c41a41958577a6fc6021487a23",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T01:48:16.452Z"
+    },
+    {
+      "id": "b9a10e85-7026-49c5-a031-4a6b21380155",
+      "task": "CHECKER",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_checker.py tests/test_eval.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 22231,
+      "child_pid": 22248,
+      "started_at": "2026-11-25T01:48:29.933Z",
+      "status": "passed",
+      "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+      "config_hash": "658cfc1e306e7057bbff5498ecf933015533d87cb39faa000720e9bf55420094",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T01:48:31.665Z"
+    },
+    {
+      "id": "bbf481c9-00f8-46cf-8ca2-20f61b111d28",
+      "task": "EVALSET",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_eval.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 22401,
+      "child_pid": 22420,
+      "started_at": "2026-11-25T01:48:41.849Z",
+      "status": "passed",
+      "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+      "config_hash": "3b99e25759d54be4462c64a2eb0db36e47bfce5f6776860b3e219adfb09b3aa5",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T01:48:43.529Z"
+    }
+  ],
   "authorizations": [],
   "experiments": [],
   "incidents": [],

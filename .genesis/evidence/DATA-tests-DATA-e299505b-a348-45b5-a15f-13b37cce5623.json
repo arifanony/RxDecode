@@ -1,0 +1,30 @@
+{
+  "task": "DATA",
+  "gate": "tests-DATA",
+  "kind": "command",
+  "attempt": "e299505b-a348-45b5-a15f-13b37cce5623",
+  "command": "python3 -m pytest tests/test_data.py -q",
+  "started_at": "2026-11-25T01:47:48.679Z",
+  "observed_at": "2026-11-25T01:47:50.472Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "........                                                                 [100%]\n8 passed in 0.06s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "298aaa755d2eeb696602f6ce4c39a316b70bcdfa",
+    "dirty": true
+  },
+  "source_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "before_hash": "7c9af05719d76ccfeb853073d77a61fe48da944e24b2d2b6ba5321cdc65ff5aa",
+  "config_hash": "13c1d1d3427ad9c8f8555e8df09fb74b6f6637393ccb4aaa0897c542c85567f3",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "12d27893773fa2dc3daebae87b43930f39feeba0524f60c2bf956df01e30bfd1"
+}
