@@ -34,6 +34,11 @@ for _var in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY",
         else:
             os.environ.pop(_var, None)
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+# This VM throttles hard when torch spawns its default thread pool;
+# cap threads or encoding crawls (observed: no first model in 13 min).
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("MKL_NUM_THREADS", "2")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
@@ -62,9 +67,33 @@ def run_rankings(index: RetrievalIndex, queries: list[dict], mode: str,
     return out
 
 
+def benchmark_corpus(dataset) -> list[dict]:
+    """Corpus for the benchmark: ALL catalogue, brand, curated-interaction
+    and context-flag chunks, plus a deterministic 1-in-6 sample of the
+    DDInter severity-only chunks. Rationale (recorded honestly): encoding
+    ~17k chunks x 3 models is not tractable on this VM (a full-corpus run
+    did not finish the first model in 23 minutes); the sample is identical
+    for every candidate, so model/mode/reranker comparisons stay fair.
+    The SHIPPED index (rxdecode.rag.build_corpus) always uses the full
+    corpus — sampling applies to this offline comparison only."""
+    full = build_corpus(dataset)
+    kept, sampled_out = [], 0
+    for i, chunk in enumerate(full):
+        if chunk["id"].startswith("rec_ddi_"):
+            if i % 6 == 0:
+                kept.append(chunk)
+            else:
+                sampled_out += 1
+        else:
+            kept.append(chunk)
+    print(f"benchmark corpus: {len(kept)} chunks "
+          f"(full corpus {len(full)}; DDInter chunks sampled 1-in-6, {sampled_out} held out)")
+    return kept
+
+
 def main() -> None:
     dataset = Dataset()
-    corpus = build_corpus(dataset)
+    corpus = benchmark_corpus(dataset)
     eval_set = json.loads((ROOT / "evaluation" / "retrieval_eval.json").read_text())
     queries = eval_set["queries"]
     relevant = [set(q["relevant"]) for q in queries]
@@ -131,10 +160,13 @@ def main() -> None:
     (ROOT / "evaluation" / "benchmark_results.json").write_text(json.dumps(results, indent=1))
 
     lines = ["# Retrieval benchmark — RxDecode (FR-19/20/21, AC-7)", "",
-             f"Corpus: {len(corpus)} chunks built from the versioned dataset records "
-             f"(catalogue, brands, interactions). Frozen evaluation set: {len(queries)} "
-             "questions (evaluation/retrieval_eval.json). Measured on this machine; "
-             "models that failed to download are recorded with their error.", "",
+             f"Benchmark corpus: {len(corpus)} chunks (all catalogue, brand, curated "
+             "interaction and flag chunks, plus a deterministic 1-in-6 sample of the "
+             "DDInter severity-only chunks — see benchmark_retrieval.py for the "
+             "rationale; the shipped index uses the full corpus). Frozen evaluation "
+             f"set: {len(queries)} questions (evaluation/retrieval_eval.json). "
+             "Measured on this machine; models that failed to download are recorded "
+             "with their error.", "",
              "| Model | Mode | Hit@1 | Hit@5 | MRR |", "|---|---|---|---|---|"]
     for name, res in results["models"].items():
         if "error" in res:

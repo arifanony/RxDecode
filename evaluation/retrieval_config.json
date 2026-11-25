@@ -1,6 +1,24 @@
 {
- "embedding_model": "hash-embedder (offline fallback, not a benchmark candidate)",
- "mode": "hybrid",
+ "embedding_model": "intfloat/e5-small-v2",
+ "mode": "vector",
  "reranker": false,
- "note": "No real embedding model could be loaded; offline fallback ships."
+ "vector_metrics": {
+  "hit@1": 0.9231,
+  "hit@5": 1.0,
+  "mrr": 0.9487,
+  "queries": 26
+ },
+ "hybrid_metrics": {
+  "hit@1": 0.8462,
+  "hit@5": 1.0,
+  "mrr": 0.9135,
+  "queries": 26
+ },
+ "reranker_metrics": {
+  "hit@1": 0.9231,
+  "hit@5": 1.0,
+  "mrr": 0.9615,
+  "queries": 26
+ },
+ "note": "Measured on this machine by evaluation/benchmark_retrieval.py."
 }

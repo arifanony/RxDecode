@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T02:11:21.429Z"
+    "updated_at": "2026-11-25T02:58:56.518Z"
   },
   "policy": {
     "ponytail": "full",
@@ -183,6 +183,16 @@
       "status": "accepted",
       "source": "chat 2026-11-25",
       "recorded_at": "2026-11-25T01:58:59.745Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-7649ab61",
+      "title": "Retrieval config ships: e5-small-v2 vector-only, no hybrid, no reranker",
+      "text": "Measured 2026-11-25 on this VM, frozen 26-question set, benchmark corpus 3321 chunks (full corpus 17160; DDInter chunks sampled 1-in-6 deterministically for tractability - a full-corpus run did not finish the first model in 23 min). e5-small-v2 vector: Hit@1 0.9231, Hit@5 1.0, MRR 0.9487. Hybrid (FTS5 BM25 + RRF) REJECTED: MRR 0.9135, Hit@1 0.8462 - both worse than vector-only. Cross-encoder ms-marco-MiniLM-L-6-v2 reranker REJECTED: MRR improved to 0.9615 but Hit@1 flat at 0.9231, failing the pre-registered bar (Hit@1 AND MRR improve). bge-small-en-v1.5 failed to load (incomplete HF cache, no weights file); all-MiniLM-L6-v2 not cached and Hub download hangs through the proxy - both recorded in the report. Shipped config: evaluation/retrieval_config.json.",
+      "status": "accepted",
+      "source": "evaluation/benchmark_retrieval.py 2026-11-25",
+      "recorded_at": "2026-11-25T02:58:56.503Z",
       "paths": [],
       "tags": []
     }
