@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:59:14.204Z"
+    "updated_at": "2026-11-25T01:59:21.025Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,11 +23,11 @@
     }
   },
   "lifecycle": {
-    "phase": "specification",
+    "phase": "build",
     "status": "active",
-    "active_task": "SPEC-1",
+    "active_task": "DEMO",
     "blocker": null,
-    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+    "next_action": "Run the task pre-flight."
   },
   "commands": {},
   "workflow": {
@@ -78,17 +78,22 @@
       ]
     },
     "plan_check": {
-      "at": "2026-11-25T01:58:51.374Z",
-      "source_hash": "0e3d810cf3556b78fad5c1744c34c64c7e1effb0cb898241c0d1084088d5060c"
+      "at": "2026-11-25T01:59:19.973Z",
+      "source_hash": "9c36d6b4ec808e63b3d9b8a5b83124be78a9140f0518c5117ce3b2d849fdf8d0"
     },
-    "plan_approval": null
+    "plan_approval": {
+      "human": "Arif",
+      "reason": "Plan updated for broad-universe scope per owner correction 2026-11-25",
+      "at": "2026-11-25T01:59:20.574Z",
+      "source_hash": "9c36d6b4ec808e63b3d9b8a5b83124be78a9140f0518c5117ce3b2d849fdf8d0"
+    }
   },
   "artifacts": [
     {
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "checked",
+      "status": "approved",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -130,7 +135,12 @@
         "NFR-5"
       ],
       "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
-      "approval": null
+      "approval": {
+        "human": "Arif",
+        "reason": "Owner scope correction 2026-11-25: not diabetes-only; checker covers ~90% most-used medicines across diseases incl neuro (FR-25), deep explanations diabetes first",
+        "at": "2026-11-25T01:59:18.517Z",
+        "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355"
+      }
     }
   ],
   "assumptions": [],
@@ -192,7 +202,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -205,8 +215,13 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null,
+          "status": "pass",
+          "evidence": {
+            "human": "Arif",
+            "reason": "Owner scope correction 2026-11-25: not diabetes-only; checker covers ~90% most-used medicines across diseases incl neuro (FR-25), deep explanations diabetes first",
+            "source_hash": "e2b310de02b94f387bb9835b68f887dc16f5d981100bb9779665bd89a951d9cf",
+            "observed_at": "2026-11-25T01:59:18.517Z"
+          },
           "kind": "review"
         }
       ],
@@ -216,7 +231,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T01:59:14.204Z"
+      "updated_at": "2026-11-25T01:59:18.517Z"
     },
     {
       "id": "DATA",
@@ -620,7 +635,7 @@
     {
       "id": "DEMO",
       "outcome": "M5 Compose stack, AC-1..AC-8 verification, investor demo cases frozen",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -655,7 +670,48 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.562Z",
-      "updated_at": "2026-11-25T01:39:32.563Z"
+      "updated_at": "2026-11-25T01:39:32.563Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "e60fea8d2c0e342166b4a13efc56c9f2858d0295c77d756687856f9f24bf20b0",
+        "data/README.md": "13ce755d8f09facfa65014e81e6898a11ab012bb4bfba5566a6c9610ce4540ae",
+        "data/brands.json": "15f30c1fcd2ba8a876a916b7575c44daf5eb64df58eafe44d249ca0e55a0f351",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "10c4ed6d2829ad6e174c6419f1f7ecc61015d8d94d94cc3e34791841a8efb946",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "ac871b049fa907d836f5de778c5cbb2b4ba55fe041ade61604674730f4a1de07",
+        "data/interactions_seed.json": "01706d7c3fc460b84fc5f77faaa2762d47939193c48d0d5fecc2855693b0c41c",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "2a69dc8815d8bb0b6ba015e5cec3dc2033defff852f99ef5fb53cbd4fa827ed9",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "e673c0f99347ff38ad0f19a952e1ed2e317bd0b71a92c27a39dc839c8ae5164c",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "3ca358c338e8cce3d515d7c4f8f6311776841014c3d7b08a2c18c45079fe7a71",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "be8c56770de302ea1bbcfd08ed1c3108106500cecdb894c7f12d7e19b64a65c6",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5dfd2655a32d2e5e37ded1137bf95559f640f0c241f352b237b86443d09a0874",
+        "tests/test_checker.py": "381cf254b1f51e942019e2e3b3c5f1796d18aae873372ddac0f32ce6be90dc3f",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "BRANDS",
@@ -986,6 +1042,47 @@
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.704Z",
       "updated_at": "2026-11-25T01:39:47.704Z"
+    },
+    {
+      "id": "UNIVERSE",
+      "outcome": "Broad checkable universe: top-used generics across major disease areas (incl neuro tablets) with class + interaction/duplication coverage, brands for top sellers",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-25",
+        "FR-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-UNIVERSE",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_data.py tests/test_checker.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:59:19.467Z",
+      "updated_at": "2026-11-25T01:59:19.468Z"
     }
   ],
   "learning_proposals": [],
@@ -1264,13 +1361,13 @@
     }
   },
   "checkpoint": {
-    "at": "2026-11-25T01:39:51.360Z",
+    "at": "2026-11-25T01:59:20.984Z",
     "revision": {
-      "commit": "f2e5d3953d1bcbc692da59a492e3d3eb774456e8",
+      "commit": "e85759aded3c9f9289069c503e5e956d5bc14c02",
       "dirty": true,
-      "source_hash": "f826b0ce02a8cad72e80ad59432a5baba5a93c19b2f958190da248497120720c"
+      "source_hash": "e2b310de02b94f387bb9835b68f887dc16f5d981100bb9779665bd89a951d9cf"
     },
-    "active_task": "DATA",
+    "active_task": "DEMO",
     "next_action": "Run the task pre-flight."
   },
   "legacy": null
