@@ -18,9 +18,9 @@ def test_major_first_ordering():
 
 
 def test_abstention_for_unknown_medicine():
-    r = check(DS, ["Paracetamol"])
-    assert r["unresolved"] == ["Paracetamol"]
-    assert r["abstentions"] and "Paracetamol" in r["abstentions"][0]
+    r = check(DS, ["Artemether"])
+    assert r["unresolved"] == ["Artemether"]
+    assert r["abstentions"] and "Artemether" in r["abstentions"][0]
     assert r["interactions"] == [] and r["duplications"] == []
 
 

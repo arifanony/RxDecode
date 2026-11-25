@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 rag = ["sentence-transformers>=2.7"]
-test = ["pytest>=8.0"]
+test = ["pytest>=8.0", "redis>=5.0"]  # redis: import-time dep of Memory-layer-pro's mock backend
 
 [tool.setuptools.packages.find]
 where = ["src"]

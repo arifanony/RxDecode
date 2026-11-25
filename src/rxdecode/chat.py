@@ -1,0 +1,132 @@
+"""Grounded chat (M3, FR-16/FR-22) — Clinivault pattern.
+
+The model may only explain records the deterministic layers return.
+With a Gemini key (environment only) the records are passed as the
+sole context with a cite-or-abstain instruction; without a key, a
+deterministic extractive composer builds the answer from the same
+records, so the demo works keyless (FR-14). Abstention (FR-10) is a
+successful outcome. The disclaimer is appended by the platform (I5),
+never by the model.
+"""
+from __future__ import annotations
+
+import os
+import re
+
+from .checker import check as run_check
+from .data import DISCLAIMER, Dataset
+from .rag import RetrievalIndex, load_config, tokens
+
+ABSTAIN = ("I don't have a record for that in the RxDecode Type 2 Diabetes "
+           "dataset, so I can't answer from a cited source. This explorer "
+           "covers diabetes medicines only (FR-10).")
+
+
+def _relevant_chunks(index: RetrievalIndex, question: str, top_k: int = 4) -> list[dict]:
+    cfg = load_config()
+    mode = cfg.get("mode", "hybrid")
+    hits = index.search(question, mode=mode, top_k=top_k)
+    q_tokens = {t for t in tokens(question) if len(t) > 2}
+    kept = []
+    for h in hits:
+        overlap = q_tokens & set(tokens(h["text"]))
+        # A chunk is evidence only if it shares real content with the
+        # question (keeps the extractive path honest without a model).
+        if overlap:
+            kept.append(h)
+    return kept
+
+
+def _extractive_answer(question: str, chunks: list[dict],
+                       resolved: dict | None, dataset: Dataset) -> str:
+    parts: list[str] = []
+    if resolved is not None:
+        rec = resolved["record"]
+        if resolved["kind"] == "generic" and not rec.get("context_drug"):
+            h = rec["handling"]
+            parts.append(
+                f"{rec['name']} is a {rec['class_label']} medicine. {rec['mechanism']} "
+                f"How the body handles it — absorption: {h['absorption']} "
+                f"Metabolism: {h['metabolism']} Excretion: {h['excretion']} "
+                f"Common side effects: {', '.join(rec['side_effects'])}.")
+        elif resolved["kind"] == "brand":
+            comp = ", ".join(
+                f"{dataset.substance(c['generic'])['name']} {c['strength']}"
+                for c in rec["components"])
+            parts.append(f"{rec['brand']} ({rec.get('company', '')}) contains {comp}.")
+    seen = {resolved["record"]["id"]} if resolved else set()
+    for h in chunks:
+        if h["record_id"] in seen:
+            continue
+        seen.add(h["record_id"])
+        parts.append(h["text"])
+    return "\n\n".join(parts)
+
+
+def _gemini_answer(question: str, context_records: list[dict]) -> str | None:
+    """Gemini 2.5 Flash grounded generation; None on any failure."""
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not key:
+        return None
+    try:
+        import httpx
+        context = "\n".join(
+            f"[{r['record_id']}] {r['text']} (source: {r['source']})"
+            for r in context_records)
+        prompt = (
+            "You are RxDecode, an information explorer for qualified health "
+            "professionals. Answer ONLY from the records below. Cite record "
+            "ids like [gen_metformin] for every clinical claim. If the records "
+            "do not answer the question, reply with exactly: ABSTAIN\n\n"
+            f"Records:\n{context}\n\nQuestion: {question}")
+        r = httpx.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            "gemini-2.5-flash:generateContent",
+            params={"key": key},
+            json={"contents": [{"parts": [{"text": prompt}]}]},
+            timeout=30.0, trust_env=False)
+        r.raise_for_status()
+        text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        return None if text == "ABSTAIN" else text
+    except Exception:
+        return None
+
+
+def ask(dataset: Dataset, index: RetrievalIndex, question: str) -> dict:
+    """Answer a free-text question from records, or abstain (FR-10/16)."""
+    # Resolve a medicine mentioned in the question, if any.
+    resolved = None
+    words = re.findall(r"[A-Za-z][A-Za-z0-9\- ]{2,40}", question)
+    for span in sorted({w.strip() for w in words}, key=len, reverse=True):
+        hit = dataset.resolve(span)
+        if hit is not None:
+            resolved = hit
+            break
+    chunks = _relevant_chunks(index, question)
+    if resolved is None and not chunks:
+        return {"answer": ABSTAIN, "abstained": True, "citations": [],
+                "disclaimer": DISCLAIMER, "mode": "abstain"}
+    records = chunks
+    gemini = _gemini_answer(question, records)
+    if gemini is not None:
+        answer, mode = gemini, "gemini-grounded"
+    else:
+        answer = _extractive_answer(question, chunks, resolved, dataset)
+        mode = "extractive-keyless"
+    citations = [{"record_id": h["record_id"], "source": h["source"]} for h in chunks]
+    if resolved is not None:
+        rec = resolved["record"]
+        citations.insert(0, {"record_id": rec["id"], "source": rec["source"]})
+    return {"answer": answer, "abstained": False, "citations": citations,
+            "disclaimer": DISCLAIMER, "mode": mode}
+
+
+def check_against_memory(dataset: Dataset, memory, user_id: str,
+                         new_medicine: str, context: list[str] | None = None) -> dict:
+    """FR-23: check a new medicine against the remembered list (I1:
+    the remembered list is re-expanded and re-checked deterministically)."""
+    recalled = memory.recall_medicine_list(user_id)
+    names = list(recalled["medicines"]) + [new_medicine]
+    report = run_check(dataset, names, context=context)
+    return {"memory": recalled, "new_medicine": new_medicine, "report": report,
+            "disclaimer": DISCLAIMER}

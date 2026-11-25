@@ -1,0 +1,87 @@
+"""Photo identification (FR-12) — pluggable, confirmation-first.
+
+Paths:
+  - OCR text supplied (keyless): the text is matched against the brand
+    table; candidates are returned for user confirmation.
+  - Image bytes + Gemini key: Gemini vision extracts the printed brand
+    name, which is then matched the same way.
+  - Image bytes without a key: returns "needs OCR text or typed name" —
+    never a silent guess (FR-12).
+A candidate is only ever a candidate: /v1/check runs only after the
+user confirms a selection (enforced by the API shape — identify and
+check are separate calls).
+"""
+from __future__ import annotations
+
+import base64
+import os
+import re
+
+from .data import Dataset
+
+
+def candidates_from_text(dataset: Dataset, text: str, limit: int = 5) -> list[dict]:
+    """Match OCR/typed text against brands and generics."""
+    found: dict[str, dict] = {}
+    for span in re.findall(r"[A-Za-z][A-Za-z0-9\-\. ]{1,40}", text or ""):
+        hit = dataset.resolve(span.strip())
+        if hit is not None:
+            rec = hit["record"]
+            found[rec["id"]] = {
+                "kind": hit["kind"], "id": rec["id"],
+                "name": rec.get("brand") or rec.get("name"),
+                "matched_text": span.strip(),
+                "needs_confirmation": True,
+            }
+    # Also direct substring scan for brand names inside longer OCR text.
+    lowered = (text or "").lower()
+    for b in dataset.brands.values():
+        if b["brand"].lower() in lowered:
+            found[b["id"]] = {"kind": "brand", "id": b["id"], "name": b["brand"],
+                              "matched_text": b["brand"], "needs_confirmation": True}
+    return list(found.values())[:limit]
+
+
+def _gemini_extract_text(image_bytes: bytes, media_type: str) -> str | None:
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not key:
+        return None
+    try:
+        import httpx
+        payload = {"contents": [{"parts": [
+            {"text": "Read the medicine brand name and strength printed on this "
+                     "strip or box. Reply with only the printed text you can read."},
+            {"inline_data": {"mime_type": media_type,
+                             "data": base64.b64encode(image_bytes).decode()}},
+        ]}]}
+        r = httpx.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            "gemini-2.5-flash:generateContent",
+            params={"key": key}, json=payload, timeout=30.0, trust_env=False)
+        r.raise_for_status()
+        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    except Exception:
+        return None
+
+
+def identify(dataset: Dataset, *, ocr_text: str | None = None,
+             image_bytes: bytes | None = None,
+             media_type: str = "image/jpeg") -> dict:
+    """FR-12 entry point. Returns candidates; never a confirmed match."""
+    if ocr_text:
+        cands = candidates_from_text(dataset, ocr_text)
+        return {"candidates": cands, "source": "ocr_text",
+                "message": "Confirm a candidate before any check runs (FR-12)."
+                if cands else "No brand matched that text — retake the photo or type the name."}
+    if image_bytes:
+        text = _gemini_extract_text(image_bytes, media_type)
+        if text is None:
+            return {"candidates": [], "source": "image",
+                    "message": "No vision key configured: supply OCR text or type the "
+                               "medicine name instead. No guess was made (FR-12)."}
+        cands = candidates_from_text(dataset, text)
+        return {"candidates": cands, "source": "gemini_vision", "extracted_text": text,
+                "message": "Confirm a candidate before any check runs (FR-12)."
+                if cands else "The name read from the photo matched no brand — retake or type it."}
+    return {"candidates": [], "source": "none",
+            "message": "Provide a photo, OCR text, or a typed medicine name."}

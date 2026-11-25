@@ -29,6 +29,8 @@ ALIASES = {
     "insulin human": "insulin_regular",
     "insulin, human": "insulin_regular",
     "remogliflozin etabonate": "remogliflozin",
+    "acetaminophen": "paracetamol",
+    "thyroxine": "levothyroxine",
 }
 
 

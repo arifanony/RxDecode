@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:53:39.338Z"
+    "updated_at": "2026-11-25T01:55:08.227Z"
   },
   "policy": {
     "ponytail": "full",
@@ -161,6 +161,16 @@
       "status": "accepted",
       "source": "chat 2026-11-25",
       "recorded_at": "2026-11-25T01:53:39.275Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-2bc94dcf",
+      "title": "MVP coverage = T2D generics + top co-medications (~90% of a real T2D medicine list)",
+      "text": "Owner direction 2026-11-25: context_drugs expanded 19 to 52 (amlodipine, statins, aspirin/clopidogrel, PPIs, levothyroxine, NSAIDs, common antibiotics, gabapentinoids, supplements, more beta-blockers/diuretics); brands 64 to 89 (Amlokind, Ecosprin incl. AV FDC, Pan/Pantocid, Thyronorm, Telma AM/H, Ultracet, Combiflam...); DDInter re-filtered across the combined set: 544 to 1390 pairs, 1425 interaction records total; 6 curated co-med label records added (aspirin-ibuprofen, levothyroxine-calcium/iron, ACEi/ARB-spironolactone, NSAID-sulfonylurea); frozen eval set 17 to 21 cases incl. telmisartan+ramipril, aspirin+ibuprofen, levothyroxine+calcium, metformin+levothyroxine (real DDInter Moderate). Coverage definition written to data/README.md. Abstention example changed to artemether since paracetamol is now in scope.",
+      "status": "accepted",
+      "source": "owner direction 2026-11-25",
+      "recorded_at": "2026-11-25T01:55:08.226Z",
       "paths": [],
       "tags": []
     }

@@ -1,1 +1,316 @@
-{"cases":[{"context":[],"expect":{"duplications_same_generic":["glimepiride"],"min_interactions":0},"id":"demo1_fdc_plus_standalone_su","inputs":["Glycomet-GP 1","Amaryl 2mg"],"note":"FR-14 demo case 1: FDC + standalone sulfonylurea duplicates glimepiride."},{"context":[],"expect":{"duplications_same_class":["sitagliptin","vildagliptin"],"duplications_same_generic":["metformin"]},"id":"demo2_two_dpp4_fdcs","inputs":["Janumet 50/1000","Galvus Met 50/1000"],"note":"FR-14 demo case 2: two DPP-4 FDCs duplicate both the class and metformin."},{"context":[],"expect":{"interaction_ids":["cur_bb_su"]},"id":"demo3_beta_blocker_masking","inputs":["Glycomet-GP 1","Betaloc 50"],"note":"FR-14 demo case 3 / FR-9: beta-blocker masks sulfonylurea hypoglycaemia warnings."},{"context":[],"expect":{"interaction_ids":["cur_rep_gem"],"severities":["Major"]},"id":"repaglinide_gemfibrozil_major","inputs":["Eurepa 1","Gemfibrozil"],"note":"Label-level Major pair (CYP2C8)."},{"context":[],"expect":{"interaction_ids":["cur_sglt2_loop"]},"id":"sglt2_loop_diuretic","inputs":["Forxiga 10","Lasix 40"],"note":"FR-9: SGLT2 + loop diuretic volume depletion."},{"context":[],"expect":{"duplication_types":["same_pathway"],"interaction_ids":["cur_ace_arb"]},"id":"ace_arb_dual_blockade","inputs":["Envas 5","Telma 40"],"note":"ACEi + ARB: named pathway duplication plus Major interaction."},{"context":[],"expect":{"duplication_types":["same_pathway"]},"id":"su_plus_meglitinide","inputs":["Amaryl 1mg","Eurepa 1"],"note":"FR-7(c) named pair."},{"context":[],"expect":{"duplication_types":["same_pathway"]},"id":"dpp4_plus_glp1","inputs":["Januvia 100","Ozempic"],"note":"FR-7(c) named pair."},{"context":["renal_impairment","iodinated_contrast"],"expect":{"flag_ids":["flag_met_renal","flag_met_contrast"]},"id":"metformin_context_flags","inputs":["Glycomet"],"note":"FR-9 context flags."},{"context":[],"expect":{"interaction_ids":["cur_steroid_any"]},"id":"steroid_raises_glucose","inputs":["Glycomet","Prednisolone"],"note":"FR-9: corticosteroid opposes diabetes therapy."},{"context":[],"expect":{"abstains":["Paracetamol"]},"id":"abstention_out_of_scope","inputs":["Paracetamol"],"note":"FR-10: unknown medicine abstains, never guesses."},{"context":[],"expect":{"no_major_interactions":true},"id":"legit_combo_no_major","inputs":["Glycomet","Trajenta 5"],"note":"Metformin + linagliptin is a standard combination: no Major finding may be fabricated."},{"context":[],"expect":{"duplications_same_generic":["insulin_glargine"]},"id":"two_glargine_brands","inputs":["Lantus","Basalog"],"note":"Same insulin under two brands (FR-7a)."},{"context":[],"expect":{"duplications_same_class":["insulin_glargine","insulin_degludec"]},"id":"two_basal_insulins","inputs":["Lantus","Tresiba"],"note":"Two different basal insulins duplicate (FR-7b per profile)."},{"context":[],"expect":{"no_duplication_classes":["insulin_basal","insulin_rapid"]},"id":"basal_bolus_legit","inputs":["Lantus","NovoRapid"],"note":"Basal + rapid insulin is a legitimate regimen: no duplication flag."},{"context":[],"expect":{"food_ids":["cur_su_alc"]},"id":"su_alcohol_food","inputs":["Amaryl 1mg"],"note":"FR-8: alcohol record returned for a sulfonylurea."},{"context":[],"expect":{"interaction_ids":["cur_pio_gem"]},"id":"pioglitazone_gemfibrozil","inputs":["Pioz 15","Gemfibrozil"],"note":"CYP2C8 pair, Moderate."}],"dataset":"rxdecode-frozen-eval","note":"Frozen checker evaluation set (NFR-5, AC-2, AC-3). Expected results are derived from the dataset records and SPEC rules, verified by tests/test_eval.py.","version":"0.1.0"}
+{
+ "cases": [
+  {
+   "context": [],
+   "expect": {
+    "duplications_same_generic": [
+     "glimepiride"
+    ],
+    "min_interactions": 0
+   },
+   "id": "demo1_fdc_plus_standalone_su",
+   "inputs": [
+    "Glycomet-GP 1",
+    "Amaryl 2mg"
+   ],
+   "note": "FR-14 demo case 1: FDC + standalone sulfonylurea duplicates glimepiride."
+  },
+  {
+   "context": [],
+   "expect": {
+    "duplications_same_class": [
+     "sitagliptin",
+     "vildagliptin"
+    ],
+    "duplications_same_generic": [
+     "metformin"
+    ]
+   },
+   "id": "demo2_two_dpp4_fdcs",
+   "inputs": [
+    "Janumet 50/1000",
+    "Galvus Met 50/1000"
+   ],
+   "note": "FR-14 demo case 2: two DPP-4 FDCs duplicate both the class and metformin."
+  },
+  {
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_bb_su"
+    ]
+   },
+   "id": "demo3_beta_blocker_masking",
+   "inputs": [
+    "Glycomet-GP 1",
+    "Betaloc 50"
+   ],
+   "note": "FR-14 demo case 3 / FR-9: beta-blocker masks sulfonylurea hypoglycaemia warnings."
+  },
+  {
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_rep_gem"
+    ],
+    "severities": [
+     "Major"
+    ]
+   },
+   "id": "repaglinide_gemfibrozil_major",
+   "inputs": [
+    "Eurepa 1",
+    "Gemfibrozil"
+   ],
+   "note": "Label-level Major pair (CYP2C8)."
+  },
+  {
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_sglt2_loop"
+    ]
+   },
+   "id": "sglt2_loop_diuretic",
+   "inputs": [
+    "Forxiga 10",
+    "Lasix 40"
+   ],
+   "note": "FR-9: SGLT2 + loop diuretic volume depletion."
+  },
+  {
+   "context": [],
+   "expect": {
+    "duplication_types": [
+     "same_pathway"
+    ],
+    "interaction_ids": [
+     "cur_ace_arb"
+    ]
+   },
+   "id": "ace_arb_dual_blockade",
+   "inputs": [
+    "Envas 5",
+    "Telma 40"
+   ],
+   "note": "ACEi + ARB: named pathway duplication plus Major interaction."
+  },
+  {
+   "context": [],
+   "expect": {
+    "duplication_types": [
+     "same_pathway"
+    ]
+   },
+   "id": "su_plus_meglitinide",
+   "inputs": [
+    "Amaryl 1mg",
+    "Eurepa 1"
+   ],
+   "note": "FR-7(c) named pair."
+  },
+  {
+   "context": [],
+   "expect": {
+    "duplication_types": [
+     "same_pathway"
+    ]
+   },
+   "id": "dpp4_plus_glp1",
+   "inputs": [
+    "Januvia 100",
+    "Ozempic"
+   ],
+   "note": "FR-7(c) named pair."
+  },
+  {
+   "context": [
+    "renal_impairment",
+    "iodinated_contrast"
+   ],
+   "expect": {
+    "flag_ids": [
+     "flag_met_renal",
+     "flag_met_contrast"
+    ]
+   },
+   "id": "metformin_context_flags",
+   "inputs": [
+    "Glycomet"
+   ],
+   "note": "FR-9 context flags."
+  },
+  {
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_steroid_any"
+    ]
+   },
+   "id": "steroid_raises_glucose",
+   "inputs": [
+    "Glycomet",
+    "Prednisolone"
+   ],
+   "note": "FR-9: corticosteroid opposes diabetes therapy."
+  },
+  {
+   "context": [],
+   "expect": {
+    "abstains": [
+     "Artemether"
+    ]
+   },
+   "id": "abstention_out_of_scope",
+   "inputs": [
+    "Artemether"
+   ],
+   "note": "FR-10: a malaria medicine is outside the dataset and abstains, never guesses."
+  },
+  {
+   "context": [],
+   "expect": {
+    "no_major_interactions": true
+   },
+   "id": "legit_combo_no_major",
+   "inputs": [
+    "Glycomet",
+    "Trajenta 5"
+   ],
+   "note": "Metformin + linagliptin is a standard combination: no Major finding may be fabricated."
+  },
+  {
+   "context": [],
+   "expect": {
+    "duplications_same_generic": [
+     "insulin_glargine"
+    ]
+   },
+   "id": "two_glargine_brands",
+   "inputs": [
+    "Lantus",
+    "Basalog"
+   ],
+   "note": "Same insulin under two brands (FR-7a)."
+  },
+  {
+   "context": [],
+   "expect": {
+    "duplications_same_class": [
+     "insulin_glargine",
+     "insulin_degludec"
+    ]
+   },
+   "id": "two_basal_insulins",
+   "inputs": [
+    "Lantus",
+    "Tresiba"
+   ],
+   "note": "Two different basal insulins duplicate (FR-7b per profile)."
+  },
+  {
+   "context": [],
+   "expect": {
+    "no_duplication_classes": [
+     "insulin_basal",
+     "insulin_rapid"
+    ]
+   },
+   "id": "basal_bolus_legit",
+   "inputs": [
+    "Lantus",
+    "NovoRapid"
+   ],
+   "note": "Basal + rapid insulin is a legitimate regimen: no duplication flag."
+  },
+  {
+   "context": [],
+   "expect": {
+    "food_ids": [
+     "cur_su_alc"
+    ]
+   },
+   "id": "su_alcohol_food",
+   "inputs": [
+    "Amaryl 1mg"
+   ],
+   "note": "FR-8: alcohol record returned for a sulfonylurea."
+  },
+  {
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_pio_gem"
+    ]
+   },
+   "id": "pioglitazone_gemfibrozil",
+   "inputs": [
+    "Pioz 15",
+    "Gemfibrozil"
+   ],
+   "note": "CYP2C8 pair, Moderate."
+  },
+  {
+   "id": "comeds_telmisartan_ramipril",
+   "inputs": [
+    "Telma 40",
+    "Cardace 5"
+   ],
+   "context": [],
+   "expect": {
+    "duplication_types": [
+     "same_pathway"
+    ],
+    "interaction_ids": [
+     "cur_ace_arb"
+    ]
+   },
+   "note": "Co-med addendum: ARB + ACE inhibitor dual blockade (class-level curated record + FR-7c)."
+  },
+  {
+   "id": "comeds_aspirin_ibuprofen",
+   "inputs": [
+    "Ecosprin 75",
+    "Ibuprofen"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_asp_ibu"
+    ]
+   },
+   "note": "Co-med addendum: ibuprofen interferes with low-dose aspirin (label record)."
+  },
+  {
+   "id": "comeds_levothyroxine_calcium",
+   "inputs": [
+    "Thyronorm 50",
+    "Calcium carbonate"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_levo_cal"
+    ]
+   },
+   "note": "Co-med addendum: calcium reduces levothyroxine absorption (label record)."
+  },
+  {
+   "id": "comeds_metformin_levothyroxine_ddinter",
+   "inputs": [
+    "Glycomet",
+    "Thyronorm 50"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "ddi_metformin_levothyroxine"
+    ]
+   },
+   "note": "Co-med addendum: pair supported by a real DDInter 2.0 record (Moderate) across the combined set."
+  }
+ ],
+ "dataset": "rxdecode-frozen-eval",
+ "note": "Frozen checker evaluation set (NFR-5, AC-2, AC-3). Expected results are derived from the dataset records and SPEC rules, verified by tests/test_eval.py.",
+ "version": "0.1.0"
+}

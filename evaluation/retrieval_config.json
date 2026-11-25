@@ -1,0 +1,6 @@
+{
+ "embedding_model": "hash-embedder (offline fallback, not a benchmark candidate)",
+ "mode": "hybrid",
+ "reranker": false,
+ "note": "No real embedding model could be loaded; offline fallback ships."
+}
