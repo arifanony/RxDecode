@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T03:01:08.112Z"
+    "updated_at": "2026-11-25T03:18:47.205Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,18 +23,18 @@
     }
   },
   "lifecycle": {
-    "phase": "verify",
-    "status": "ready",
-    "active_task": null,
+    "phase": "specification",
+    "status": "active",
+    "active_task": "SPEC-1",
     "blocker": null,
-    "next_action": "Review completed work and choose the next bounded outcome."
+    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
   },
   "commands": {},
   "workflow": {
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T03:00:19.346Z",
+      "at": "2026-11-25T03:18:47.167Z",
       "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
       "requirements": [
         "AC-1",
@@ -81,19 +81,14 @@
       "at": "2026-11-25T01:59:19.973Z",
       "source_hash": "9c36d6b4ec808e63b3d9b8a5b83124be78a9140f0518c5117ce3b2d849fdf8d0"
     },
-    "plan_approval": {
-      "human": "Arif",
-      "reason": "Re-approval after reset.",
-      "at": "2026-11-25T03:00:21.946Z",
-      "source_hash": "9c36d6b4ec808e63b3d9b8a5b83124be78a9140f0518c5117ce3b2d849fdf8d0"
-    }
+    "plan_approval": null
   },
   "artifacts": [
     {
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "approved",
+      "status": "checked",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -135,12 +130,7 @@
         "NFR-5"
       ],
       "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
-      "approval": {
-        "human": "Arif",
-        "reason": "Re-approval after Genesis approval reset on task completion.",
-        "at": "2026-11-25T03:00:20.618Z",
-        "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355"
-      }
+      "approval": null
     }
   ],
   "assumptions": [],
@@ -240,7 +230,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "done",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -253,13 +243,8 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pass",
-          "evidence": {
-            "human": "Arif",
-            "reason": "Re-approval after Genesis approval reset on task completion.",
-            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
-            "observed_at": "2026-11-25T03:00:20.618Z"
-          },
+          "status": "pending",
+          "evidence": null,
           "kind": "review"
         }
       ],
@@ -269,7 +254,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T03:00:20.618Z"
+      "updated_at": "2026-11-25T03:18:47.205Z"
     },
     {
       "id": "DATA",
@@ -2190,14 +2175,14 @@
     }
   },
   "checkpoint": {
-    "at": "2026-11-25T01:59:20.984Z",
+    "at": "2026-11-25T03:01:09.684Z",
     "revision": {
-      "commit": "e85759aded3c9f9289069c503e5e956d5bc14c02",
-      "dirty": true,
-      "source_hash": "e2b310de02b94f387bb9835b68f887dc16f5d981100bb9779665bd89a951d9cf"
+      "commit": "b879f2f9907a99d38516211f7162b58c50cebf51",
+      "dirty": false,
+      "source_hash": "fa2a826c1d5d74d30ec71d780346f250e9897fae5daf8125bd1695b212c94d1b"
     },
-    "active_task": "DEMO",
-    "next_action": "Run the task pre-flight."
+    "active_task": null,
+    "next_action": "Review completed work and choose the next bounded outcome."
   },
   "legacy": null
 }

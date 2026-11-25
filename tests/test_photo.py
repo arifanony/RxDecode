@@ -42,3 +42,25 @@ def test_identify_endpoint():
     r = client.post("/v1/identify", json={"ocr_text": "Tenglyn 20 strip"}).json()
     assert r["candidates"] and r["candidates"][0]["id"] == "tenglyn_20"
     assert r["disclaimer"]
+
+
+def test_image_vision_failure_is_reported_not_mislabelled(monkeypatch):
+    """Regression (2026-11-25): a failed Gemini call must not be reported
+    as 'no key configured'; and the key must go in the x-goog-api-key
+    header, not a ?key= query param."""
+    import rxdecode.photo as photo
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    seen = {}
+    class FakeResp:
+        status_code = 402
+        text = '{"error": {"message": "prepayment credits are depleted"}}'
+    def fake_post(url, headers=None, json=None, timeout=None):
+        seen["headers"] = headers
+        seen["url"] = url
+        return FakeResp()
+    monkeypatch.setattr("httpx.post", fake_post)
+    out = identify(DS, image_bytes=b"\xff\xd8\xff fake jpeg")
+    assert out["candidates"] == []
+    assert "402" in out["message"] and "No vision key" not in out["message"]
+    assert seen["headers"] == {"x-goog-api-key": "test-key"}
+    assert "key=" not in seen["url"]

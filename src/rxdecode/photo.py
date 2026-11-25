@@ -45,25 +45,34 @@ def candidates_from_text(dataset: Dataset, text: str, limit: int = 5) -> list[di
 
 
 def _gemini_extract_text(image_bytes: bytes, media_type: str) -> str | None:
+    """Vision OCR via Gemini. Returns None only when no key is configured;
+    raises RuntimeError with Google's message when the call itself fails,
+    so a billing/rate failure is never misreported as 'no key'."""
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not key:
         return None
-    try:
-        import httpx
-        payload = {"contents": [{"parts": [
-            {"text": "Read the medicine brand name and strength printed on this "
-                     "strip or box. Reply with only the printed text you can read."},
-            {"inline_data": {"mime_type": media_type,
-                             "data": base64.b64encode(image_bytes).decode()}},
-        ]}]}
-        r = httpx.post(
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            "gemini-2.5-flash:generateContent",
-            params={"key": key}, json=payload, timeout=30.0, trust_env=False)
-        r.raise_for_status()
-        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    except Exception:
-        return None
+    # The connector's credential surrogate is only honoured in the
+    # x-goog-api-key header (registered placement); a ?key= query param
+    # is rejected. Also strip bracketed IPv6 entries from NO_PROXY,
+    # which httpx chokes on in this sandbox (Clinivault lesson).
+    for var in ("NO_PROXY", "no_proxy"):
+        v = os.environ.get(var, "")
+        os.environ[var] = ",".join(p for p in v.split(",") if "[" not in p)
+    import httpx
+    payload = {"contents": [{"parts": [
+        {"text": "Read the medicine brand name and strength printed on this "
+                 "strip or box. Reply with only the printed text you can read."},
+        {"inline_data": {"mime_type": media_type,
+                         "data": base64.b64encode(image_bytes).decode()}},
+    ]}]}
+    r = httpx.post(
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        "gemini-2.5-flash:generateContent",
+        headers={"x-goog-api-key": key}, json=payload, timeout=60.0)
+    if r.status_code != 200:
+        raise RuntimeError(f"Gemini vision failed ({r.status_code}): "
+                           f"{r.text[:200]}")
+    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
 def identify(dataset: Dataset, *, ocr_text: str | None = None,
@@ -76,7 +85,11 @@ def identify(dataset: Dataset, *, ocr_text: str | None = None,
                 "message": "Confirm a candidate before any check runs (FR-12)."
                 if cands else "No brand matched that text — retake the photo or type the name."}
     if image_bytes:
-        text = _gemini_extract_text(image_bytes, media_type)
+        try:
+            text = _gemini_extract_text(image_bytes, media_type)
+        except RuntimeError as exc:
+            return {"candidates": [], "source": "image",
+                    "message": f"Vision read failed: {exc} No guess was made (FR-12)."}
         if text is None:
             return {"candidates": [], "source": "image",
                     "message": "No vision key configured: supply OCR text or type the "

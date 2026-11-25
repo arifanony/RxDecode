@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "drug-explorer",
-  "revision": "e85759aded3c9f9289069c503e5e956d5bc14c02",
-  "sourceHash": "80b5cee19040a1fa492096d7fb264ea1a486d857de0a77e4602afe8ce5606e43",
+  "revision": "b879f2f9907a99d38516211f7162b58c50cebf51",
+  "sourceHash": "c4e23ce653edea155163ebda3c89d8e42b2c2505f4ac0562c02bf624c709631a",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -27,7 +27,17 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "cc4b600f7c8d7ed54cfb319614cbf1e61495561d3ec3bb11a4fdf936f71fd125"
+      "contentHash": "ee008ec0ed4ea2a0834ce67ac60e04a025095506b7cc2eeb0703993da1234308"
+    },
+    {
+      "id": "file:data/build_universe.py",
+      "type": "file",
+      "label": "data/build_universe.py",
+      "path": "data/build_universe.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "92c3ce5a8921565c77cb03cfd8f3c542719e100d8a4e21b6d74671666181de26"
     },
     {
       "id": "file:evaluation/benchmark_retrieval.py",
@@ -37,7 +47,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "1bbe44b9904ee92c0ac43e53eecd728a83b5e2102c53bc3779b793e89cd71fc8"
+      "contentHash": "ea65fef91fd6a898574d5b546029cd7748b412d6be8567791a8c7172a969d136"
     },
     {
       "id": "file:scripts/seed.py",
@@ -47,7 +57,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "7b1242cb87208dc39aa97e4ec7832d94a62453f5857c506dc0642182c6c51ceb"
+      "contentHash": "b5d3cf27341e3d90557b092722de10a87e2ec3b1c71bd7ba44bcb01ad08a773f"
     },
     {
       "id": "file:src/rxdecode/__init__.py",
@@ -77,7 +87,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "9506443d58f51c084702afec6fe61ee6903390a1632d33f09d356a7f766a892c"
+      "contentHash": "84b746c7eb9699ea7ef1cce9baafeb3e40825e96f29f1d60aff6af6edf2ef660"
     },
     {
       "id": "file:src/rxdecode/checker.py",
@@ -87,7 +97,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "e889052fdf1af358a9bee53066376a42a4fd26255cba4db0bc6e3fb65f32d511"
+      "contentHash": "4bd32fc33c7d23fb9de1f29ff714b75cef2e76924fc87418ee6d1bdf284f3799"
     },
     {
       "id": "file:src/rxdecode/data.py",
@@ -97,7 +107,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "89390b313bca1359cb49b9ab04081aff6ceac653ba8d75be39283eb080668ab1"
+      "contentHash": "d7bb3de8d0040c65008a7686c4ca25bfb8ad7a48eec15411a5b177e9943bb70c"
     },
     {
       "id": "file:src/rxdecode/memory_client.py",
@@ -137,7 +147,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "bbbbef54457dcffec9534fff05501fb401a07c3b774518f86cf9e68a6cb5d8b2"
+      "contentHash": "5898874c43b2871e89bbbf084099818aa5b2a43089be967bfa12e507fdc10692"
     },
     {
       "id": "file:tests/test_checker.py",
@@ -147,7 +157,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "bceae07edd59dccc8b1c5e219e7f7d50b133bfcb0fea62ce58666f6760eafe12"
+      "contentHash": "df959dc7773525a514693f2a09b37b84c92acabe99340c7f3ff5a40eda928111"
     },
     {
       "id": "file:tests/test_data.py",
@@ -157,7 +167,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "d0038895d68a871637eb18d586e457722b3b1f92638e7a98b84c94ad37d4e609"
+      "contentHash": "6e8e049b9c9e219f2354be389c1e694f920575057a6687e101959ff9c1b2b5f3"
     },
     {
       "id": "file:tests/test_eval.py",
@@ -519,7 +529,7 @@
       "name": "main",
       "label": "main",
       "path": "data/build_interactions.py",
-      "line": 49,
+      "line": 54,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
@@ -537,13 +547,61 @@
       "contentHash": "1d4a07b9b6da5c227d9253b4895029fb235ea1859f370770bd3276c9e54eb292"
     },
     {
+      "id": "symbol:data/build_universe.py#function:ddinter_index",
+      "type": "symbol",
+      "kind": "function",
+      "name": "ddinter_index",
+      "label": "ddinter_index",
+      "path": "data/build_universe.py",
+      "line": 120,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "9c683c53ffe227364c4eb46d1c99e81cf3998a6820bb73ff9e638f0a7eb5902e"
+    },
+    {
+      "id": "symbol:data/build_universe.py#function:main",
+      "type": "symbol",
+      "kind": "function",
+      "name": "main",
+      "label": "main",
+      "path": "data/build_universe.py",
+      "line": 131,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
+    },
+    {
+      "id": "symbol:data/build_universe.py#function:slug",
+      "type": "symbol",
+      "kind": "function",
+      "name": "slug",
+      "label": "slug",
+      "path": "data/build_universe.py",
+      "line": 116,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "a104f912caf5cd520245f247980b2cf64adde3efe67b814f5a3d41ba49b46edf"
+    },
+    {
+      "id": "symbol:evaluation/benchmark_retrieval.py#function:benchmark_corpus",
+      "type": "symbol",
+      "kind": "function",
+      "name": "benchmark_corpus",
+      "label": "benchmark_corpus",
+      "path": "evaluation/benchmark_retrieval.py",
+      "line": 70,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "0fc84d131f61665a6b523dba110a7b5abf728bb9e23eeea6b18462b6ea02911e"
+    },
+    {
       "id": "symbol:evaluation/benchmark_retrieval.py#function:main",
       "type": "symbol",
       "kind": "function",
       "name": "main",
       "label": "main",
       "path": "evaluation/benchmark_retrieval.py",
-      "line": 65,
+      "line": 94,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
@@ -555,7 +613,7 @@
       "name": "run_rankings",
       "label": "run_rankings",
       "path": "evaluation/benchmark_retrieval.py",
-      "line": 51,
+      "line": 56,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "e516e4d59be27b59eb79a028669626864c6779045873148f0c36e4287155bfde"
@@ -903,7 +961,7 @@
       "name": "_entity_tokens",
       "label": "_entity_tokens",
       "path": "src/rxdecode/chat.py",
-      "line": 95,
+      "line": 96,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "6d7091b3718f64e20bfd9453a42e5f77141187c2b920d649cb417a351dab9b0d"
@@ -915,7 +973,7 @@
       "name": "_extractive_answer",
       "label": "_extractive_answer",
       "path": "src/rxdecode/chat.py",
-      "line": 40,
+      "line": 41,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "bd1f71316ffce06a8481e925daae06abba4a0fce5afeb4ba83a853ab3f5c61a9"
@@ -927,7 +985,7 @@
       "name": "_gemini_answer",
       "label": "_gemini_answer",
       "path": "src/rxdecode/chat.py",
-      "line": 66,
+      "line": 67,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "d09fd9580aa82e1835b5b27da15447f5918959c9e20cab296dd64b9f035ad11b"
@@ -939,7 +997,7 @@
       "name": "_relevant_chunks",
       "label": "_relevant_chunks",
       "path": "src/rxdecode/chat.py",
-      "line": 25,
+      "line": 26,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "922f60be1cc93ed8e249b8d5f20a4300f58cbd0666c234fad132fecc3a4dd3b3"
@@ -951,7 +1009,7 @@
       "name": "_resolve_in_question",
       "label": "_resolve_in_question",
       "path": "src/rxdecode/chat.py",
-      "line": 110,
+      "line": 111,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "661f45ec546830cab7d384c156816aef3a57f841defa6a0e5ab2221c99423912"
@@ -963,7 +1021,7 @@
       "name": "ask",
       "label": "ask",
       "path": "src/rxdecode/chat.py",
-      "line": 124,
+      "line": 125,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "c5ecab8b19d70cc434ef8584b16536c12f790a8581086875df9e534fb7def8b0"
@@ -975,7 +1033,7 @@
       "name": "check_against_memory",
       "label": "check_against_memory",
       "path": "src/rxdecode/chat.py",
-      "line": 152,
+      "line": 153,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "4ee73cad608d2480b85b4f66a4e17f50d26d162161aca05b38efc7d00d5812d0"
@@ -1023,7 +1081,7 @@
       "name": "RxNormNormaliser",
       "label": "RxNormNormaliser",
       "path": "src/rxdecode/data.py",
-      "line": 121,
+      "line": 155,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "415bca749f43c727ca41516296f7639b05914ab73a4d1be4e30bcd87c4d27ff0"
@@ -1059,7 +1117,7 @@
       "name": "Dataset.counts",
       "label": "Dataset.counts",
       "path": "src/rxdecode/data.py",
-      "line": 112,
+      "line": 145,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "c9126f6ad408a48a6260bb7563bb8703c9ebdf5a5ded556a84cf70c572d2ff58"
@@ -1071,7 +1129,7 @@
       "name": "Dataset.expand",
       "label": "Dataset.expand",
       "path": "src/rxdecode/data.py",
-      "line": 106,
+      "line": 139,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "bac7e0e99097db08ae22f5f4458a319b1b0e65c817214a9c432ca3b93805948a"
@@ -1083,10 +1141,22 @@
       "name": "Dataset.groups_of",
       "label": "Dataset.groups_of",
       "path": "src/rxdecode/data.py",
-      "line": 51,
+      "line": 84,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "ef6fa46492b3586842753d3bcbcb4d8d66e21f2c95b49a0db5c597c3fe65753b"
+    },
+    {
+      "id": "symbol:src/rxdecode/data.py#function:Dataset.pair_candidates",
+      "type": "symbol",
+      "kind": "function",
+      "name": "Dataset.pair_candidates",
+      "label": "Dataset.pair_candidates",
+      "path": "src/rxdecode/data.py",
+      "line": 71,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "35a051e3d6df59d068b861d50d0a2cfe1216781d4811064449e865815c31ed75"
     },
     {
       "id": "symbol:src/rxdecode/data.py#function:Dataset.resolve",
@@ -1095,7 +1165,7 @@
       "name": "Dataset.resolve",
       "label": "Dataset.resolve",
       "path": "src/rxdecode/data.py",
-      "line": 64,
+      "line": 97,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "8fa0fcf89429c04d6db56fcf2cc168cf8ee3d3fe7461ce3db10f46f2693d019d"
@@ -1107,7 +1177,7 @@
       "name": "Dataset.search",
       "label": "Dataset.search",
       "path": "src/rxdecode/data.py",
-      "line": 93,
+      "line": 126,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "e0d25bcb4676dbfe314cb901346fe2439b337db145fc06f58630f423e5d3b69d"
@@ -1119,7 +1189,7 @@
       "name": "Dataset.substance",
       "label": "Dataset.substance",
       "path": "src/rxdecode/data.py",
-      "line": 48,
+      "line": 81,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "0903d1d8ecf37857df5de0504617e770fdc4f48c8390205754b56b81d590925c"
@@ -1131,7 +1201,7 @@
       "name": "get_dataset",
       "label": "get_dataset",
       "path": "src/rxdecode/data.py",
-      "line": 173,
+      "line": 207,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "0ac6b07195976152a85a657d6eb6a7e3fb9d0e21579be29c4ac84707b090ff6e"
@@ -1143,7 +1213,7 @@
       "name": "RxNormNormaliser.__init__",
       "label": "RxNormNormaliser.__init__",
       "path": "src/rxdecode/data.py",
-      "line": 129,
+      "line": 163,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "cebfef0d292d7052f16adac98e25c14325789a864a0f365d9acb510126dc89f7"
@@ -1155,7 +1225,7 @@
       "name": "RxNormNormaliser.class_for",
       "label": "RxNormNormaliser.class_for",
       "path": "src/rxdecode/data.py",
-      "line": 159,
+      "line": 193,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "556ba5f7495dbc3fa1ac71d0de3e8c8a1e6b0c1c32815a7a1b5f6bb702af3e8d"
@@ -1167,7 +1237,7 @@
       "name": "RxNormNormaliser.rxcui_for",
       "label": "RxNormNormaliser.rxcui_for",
       "path": "src/rxdecode/data.py",
-      "line": 136,
+      "line": 170,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f2529a2ee56842a7e419661b103a3ded3c49242406e7fbcf4f1710f1796c3ee4"
@@ -1809,6 +1879,18 @@
       "contentHash": "1f1d130ff6cbdfe74d9f547e4efe1799edfd167e3e03378c60947bbc3ecf436d"
     },
     {
+      "id": "symbol:tests/test_data.py#function:test_broad_checkable_universe_fr25",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_broad_checkable_universe_fr25",
+      "label": "test_broad_checkable_universe_fr25",
+      "path": "tests/test_data.py",
+      "line": 84,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "0acd1338f3fbe6e98a66ae94fec93732407c8f1365ae923cb1a48a9d2425b1c7"
+    },
+    {
       "id": "symbol:tests/test_data.py#function:test_catalogue_counts_and_classes",
       "type": "symbol",
       "kind": "function",
@@ -1827,7 +1909,7 @@
       "name": "test_data_files_exist",
       "label": "test_data_files_exist",
       "path": "tests/test_data.py",
-      "line": 84,
+      "line": 108,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f6acde43be162b2c561dd422dc6e2e96cfee62c7117a05d37bec40aa5f0269a5"
@@ -1855,6 +1937,18 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "ce6095a7705c85ad7ba21a151d7efe624e440b32392855bd90f367dc756f90e0"
+    },
+    {
+      "id": "symbol:tests/test_data.py#function:test_record_depth_marked",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_record_depth_marked",
+      "label": "test_record_depth_marked",
+      "path": "tests/test_data.py",
+      "line": 100,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "c80c2e2828d3bb01081e7fee65623e69719cb813877f246b1a0e96b458eb7eb7"
     },
     {
       "id": "symbol:tests/test_data.py#function:test_rxcui_resolved_from_rxnav_cache",
@@ -2154,6 +2248,45 @@
     },
     {
       "type": "calls",
+      "source": "symbol:data/build_universe.py#function:main",
+      "target": "symbol:data/build_universe.py#function:ddinter_index",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:data/build_universe.py#function:main",
+      "target": "symbol:data/build_universe.py#function:slug",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:evaluation/benchmark_retrieval.py#function:benchmark_corpus",
+      "target": "symbol:src/rxdecode/rag.py#function:build_corpus",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/rxdecode/rag.py#function:build_corpus"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:evaluation/benchmark_retrieval.py#function:main",
+      "target": "symbol:evaluation/benchmark_retrieval.py#function:benchmark_corpus",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:evaluation/benchmark_retrieval.py#function:main",
       "target": "symbol:evaluation/benchmark_retrieval.py#function:run_rankings",
       "tier": "proven",
@@ -2224,18 +2357,6 @@
     {
       "type": "calls",
       "source": "symbol:evaluation/benchmark_retrieval.py#function:main",
-      "target": "symbol:src/rxdecode/rag.py#function:build_corpus",
-      "tier": "ambiguous",
-      "candidates": [
-        "symbol:src/rxdecode/rag.py#function:build_corpus"
-      ],
-      "resolved": false,
-      "confidence": 0.3,
-      "extractor": "python-stdlib-ast-calls"
-    },
-    {
-      "type": "calls",
-      "source": "symbol:evaluation/benchmark_retrieval.py#function:main",
       "target": "symbol:src/rxdecode/rag.py#function:evaluate_rankings",
       "tier": "ambiguous",
       "candidates": [
@@ -2248,11 +2369,10 @@
     {
       "type": "calls",
       "source": "symbol:evaluation/benchmark_retrieval.py#function:run_rankings",
-      "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
+      "target": "symbol:src/rxdecode/rag.py#function:CrossEncoderReranker.rerank",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/rxdecode/data.py#function:Dataset.search",
-        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search"
+        "symbol:src/rxdecode/rag.py#function:CrossEncoderReranker.rerank"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -2261,10 +2381,11 @@
     {
       "type": "calls",
       "source": "symbol:evaluation/benchmark_retrieval.py#function:run_rankings",
-      "target": "symbol:src/rxdecode/rag.py#function:CrossEncoderReranker.rerank",
+      "target": "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/rxdecode/rag.py#function:CrossEncoderReranker.rerank"
+        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+        "symbol:src/rxdecode/data.py#function:Dataset.search"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -2390,11 +2511,11 @@
     {
       "type": "calls",
       "source": "symbol:src/rxdecode/api.py#function:create_app.medicines",
-      "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
+      "target": "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/rxdecode/data.py#function:Dataset.search",
-        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search"
+        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+        "symbol:src/rxdecode/data.py#function:Dataset.search"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -2541,23 +2662,23 @@
     {
       "type": "calls",
       "source": "symbol:src/rxdecode/chat.py#function:_relevant_chunks",
-      "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
-      "tier": "ambiguous",
-      "candidates": [
-        "symbol:src/rxdecode/data.py#function:Dataset.search",
-        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search"
-      ],
-      "resolved": false,
-      "confidence": 0.3,
+      "target": "symbol:src/rxdecode/rag.py#function:load_config",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.7,
       "extractor": "python-stdlib-ast-calls"
     },
     {
       "type": "calls",
       "source": "symbol:src/rxdecode/chat.py#function:_relevant_chunks",
-      "target": "symbol:src/rxdecode/rag.py#function:load_config",
-      "tier": "proven",
-      "resolved": true,
-      "confidence": 0.7,
+      "target": "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+        "symbol:src/rxdecode/data.py#function:Dataset.search"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -2692,6 +2813,18 @@
     {
       "type": "calls",
       "source": "symbol:src/rxdecode/checker.py#function:check",
+      "target": "symbol:src/rxdecode/data.py#function:Dataset.pair_candidates",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/rxdecode/data.py#function:Dataset.pair_candidates"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/rxdecode/checker.py#function:check",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.resolve",
       "tier": "ambiguous",
       "candidates": [
@@ -2717,6 +2850,15 @@
       "type": "calls",
       "source": "symbol:src/rxdecode/data.py#function:Dataset.__init__",
       "target": "symbol:src/rxdecode/data.py#function:_load",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/rxdecode/data.py#function:Dataset.pair_candidates",
+      "target": "symbol:src/rxdecode/data.py#function:Dataset.groups_of",
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
@@ -3195,6 +3337,30 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/test_data.py#function:test_broad_checkable_universe_fr25",
+      "target": "symbol:src/rxdecode/data.py#function:Dataset.counts",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/rxdecode/data.py#function:Dataset.counts"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/test_data.py#function:test_broad_checkable_universe_fr25",
+      "target": "symbol:src/rxdecode/data.py#function:Dataset.substance",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/rxdecode/data.py#function:Dataset.substance"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/test_data.py#function:test_catalogue_counts_and_classes",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.counts",
       "tier": "ambiguous",
@@ -3212,6 +3378,18 @@
       "tier": "ambiguous",
       "candidates": [
         "symbol:src/rxdecode/data.py#function:Dataset.counts"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/test_data.py#function:test_record_depth_marked",
+      "target": "symbol:src/rxdecode/data.py#function:Dataset.substance",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/rxdecode/data.py#function:Dataset.substance"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -3565,11 +3743,11 @@
     {
       "type": "calls",
       "source": "symbol:tests/test_rag.py#function:test_hybrid_search_returns_relevant_chunk",
-      "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
+      "target": "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/rxdecode/data.py#function:Dataset.search",
-        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search"
+        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+        "symbol:src/rxdecode/data.py#function:Dataset.search"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -3578,11 +3756,11 @@
     {
       "type": "calls",
       "source": "symbol:tests/test_rag.py#function:test_lexical_search_finds_brand",
-      "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
+      "target": "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/rxdecode/data.py#function:Dataset.search",
-        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search"
+        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+        "symbol:src/rxdecode/data.py#function:Dataset.search"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -3591,11 +3769,11 @@
     {
       "type": "calls",
       "source": "symbol:tests/test_rag.py#function:test_vector_search_runs",
-      "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
+      "target": "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/rxdecode/data.py#function:Dataset.search",
-        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search"
+        "symbol:src/rxdecode/rag.py#function:RetrievalIndex.search",
+        "symbol:src/rxdecode/data.py#function:Dataset.search"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -3623,7 +3801,7 @@
       "type": "defines",
       "source": "file:data/build_interactions.py",
       "target": "symbol:data/build_interactions.py#function:main",
-      "line": 49,
+      "line": 54,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3639,9 +3817,45 @@
     },
     {
       "type": "defines",
+      "source": "file:data/build_universe.py",
+      "target": "symbol:data/build_universe.py#function:ddinter_index",
+      "line": 120,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:data/build_universe.py",
+      "target": "symbol:data/build_universe.py#function:main",
+      "line": 131,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:data/build_universe.py",
+      "target": "symbol:data/build_universe.py#function:slug",
+      "line": 116,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:evaluation/benchmark_retrieval.py",
+      "target": "symbol:evaluation/benchmark_retrieval.py#function:benchmark_corpus",
+      "line": 70,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
       "source": "file:evaluation/benchmark_retrieval.py",
       "target": "symbol:evaluation/benchmark_retrieval.py#function:main",
-      "line": 65,
+      "line": 94,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3650,7 +3864,7 @@
       "type": "defines",
       "source": "file:evaluation/benchmark_retrieval.py",
       "target": "symbol:evaluation/benchmark_retrieval.py#function:run_rankings",
-      "line": 51,
+      "line": 56,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3911,7 +4125,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:_entity_tokens",
-      "line": 95,
+      "line": 96,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3920,7 +4134,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:_extractive_answer",
-      "line": 40,
+      "line": 41,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3929,7 +4143,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:_gemini_answer",
-      "line": 66,
+      "line": 67,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3938,7 +4152,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:_relevant_chunks",
-      "line": 25,
+      "line": 26,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3947,7 +4161,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:_resolve_in_question",
-      "line": 110,
+      "line": 111,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3956,7 +4170,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:ask",
-      "line": 124,
+      "line": 125,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -3965,7 +4179,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/chat.py",
       "target": "symbol:src/rxdecode/chat.py#function:check_against_memory",
-      "line": 152,
+      "line": 153,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4001,7 +4215,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#class:RxNormNormaliser",
-      "line": 121,
+      "line": 155,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4028,7 +4242,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.counts",
-      "line": 112,
+      "line": 145,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4037,7 +4251,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.expand",
-      "line": 106,
+      "line": 139,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4046,7 +4260,16 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.groups_of",
-      "line": 51,
+      "line": 84,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/rxdecode/data.py",
+      "target": "symbol:src/rxdecode/data.py#function:Dataset.pair_candidates",
+      "line": 71,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4055,7 +4278,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.resolve",
-      "line": 64,
+      "line": 97,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4064,7 +4287,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.search",
-      "line": 93,
+      "line": 126,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4073,7 +4296,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:Dataset.substance",
-      "line": 48,
+      "line": 81,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4082,7 +4305,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:get_dataset",
-      "line": 173,
+      "line": 207,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4091,7 +4314,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:RxNormNormaliser.__init__",
-      "line": 129,
+      "line": 163,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4100,7 +4323,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:RxNormNormaliser.class_for",
-      "line": 159,
+      "line": 193,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4109,7 +4332,7 @@
       "type": "defines",
       "source": "file:src/rxdecode/data.py",
       "target": "symbol:src/rxdecode/data.py#function:RxNormNormaliser.rxcui_for",
-      "line": 136,
+      "line": 170,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4594,6 +4817,15 @@
     {
       "type": "defines",
       "source": "file:tests/test_data.py",
+      "target": "symbol:tests/test_data.py#function:test_broad_checkable_universe_fr25",
+      "line": 84,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/test_data.py",
       "target": "symbol:tests/test_data.py#function:test_catalogue_counts_and_classes",
       "line": 16,
       "resolved": true,
@@ -4604,7 +4836,7 @@
       "type": "defines",
       "source": "file:tests/test_data.py",
       "target": "symbol:tests/test_data.py#function:test_data_files_exist",
-      "line": 84,
+      "line": 108,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4623,6 +4855,15 @@
       "source": "file:tests/test_data.py",
       "target": "symbol:tests/test_data.py#function:test_interaction_dataset_real_ddinter_plus_curated",
       "line": 64,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/test_data.py",
+      "target": "symbol:tests/test_data.py#function:test_record_depth_marked",
+      "line": 100,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -4879,7 +5120,7 @@
       "source": "file:data/build_interactions.py",
       "target": "runtime:python:collections",
       "specifier": "collections",
-      "line": 90,
+      "line": 95,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -4916,10 +5157,50 @@
     },
     {
       "type": "imports",
+      "source": "file:data/build_universe.py",
+      "target": "runtime:python:csv",
+      "specifier": "csv",
+      "line": 18,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:data/build_universe.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 19,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:data/build_universe.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 21,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:data/build_universe.py",
+      "target": "runtime:python:re",
+      "specifier": "re",
+      "line": 20,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
       "source": "file:evaluation/benchmark_retrieval.py",
       "target": "package:pypi:rxdecode.data",
       "specifier": "rxdecode.data",
-      "line": 40,
+      "line": 45,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -4929,7 +5210,7 @@
       "source": "file:evaluation/benchmark_retrieval.py",
       "target": "package:pypi:rxdecode.rag",
       "specifier": "rxdecode.rag",
-      "line": 41,
+      "line": 46,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -5179,7 +5460,7 @@
       "source": "file:src/rxdecode/chat.py",
       "target": "package:pypi:httpx",
       "specifier": "httpx",
-      "line": 72,
+      "line": 73,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -5289,7 +5570,7 @@
       "source": "file:src/rxdecode/data.py",
       "target": "runtime:python:re",
       "specifier": "re",
-      "line": 81,
+      "line": 114,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -5817,6 +6098,6 @@
   ],
   "warnings": [],
   "stats": {
-    "unresolvedCalls": 323
+    "unresolvedCalls": 366
   }
 }
