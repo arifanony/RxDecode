@@ -1,7 +1,6 @@
 # Reference-product study — REA + product-level reverse engineering
 
-Date: 2026-11-25. Purpose: learn how existing products behave so Drug
-Explorer's MVP matches proven conventions — without copying any product's
+Date: 2026-11-25. Purpose: learn how existing products behave so RxDecode's MVP matches proven conventions — without copying any product's
 data or text (all reference interaction databases are licensed).
 
 ## REA tooling state (verified on Marley's machine)

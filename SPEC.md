@@ -1,4 +1,4 @@
-# Product specification — Drug Explorer (Free MVP)
+# Product specification — RxDecode (Free MVP)
 
 > Status: DRAFT for Genesis approval. No product code is implemented until
 > this specification is verified by Arif and approved through Genesis.
@@ -25,7 +25,7 @@ by US references. Existing tools fail them in three ways:
 3. Indian pharmacy apps (1mg, PharmEasy) map brand → salt and price, but
    are shops: they do not check interactions or duplicate therapy.
 
-Drug Explorer is a chatbot-style explorer for Indian medicines: the user
+RxDecode is a chatbot-style explorer for Indian medicines: the user
 names a medicine or photographs its strip; the app identifies the Indian
 brand, splits any FDC into its component salts, explains how each drug is
 handled by the body, and checks a set of medicines together for
@@ -287,8 +287,12 @@ For Arif to verify — proposed defaults, correct any line:
 - Q5: Hosting for the investor demo — your laptop via Compose, or a
   free-tier cloud link investors can open later? (Default: Compose on
   laptop for the meeting + free-tier link after.)
-- Q6: Product name for the demo — "Drug Explorer" working name, or a
-  brand name you already have in mind? (Default: Drug Explorer.)
+- Q6: Product name — changed 2026-11-25: "Drug Explorer" is already
+  taken in the market (an iOS/Android medical app, drug-explorer.com,
+  and Drug Explorer Pro), so the product is renamed RxDecode
+  (checked: no existing medicine app under this name). Alternatives
+  checked and kept as backups: DrugSutra, StripWise. (Default:
+  RxDecode, unless Arif prefers a backup.)
 - Q7: Insulin in MVP scope — oral medicines only, or insulins too?
   (Default: include insulins by action profile; they drive key
   duplication/hypoglycaemia flags.)
