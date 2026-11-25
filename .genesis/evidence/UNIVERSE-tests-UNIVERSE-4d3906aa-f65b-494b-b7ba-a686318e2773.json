@@ -1,0 +1,30 @@
+{
+  "task": "UNIVERSE",
+  "gate": "tests-UNIVERSE",
+  "kind": "command",
+  "attempt": "4d3906aa-f65b-494b-b7ba-a686318e2773",
+  "command": "python3 -m pytest tests/test_data.py tests/test_checker.py -q",
+  "started_at": "2026-11-25T02:09:34.451Z",
+  "observed_at": "2026-11-25T02:09:54.437Z",
+  "exit_code": 1,
+  "signal": null,
+  "stdout": "...............F                                                         [100%]\n=================================== FAILURES ===================================\n_________________________ test_check_is_fast_and_local _________________________\n\n    def test_check_is_fast_and_local():\n        import time\n        start = time.perf_counter()\n        check(DS, [\"Glycomet-GP 1\", \"Janumet 50/1000\", \"Forxiga 10\",\n                   \"Lantus\", \"Betaloc 50\", \"Lasix 40\"])\n>       assert time.perf_counter() - start < 1.0  # NFR-1\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert (10456.811597018 - 10454.687987741) < 1.0\nE        +  where 10456.811597018 = <built-in function perf_counter>()\nE        +    where <built-in function perf_counter> = <module 'time' (built-in)>.perf_counter\n\ntests/test_checker.py:42: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_checker.py::test_check_is_fast_and_local - AssertionError: ...\n1 failed, 15 passed in 5.79s\n",
+  "stderr": "",
+  "failure": "command-failed",
+  "receipt": null,
+  "revision": {
+    "commit": "5129b8259699bb41121f6470c7ea0166776f2a04",
+    "dirty": true
+  },
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "c7fd11093106686369013284c70db82704a21beadd23a6f2bde39e805ab0719d",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "7014b4bc983b7723f9d0b54b7c319b6bac4d1eaa2c14ec27aabbbdec8bc7bf10"
+}

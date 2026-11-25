@@ -1,0 +1,13 @@
+{
+  "task": "MEMORY",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "3ee1960d-7537-4a68-a69d-71eb6136e29b",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-23, AC-8 (labelled self-review): MLP mock backend integrated, labelled mock status, save/recall, tenant isolation proven in tests.",
+  "observed_at": "2026-11-25T02:05:20.172Z",
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "c78374ecbe596a51e7ff4663a7cc1caa97d880d235ed9d28aa4348897bfe0f8b",
+  "reviewed_proofs": "7bbbaf9d5cca924c17cdb6ec485967b27c67729e5d5ac5e7fce681ee2fb37e23",
+  "hash": "09c664197b7eb6b49ebf4c111f00cf70016a819455dafaa8a36087d0338d1820"
+}

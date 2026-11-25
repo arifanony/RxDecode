@@ -1,0 +1,13 @@
+{
+  "task": "API",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "0299c54f-c5e8-46eb-baab-791a0cb7c6d8",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-15/FR-16, I5 (labelled self-review): endpoints tested, grounded ask with citations, abstention verified, disclaimer platform-rendered, live uvicorn boot verified.",
+  "observed_at": "2026-11-25T02:04:23.984Z",
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "da125d28e6b672e1cd81c67012de602e8fbb9a65b3b626092f38b2b15375fe5e",
+  "reviewed_proofs": "406027101821eff79f2130d4640d7b44ebc9503b2f1064d257f42ae026ff6af8",
+  "hash": "0001d7eac3a124444f74cf422ffbb8bb9bb931f8d15bcff2a1840bb85bc896cd"
+}

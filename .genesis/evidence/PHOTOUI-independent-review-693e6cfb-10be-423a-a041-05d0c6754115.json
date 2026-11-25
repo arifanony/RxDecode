@@ -1,0 +1,13 @@
+{
+  "task": "PHOTOUI",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "693e6cfb-10be-423a-a041-05d0c6754115",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-12 (labelled self-review): prepared strip set top-candidate correct, confirmation always required, keyless image path refuses to guess.",
+  "observed_at": "2026-11-25T02:09:11.524Z",
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "3b18a9ea3ffda6aadd11882854d2cf7fd5ba65ebf1d39b74ac82a72c27eb2bfa",
+  "reviewed_proofs": "cc099648e773b9b1dfe628b2fb0f5c98326bce7a98edab6779824d97b02fa8bc",
+  "hash": "b884fb0095c162647d6288b10096f2e35033ebe7f9bf3b0d8a6fb7b960b18648"
+}

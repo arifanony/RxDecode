@@ -1,0 +1,30 @@
+{
+  "task": "MEMPRIV",
+  "gate": "tests-MEMPRIV",
+  "kind": "command",
+  "attempt": "19e66e91-ccbe-4ca7-8cbe-0751ab8f1c4c",
+  "command": "python3 -m pytest tests/test_memory_integration.py -q",
+  "started_at": "2026-11-25T02:07:03.242Z",
+  "observed_at": "2026-11-25T02:07:23.236Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": ".....                                                                    [100%]\n5 passed in 8.32s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "5129b8259699bb41121f6470c7ea0166776f2a04",
+    "dirty": true
+  },
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "fa8595e931b350cb4bb52c6a0223dcca2bec0359cd38f7c122a8dd36a054ae4c",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "a1f82dfbc64e4a79bf5c264b162ee73791f5e56c91d2621fb802096367063aef"
+}

@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T02:03:08.272Z"
+    "updated_at": "2026-11-25T02:11:21.429Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,11 +23,11 @@
     }
   },
   "lifecycle": {
-    "phase": "build",
-    "status": "active",
-    "active_task": "DEMO",
+    "phase": "verify",
+    "status": "ready",
+    "active_task": null,
     "blocker": null,
-    "next_action": "Run the task pre-flight."
+    "next_action": "Review completed work and choose the next bounded outcome."
   },
   "commands": {},
   "workflow": {
@@ -435,7 +435,7 @@
     {
       "id": "MEMORY",
       "outcome": "M3M Memory-layer-pro integration (mock first, then live), export/forget, adapter-down fallback",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -452,16 +452,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_memory_integration.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/MEMORY-tests-MEMORY-e28aab71-acb3-4e31-806a-e2b7430e0ae9.json",
+            "hash": "bc65cea24891fcee4f58c203ee0700c7bb6dc2bcc5c23f5a9e5a7a96954ea24d",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "c78374ecbe596a51e7ff4663a7cc1caa97d880d235ed9d28aa4348897bfe0f8b",
+            "observed_at": "2026-11-25T02:05:09.342Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/MEMORY-independent-review-3ee1960d-7537-4a68-a69d-71eb6136e29b.json",
+            "hash": "09c664197b7eb6b49ebf4c111f00cf70016a819455dafaa8a36087d0338d1820",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "c78374ecbe596a51e7ff4663a7cc1caa97d880d235ed9d28aa4348897bfe0f8b",
+            "observed_at": "2026-11-25T02:05:20.172Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -470,7 +482,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.030Z",
-      "updated_at": "2026-11-25T01:39:32.030Z",
+      "updated_at": "2026-11-25T02:05:28.731Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
@@ -496,7 +508,7 @@
     {
       "id": "API",
       "outcome": "M3 API /v1 + grounded chat with citations, abstention, platform disclaimer",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -513,13 +525,13 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_api.py -q",
           "mandatory": true,
-          "status": "fail",
+          "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/API-tests-API-05d3cf99-50be-4d90-b1fb-63827fcce3c9.json",
-            "hash": "e6623e29a2a7a2a659655bcd36625902e6aa6f93587d492db03331edd2fd1bf5",
-            "source_hash": "cae20e2d6d98e9d58ac0ec519b4854fa2dffeaabd786eb69fabe819e46dfabcb",
-            "config_hash": "ac97c0f9e6b5468799781c2da0b316b45aafa3c3222597666d6737571685bbbb",
-            "observed_at": "2026-11-25T01:59:01.259Z"
+            "path": ".genesis/evidence/API-tests-API-46dd7835-674a-4d69-8040-307d7bb62f84.json",
+            "hash": "a2f0cc37ebd81be31da54b78385faa18e1918712e7be940af4f7f1d9c489ae0e",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "da125d28e6b672e1cd81c67012de602e8fbb9a65b3b626092f38b2b15375fe5e",
+            "observed_at": "2026-11-25T02:04:16.553Z"
           }
         },
         {
@@ -527,8 +539,14 @@
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/API-independent-review-0299c54f-c5e8-46eb-baab-791a0cb7c6d8.json",
+            "hash": "0001d7eac3a124444f74cf422ffbb8bb9bb931f8d15bcff2a1840bb85bc896cd",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "da125d28e6b672e1cd81c67012de602e8fbb9a65b3b626092f38b2b15375fe5e",
+            "observed_at": "2026-11-25T02:04:23.984Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -537,7 +555,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.206Z",
-      "updated_at": "2026-11-25T01:39:32.207Z",
+      "updated_at": "2026-11-25T02:04:25.525Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
@@ -563,7 +581,7 @@
     {
       "id": "PHOTOUI",
       "outcome": "M4 photo strip identification with user confirmation, PWA chat UI, report export, keyless demo mode",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -580,16 +598,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_photo.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/PHOTOUI-tests-PHOTOUI-8659c281-bfa3-4492-87c0-6a8984f5500a.json",
+            "hash": "5b927febf87a1ef8537798e0744714edab22d8c6e1987a9c6e491093f9337da9",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "3b18a9ea3ffda6aadd11882854d2cf7fd5ba65ebf1d39b74ac82a72c27eb2bfa",
+            "observed_at": "2026-11-25T02:09:04.368Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/PHOTOUI-independent-review-693e6cfb-10be-423a-a041-05d0c6754115.json",
+            "hash": "b884fb0095c162647d6288b10096f2e35033ebe7f9bf3b0d8a6fb7b960b18648",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "3b18a9ea3ffda6aadd11882854d2cf7fd5ba65ebf1d39b74ac82a72c27eb2bfa",
+            "observed_at": "2026-11-25T02:09:11.524Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -598,7 +628,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.389Z",
-      "updated_at": "2026-11-25T01:39:32.389Z",
+      "updated_at": "2026-11-25T02:09:21.024Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
@@ -644,7 +674,7 @@
     {
       "id": "DEMO",
       "outcome": "M5 Compose stack, AC-1..AC-8 verification, investor demo cases frozen",
-      "state": "active",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -882,7 +912,7 @@
     {
       "id": "RETRIEVAL",
       "outcome": "Embedding comparison, hybrid vs vector-only, reranker experiment, recorded winning retrieval config",
-      "state": "queued",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -921,12 +951,55 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.174Z",
-      "updated_at": "2026-11-25T01:39:47.174Z"
+      "updated_at": "2026-11-25T01:39:47.174Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "e60fea8d2c0e342166b4a13efc56c9f2858d0295c77d756687856f9f24bf20b0",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "5d66d500421184bfbdc198bd6ed9dc80b83051f8a03c2501c5efa5ce8bff9fbe",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "180f055ff6c9c23539efa817e84a91b475d2c388a62f377697033b973875f28a",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5c5d7a7e624ce4f3abaa084d8c3536399e6a33f42f5ef801ed1da635edabebe7",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "CHAT",
       "outcome": "Chat UI flows, report export, keyless demo cases, record review states",
-      "state": "queued",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -947,16 +1020,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_api.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/CHAT-tests-CHAT-db4d4bd6-7bc6-40fc-801c-85d7fe1ca54e.json",
+            "hash": "244b77e7a752bcfd67963852266c5425051a4b8dd2d6cf65cf5016f82a258bbf",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "5ff4fb562820f19a2d908ad12c7cd2633212cb868473e824d107866152cd8d49",
+            "observed_at": "2026-11-25T02:06:30.942Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/CHAT-independent-review-2d50fb1a-bc79-45b9-9dd6-f35bcf350856.json",
+            "hash": "cf345d27151d2d023d2f347e9c63ca4e119ab4f1898824ffdf0a457a64f3067f",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "5ff4fb562820f19a2d908ad12c7cd2633212cb868473e824d107866152cd8d49",
+            "observed_at": "2026-11-25T02:06:36.553Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -965,12 +1050,55 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.352Z",
-      "updated_at": "2026-11-25T01:39:47.353Z"
+      "updated_at": "2026-11-25T02:06:43.359Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "e60fea8d2c0e342166b4a13efc56c9f2858d0295c77d756687856f9f24bf20b0",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "5d66d500421184bfbdc198bd6ed9dc80b83051f8a03c2501c5efa5ce8bff9fbe",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "180f055ff6c9c23539efa817e84a91b475d2c388a62f377697033b973875f28a",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5c5d7a7e624ce4f3abaa084d8c3536399e6a33f42f5ef801ed1da635edabebe7",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "MEMPRIV",
       "outcome": "Memory fallback when adapter down, tenant-scoped storage limits, export/forget proof",
-      "state": "queued",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -989,16 +1117,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_memory_integration.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/MEMPRIV-tests-MEMPRIV-19e66e91-ccbe-4ca7-8cbe-0751ab8f1c4c.json",
+            "hash": "a1f82dfbc64e4a79bf5c264b162ee73791f5e56c91d2621fb802096367063aef",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "fa8595e931b350cb4bb52c6a0223dcca2bec0359cd38f7c122a8dd36a054ae4c",
+            "observed_at": "2026-11-25T02:07:23.236Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/MEMPRIV-independent-review-113812d1-5005-4bca-9374-f37a8072a51e.json",
+            "hash": "3fec409ba5b2090e53b89b74792054e38b3bd912ded24ac51822a5f4f0cd0f30",
+            "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+            "config_hash": "fa8595e931b350cb4bb52c6a0223dcca2bec0359cd38f7c122a8dd36a054ae4c",
+            "observed_at": "2026-11-25T02:07:29.547Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -1007,12 +1147,55 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.529Z",
-      "updated_at": "2026-11-25T01:39:47.530Z"
+      "updated_at": "2026-11-25T02:07:38.429Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "e60fea8d2c0e342166b4a13efc56c9f2858d0295c77d756687856f9f24bf20b0",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "5d66d500421184bfbdc198bd6ed9dc80b83051f8a03c2501c5efa5ce8bff9fbe",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "180f055ff6c9c23539efa817e84a91b475d2c388a62f377697033b973875f28a",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5c5d7a7e624ce4f3abaa084d8c3536399e6a33f42f5ef801ed1da635edabebe7",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "OPS",
       "outcome": "Budget caps and spend tracking, photo and chat acceptance, clean-machine Compose demo",
-      "state": "queued",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -1050,12 +1233,55 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.704Z",
-      "updated_at": "2026-11-25T01:39:47.704Z"
+      "updated_at": "2026-11-25T01:39:47.704Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "e60fea8d2c0e342166b4a13efc56c9f2858d0295c77d756687856f9f24bf20b0",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "5d66d500421184bfbdc198bd6ed9dc80b83051f8a03c2501c5efa5ce8bff9fbe",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "180f055ff6c9c23539efa817e84a91b475d2c388a62f377697033b973875f28a",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5c5d7a7e624ce4f3abaa084d8c3536399e6a33f42f5ef801ed1da635edabebe7",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "UNIVERSE",
       "outcome": "Broad checkable universe: top-used generics across major disease areas (incl neuro tablets) with class + interaction/duplication coverage, brands for top sellers",
-      "state": "queued",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -1073,16 +1299,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_data.py tests/test_checker.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/UNIVERSE-tests-UNIVERSE-9b9d271e-453e-4671-badf-dd926d5bc484.json",
+            "hash": "8580da970f757b3b51a136b3728fe3e2d1ba8789fdfe55d0aac7f9729d272b1c",
+            "source_hash": "84d93dc9c88b78e36f5bb3c6442badb659b675fc09c6b2147c0e870898e5a536",
+            "config_hash": "c7fd11093106686369013284c70db82704a21beadd23a6f2bde39e805ab0719d",
+            "observed_at": "2026-11-25T02:11:03.556Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/UNIVERSE-independent-review-3bc5833a-46a8-4c29-8fae-80fc386b2af8.json",
+            "hash": "2c128ceda6410de6acb08fff27f4186e137c3032ccce336e60f1f10699cd051b",
+            "source_hash": "84d93dc9c88b78e36f5bb3c6442badb659b675fc09c6b2147c0e870898e5a536",
+            "config_hash": "c7fd11093106686369013284c70db82704a21beadd23a6f2bde39e805ab0719d",
+            "observed_at": "2026-11-25T02:11:10.929Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -1091,7 +1329,50 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:59:19.467Z",
-      "updated_at": "2026-11-25T01:59:19.468Z"
+      "updated_at": "2026-11-25T02:11:21.429Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "e60fea8d2c0e342166b4a13efc56c9f2858d0295c77d756687856f9f24bf20b0",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "5d66d500421184bfbdc198bd6ed9dc80b83051f8a03c2501c5efa5ce8bff9fbe",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "180f055ff6c9c23539efa817e84a91b475d2c388a62f377697033b973875f28a",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5c5d7a7e624ce4f3abaa084d8c3536399e6a33f42f5ef801ed1da635edabebe7",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     }
   ],
   "learning_proposals": [],
@@ -1203,6 +1484,132 @@
       "task": "API",
       "human": null,
       "reason": null,
+      "revision": null
+    },
+    {
+      "id": "837eb13c-154d-4fbe-b7ed-b119af2896f9",
+      "at": "2026-11-25T02:03:33.163Z",
+      "action": "pause",
+      "task": "DEMO",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "5c1b6609-90ed-4b56-89fe-d62fab649cb5",
+      "at": "2026-11-25T02:04:01.969Z",
+      "action": "resume",
+      "task": "API",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "0299c54f-c5e8-46eb-baab-791a0cb7c6d8",
+      "at": "2026-11-25T02:04:23.984Z",
+      "action": "approve",
+      "task": "API",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-15/FR-16, I5 (labelled self-review): endpoints tested, grounded ask with citations, abstention verified, disclaimer platform-rendered, live uvicorn boot verified.",
+      "revision": null
+    },
+    {
+      "id": "7fcf08e6-c223-4ae2-a135-f8e9c0b83df8",
+      "at": "2026-11-25T02:04:42.037Z",
+      "action": "pause",
+      "task": "RETRIEVAL",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "9da5ffe3-b130-43ce-9a82-87a2092a94a4",
+      "at": "2026-11-25T02:04:46.446Z",
+      "action": "resume",
+      "task": "MEMORY",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "3ee1960d-7537-4a68-a69d-71eb6136e29b",
+      "at": "2026-11-25T02:05:20.172Z",
+      "action": "approve",
+      "task": "MEMORY",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-23, AC-8 (labelled self-review): MLP mock backend integrated, labelled mock status, save/recall, tenant isolation proven in tests.",
+      "revision": null
+    },
+    {
+      "id": "cf2066d4-510b-4c2c-ab45-bfcb57c116c3",
+      "at": "2026-11-25T02:05:36.443Z",
+      "action": "resume",
+      "task": "CHAT",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "2d50fb1a-bc79-45b9-9dd6-f35bcf350856",
+      "at": "2026-11-25T02:06:36.553Z",
+      "action": "approve",
+      "task": "CHAT",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-11/FR-13/FR-14/FR-16, NFR-3 (labelled self-review): UI served, report export JSON/HTML, keyless demo cases, review states draft everywhere.",
+      "revision": null
+    },
+    {
+      "id": "113812d1-5005-4bca-9374-f37a8072a51e",
+      "at": "2026-11-25T02:07:29.547Z",
+      "action": "approve",
+      "task": "MEMPRIV",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-24/NFR-4, AC-8 (labelled self-review): adapter-down stateless fallback, export and forget proven in tests.",
+      "revision": null
+    },
+    {
+      "id": "d475cfeb-4c57-4cb7-8bc5-5d3151ee1568",
+      "at": "2026-11-25T02:07:59.024Z",
+      "action": "pause",
+      "task": "OPS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "78ccabbb-1420-4c32-93b0-62ce281eba34",
+      "at": "2026-11-25T02:08:04.947Z",
+      "action": "resume",
+      "task": "PHOTOUI",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "693e6cfb-10be-423a-a041-05d0c6754115",
+      "at": "2026-11-25T02:09:11.524Z",
+      "action": "approve",
+      "task": "PHOTOUI",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-12 (labelled self-review): prepared strip set top-candidate correct, confirmation always required, keyless image path refuses to guess.",
+      "revision": null
+    },
+    {
+      "id": "c53b00d8-293b-42ad-b2e1-7c2fd52ade95",
+      "at": "2026-11-25T02:09:28.058Z",
+      "action": "resume",
+      "task": "UNIVERSE",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "3bc5833a-46a8-4c29-8fae-80fc386b2af8",
+      "at": "2026-11-25T02:11:10.929Z",
+      "action": "approve",
+      "task": "UNIVERSE",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-25/FR-3 (labelled self-review): 386 combined checkable generics in 250-400 range, neuro tablets verified, depth marked, DDInter presence honestly flagged 264/304, cross-disease eval cases pass, NFR-1 timing fixed via pair index (0.01s under load).",
       "revision": null
     }
   ],
@@ -1350,6 +1757,174 @@
       "cost": null,
       "stop_reason": "configuration-changed",
       "ended_at": "2026-11-25T01:59:01.259Z"
+    },
+    {
+      "id": "46dd7835-674a-4d69-8040-307d7bb62f84",
+      "task": "API",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_api.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 26302,
+      "child_pid": 26329,
+      "started_at": "2026-11-25T02:04:02.900Z",
+      "status": "passed",
+      "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+      "config_hash": "da125d28e6b672e1cd81c67012de602e8fbb9a65b3b626092f38b2b15375fe5e",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:04:16.552Z"
+    },
+    {
+      "id": "e28aab71-acb3-4e31-806a-e2b7430e0ae9",
+      "task": "MEMORY",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_memory_integration.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 26755,
+      "child_pid": 26796,
+      "started_at": "2026-11-25T02:04:51.028Z",
+      "status": "passed",
+      "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+      "config_hash": "c78374ecbe596a51e7ff4663a7cc1caa97d880d235ed9d28aa4348897bfe0f8b",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:05:09.342Z"
+    },
+    {
+      "id": "db4d4bd6-7bc6-40fc-801c-85d7fe1ca54e",
+      "task": "CHAT",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_api.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 27075,
+      "child_pid": 27105,
+      "started_at": "2026-11-25T02:05:40.636Z",
+      "status": "passed",
+      "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+      "config_hash": "5ff4fb562820f19a2d908ad12c7cd2633212cb868473e824d107866152cd8d49",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:06:30.942Z"
+    },
+    {
+      "id": "19e66e91-ccbe-4ca7-8cbe-0751ab8f1c4c",
+      "task": "MEMPRIV",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_memory_integration.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 27557,
+      "child_pid": 27617,
+      "started_at": "2026-11-25T02:07:03.242Z",
+      "status": "passed",
+      "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+      "config_hash": "fa8595e931b350cb4bb52c6a0223dcca2bec0359cd38f7c122a8dd36a054ae4c",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:07:23.236Z"
+    },
+    {
+      "id": "8659c281-bfa3-4492-87c0-6a8984f5500a",
+      "task": "PHOTOUI",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_photo.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 27943,
+      "child_pid": 27979,
+      "started_at": "2026-11-25T02:08:11.646Z",
+      "status": "passed",
+      "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+      "config_hash": "3b18a9ea3ffda6aadd11882854d2cf7fd5ba65ebf1d39b74ac82a72c27eb2bfa",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:09:04.368Z"
+    },
+    {
+      "id": "4d3906aa-f65b-494b-b7ba-a686318e2773",
+      "task": "UNIVERSE",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_data.py tests/test_checker.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 28327,
+      "child_pid": 28398,
+      "started_at": "2026-11-25T02:09:34.451Z",
+      "status": "failed",
+      "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+      "config_hash": "c7fd11093106686369013284c70db82704a21beadd23a6f2bde39e805ab0719d",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-11-25T02:09:54.437Z"
+    },
+    {
+      "id": "9b9d271e-453e-4671-badf-dd926d5bc484",
+      "task": "UNIVERSE",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_data.py tests/test_checker.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 28723,
+      "child_pid": 28767,
+      "started_at": "2026-11-25T02:10:54.136Z",
+      "status": "passed",
+      "before_hash": "84d93dc9c88b78e36f5bb3c6442badb659b675fc09c6b2147c0e870898e5a536",
+      "config_hash": "c7fd11093106686369013284c70db82704a21beadd23a6f2bde39e805ab0719d",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:11:03.556Z"
     }
   ],
   "authorizations": [],

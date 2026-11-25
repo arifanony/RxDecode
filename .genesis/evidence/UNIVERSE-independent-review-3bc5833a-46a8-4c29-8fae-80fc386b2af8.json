@@ -1,0 +1,13 @@
+{
+  "task": "UNIVERSE",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "3bc5833a-46a8-4c29-8fae-80fc386b2af8",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-25/FR-3 (labelled self-review): 386 combined checkable generics in 250-400 range, neuro tablets verified, depth marked, DDInter presence honestly flagged 264/304, cross-disease eval cases pass, NFR-1 timing fixed via pair index (0.01s under load).",
+  "observed_at": "2026-11-25T02:11:10.929Z",
+  "source_hash": "84d93dc9c88b78e36f5bb3c6442badb659b675fc09c6b2147c0e870898e5a536",
+  "config_hash": "c7fd11093106686369013284c70db82704a21beadd23a6f2bde39e805ab0719d",
+  "reviewed_proofs": "401bee6d7524aa3df0ecbe14d30b180644e857eecfa035bb174afe15b075e9b3",
+  "hash": "2c128ceda6410de6acb08fff27f4186e137c3032ccce336e60f1f10699cd051b"
+}

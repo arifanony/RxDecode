@@ -1,0 +1,30 @@
+{
+  "task": "MEMORY",
+  "gate": "tests-MEMORY",
+  "kind": "command",
+  "attempt": "e28aab71-acb3-4e31-806a-e2b7430e0ae9",
+  "command": "python3 -m pytest tests/test_memory_integration.py -q",
+  "started_at": "2026-11-25T02:04:51.028Z",
+  "observed_at": "2026-11-25T02:05:09.342Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": ".....                                                                    [100%]\n5 passed in 7.83s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "5129b8259699bb41121f6470c7ea0166776f2a04",
+    "dirty": true
+  },
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "c78374ecbe596a51e7ff4663a7cc1caa97d880d235ed9d28aa4348897bfe0f8b",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "bc65cea24891fcee4f58c203ee0700c7bb6dc2bcc5c23f5a9e5a7a96954ea24d"
+}

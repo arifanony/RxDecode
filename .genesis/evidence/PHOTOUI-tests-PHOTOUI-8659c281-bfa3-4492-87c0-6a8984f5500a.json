@@ -1,0 +1,30 @@
+{
+  "task": "PHOTOUI",
+  "gate": "tests-PHOTOUI",
+  "kind": "command",
+  "attempt": "8659c281-bfa3-4492-87c0-6a8984f5500a",
+  "command": "python3 -m pytest tests/test_photo.py -q",
+  "started_at": "2026-11-25T02:08:11.646Z",
+  "observed_at": "2026-11-25T02:09:04.368Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "....                                                                     [100%]\n=============================== warnings summary ===============================\n../../.local/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /home/hatch/.local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n4 passed, 1 warning in 39.31s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "5129b8259699bb41121f6470c7ea0166776f2a04",
+    "dirty": true
+  },
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "before_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "3b18a9ea3ffda6aadd11882854d2cf7fd5ba65ebf1d39b74ac82a72c27eb2bfa",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "5b927febf87a1ef8537798e0744714edab22d8c6e1987a9c6e491093f9337da9"
+}

@@ -1,0 +1,13 @@
+{
+  "task": "CHAT",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "2d50fb1a-bc79-45b9-9dd6-f35bcf350856",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-11/FR-13/FR-14/FR-16, NFR-3 (labelled self-review): UI served, report export JSON/HTML, keyless demo cases, review states draft everywhere.",
+  "observed_at": "2026-11-25T02:06:36.553Z",
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "5ff4fb562820f19a2d908ad12c7cd2633212cb868473e824d107866152cd8d49",
+  "reviewed_proofs": "384b8514a46efd772905faecc84ef2b8b0a7c2161c665a2a6eb85ae815c139d5",
+  "hash": "cf345d27151d2d023d2f347e9c63ca4e119ab4f1898824ffdf0a457a64f3067f"
+}

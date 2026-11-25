@@ -54,6 +54,28 @@ class Dataset:
         interactions = _load("interactions.json")
         self.interactions: list[dict] = interactions["records"]
         self.interaction_meta = {k: v for k, v in interactions.items() if k != "records"}
+        # Indexes so /v1/check stays sub-second at universe scale (NFR-1):
+        # drug_drug records indexed by each side's match target.
+        self._pair_index: dict[str, list[dict]] = {}
+        self.food_records: list[dict] = []
+        self.flag_records: list[dict] = []
+        for rec in self.interactions:
+            if rec["type"] == "drug_drug":
+                self._pair_index.setdefault(rec["a"], []).append(rec)
+                self._pair_index.setdefault(rec["b"], []).append(rec)
+            elif rec["type"] == "drug_food":
+                self.food_records.append(rec)
+            elif rec["type"] == "context_flag":
+                self.flag_records.append(rec)
+
+    def pair_candidates(self, sid_a: str, sid_b: str) -> list[dict]:
+        """drug_drug records that could match a pair (indexed lookup)."""
+        seen: dict[str, dict] = {}
+        for sid in (sid_a, sid_b):
+            for target in self.groups_of(sid):
+                for rec in self._pair_index.get(target, []):
+                    seen[rec["id"]] = rec
+        return list(seen.values())
 
     # -- substance helpers -------------------------------------------------
     def substance(self, sid: str) -> dict | None:

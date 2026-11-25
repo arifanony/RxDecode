@@ -76,8 +76,8 @@ def check(dataset: Dataset, names: list[str], context: list[str] | None = None,
     # FR-6: pair interactions (record targets may be ids, classes or groups).
     seen_records: set[str] = set()
     for a, b in combinations(unique, 2):
-        for rec in dataset.interactions:
-            if rec["type"] != "drug_drug" or rec["id"] in seen_records:
+        for rec in dataset.pair_candidates(a, b):
+            if rec["id"] in seen_records:
                 continue
             if ((_matches(rec["a"], a, dataset) and _matches(rec["b"], b, dataset))
                     or (_matches(rec["a"], b, dataset) and _matches(rec["b"], a, dataset))):
@@ -89,8 +89,8 @@ def check(dataset: Dataset, names: list[str], context: list[str] | None = None,
     if include_food:
         seen_food: set[str] = set()
         for sid in unique:
-            for rec in dataset.interactions:
-                if rec["type"] != "drug_food" or rec["id"] in seen_food:
+            for rec in dataset.food_records:
+                if rec["id"] in seen_food:
                     continue
                 if _matches(rec["a"], sid, dataset):
                     seen_food.add(rec["id"])
@@ -140,8 +140,8 @@ def check(dataset: Dataset, names: list[str], context: list[str] | None = None,
             })
 
     # FR-9: context flags triggered by caller-supplied context.
-    for rec in dataset.interactions:
-        if rec["type"] != "context_flag" or rec["trigger"] not in context:
+    for rec in dataset.flag_records:
+        if rec["trigger"] not in context:
             continue
         hit = [sid for sid in unique if _matches(rec["applies_to"], sid, dataset)]
         if hit:

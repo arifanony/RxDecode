@@ -1,0 +1,13 @@
+{
+  "task": "MEMPRIV",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "113812d1-5005-4bca-9374-f37a8072a51e",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-24/NFR-4, AC-8 (labelled self-review): adapter-down stateless fallback, export and forget proven in tests.",
+  "observed_at": "2026-11-25T02:07:29.547Z",
+  "source_hash": "a9e19940d7afb2b98201abb5a1e6bdd8f341b455c723ddd1924215104279740f",
+  "config_hash": "fa8595e931b350cb4bb52c6a0223dcca2bec0359cd38f7c122a8dd36a054ae4c",
+  "reviewed_proofs": "7bef2a4a55c67af933bf17a5a2a889233ea7ced50ec06492498b1b7dc67432e4",
+  "hash": "3fec409ba5b2090e53b89b74792054e38b3bd912ded24ac51822a5f4f0cd0f30"
+}
