@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T03:18:47.205Z"
+    "updated_at": "2026-11-25T03:22:20.670Z"
   },
   "policy": {
     "ponytail": "full",
@@ -223,6 +223,15 @@
       "source": "M5 build 2026-11-25",
       "tags": [],
       "recorded_at": "2026-11-25T03:00:48.725Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-b2969891",
+      "title": "Photo vision auth defect and live-run blocker",
+      "text": "Found by owner's real-image question 2026-11-25: _gemini_extract_text sent the key as ?key= query param (connector surrogate only honoured in x-goog-api-key header) and swallowed every failure as 'no vision key configured'. Fixed to header placement + NO_PROXY bracket cleanup + distinct failure message; regression test added (suite now 46/46). Live vision run still blocked: the paid-tier Gemini key returns 402 prepaid credits depleted - needs the $50 credit Arif is adding in AI Studio.",
+      "source": null,
+      "tags": [],
+      "recorded_at": "2026-11-25T03:22:20.669Z",
       "paths": []
     }
   ],
