@@ -287,12 +287,11 @@ For Arif to verify — proposed defaults, correct any line:
 - Q5: Hosting for the investor demo — your laptop via Compose, or a
   free-tier cloud link investors can open later? (Default: Compose on
   laptop for the meeting + free-tier link after.)
-- Q6: Product name — changed 2026-11-25: "Drug Explorer" is already
-  taken in the market (an iOS/Android medical app, drug-explorer.com,
-  and Drug Explorer Pro), so the product is renamed RxDecode
-  (checked: no existing medicine app under this name). Alternatives
-  checked and kept as backups: DrugSutra, StripWise. (Default:
-  RxDecode, unless Arif prefers a backup.)
+- Q6: Product name — DECIDED 2026-11-25 by Arif: RxDecode.
+  ("Drug Explorer" was already taken in the market — an iOS/Android
+  medical app, drug-explorer.com, and Drug Explorer Pro — and
+  RxDecode was checked: no existing medicine app under this name.
+  Backups checked and not used: DrugSutra, StripWise.)
 - Q7: Insulin in MVP scope — oral medicines only, or insulins too?
   (Default: include insulins by action profile; they drive key
   duplication/hypoglycaemia flags.)

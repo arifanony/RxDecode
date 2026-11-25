@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:24:56.085Z"
+    "updated_at": "2026-11-25T01:25:38.337Z"
   },
   "policy": {
     "ponytail": "full",
@@ -34,8 +34,8 @@
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T01:24:56.071Z",
-      "source_hash": "4b445059e3ae48d5af08930c5fab9b21d327301db238d098cd45af533fe2889c",
+      "at": "2026-11-25T01:25:38.309Z",
+      "source_hash": "92fa6a936dd4cf1ff3f6a01a16844b900f4bc112e5dfb41f35261f3bd8bab1c9",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -106,7 +106,7 @@
         "NFR-4",
         "NFR-5"
       ],
-      "source_hash": "4b445059e3ae48d5af08930c5fab9b21d327301db238d098cd45af533fe2889c",
+      "source_hash": "92fa6a936dd4cf1ff3f6a01a16844b900f4bc112e5dfb41f35261f3bd8bab1c9",
       "approval": null
     }
   ],
@@ -142,7 +142,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T01:24:56.084Z"
+      "updated_at": "2026-11-25T01:25:38.337Z"
     }
   ],
   "learning_proposals": [],
