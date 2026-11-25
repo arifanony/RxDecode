@@ -17,7 +17,8 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: 22f6ef46a3b5b2cf7e439fde5ef0ca50b2fa8d9d13d1712ba60a97cf154b2119. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: 2d4e0824c32b27091bbc059f1d555065e9252b9a33ed36cc34dc2c5f4a6739b6. Use --since only after receiving that full packet; kickoff is not the packet.
+- DECISION-8d6a6d3e: MVP interaction coverage = 90% most-used medicines first, long tail later
 - DECISION-7a19eac2: MVP budget: USD 50 cap, allocated to demo reliability, never data
 - KNOWLEDGE-6cee61bc: DDInter 2.0 bulk download works from this VM; RxClass API does not
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.

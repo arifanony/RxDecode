@@ -71,7 +71,15 @@ Data layer (diabetes-first):
   (government-published), plus manual curation for commercial brands.
   Every brand record carries its source.
 - FR-3: Maintain an interaction dataset for the MVP generics covering
-  drug–drug pairs, drug–food/alcohol, and therapeutic duplication, each
+  drug–drug pairs, drug–food/alcohol, and therapeutic duplication.
+  Coverage priority (decision 2026-11-25, Arif): the medicines that
+  make up ~90% of real-world use for a Type 2 Diabetes patient's
+  medicine list come first — the ~30 T2D generics plus the top
+  co-medications (antihypertensives, statins, antiplatelets, PPIs,
+  levothyroxine, common analgesics and antibiotics; context list
+  ~50 drugs) — with pairs checked across the whole combined set;
+  the long tail of rarely used medicines is a post-MVP expansion.
+  Each
   record with severity (Major / Moderate / Minor / Unknown — the
   Drugs.com convention, confirmed by the REA/reference study in
   docs/rea-reverse-engineering.md), mechanism, management note, and
