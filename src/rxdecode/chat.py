@@ -92,17 +92,45 @@ def _gemini_answer(question: str, context_records: list[dict]) -> str | None:
         return None
 
 
-def ask(dataset: Dataset, index: RetrievalIndex, question: str) -> dict:
-    """Answer a free-text question from records, or abstain (FR-10/16)."""
-    # Resolve a medicine mentioned in the question, if any.
-    resolved = None
-    words = re.findall(r"[A-Za-z][A-Za-z0-9\- ]{2,40}", question)
-    for span in sorted({w.strip() for w in words}, key=len, reverse=True):
+def _entity_tokens(dataset: Dataset) -> set[str]:
+    """Tokens that name something in the dataset (medicines, brands,
+    interaction partners like alcohol, classes)."""
+    out: set[str] = set()
+    for g in dataset.generics.values():
+        out |= set(tokens(g["name"])) | set(tokens(g["id"].replace("_", " ")))
+        out |= set(tokens(g["class_label"]))
+    for b in dataset.brands.values():
+        out |= set(tokens(b["brand"]))
+    for r in dataset.interactions:
+        for side in (r.get("a", ""), r.get("b", "")):
+            out |= set(tokens(str(side).replace("_", " ")))
+    return out
+
+
+def _resolve_in_question(dataset: Dataset, question: str) -> dict | None:
+    """Find a medicine mentioned in free text via word n-grams."""
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9\-\.]*", question)
+    spans: set[str] = set()
+    for n in range(1, 5):
+        for i in range(len(words) - n + 1):
+            spans.add(" ".join(words[i:i + n]))
+    for span in sorted(spans, key=len, reverse=True):
         hit = dataset.resolve(span)
         if hit is not None:
-            resolved = hit
-            break
+            return hit
+    return None
+
+
+def ask(dataset: Dataset, index: RetrievalIndex, question: str) -> dict:
+    """Answer a free-text question from records, or abstain (FR-10/16)."""
+    resolved = _resolve_in_question(dataset, question)
     chunks = _relevant_chunks(index, question)
+    q_tokens = set(tokens(question))
+    # Abstain when nothing in the question names anything in the dataset
+    # (e.g. a malaria drug) — retrieval noise is not evidence (FR-10).
+    if resolved is None and not (q_tokens & _entity_tokens(dataset)):
+        return {"answer": ABSTAIN, "abstained": True, "citations": [],
+                "disclaimer": DISCLAIMER, "mode": "abstain"}
     if resolved is None and not chunks:
         return {"answer": ABSTAIN, "abstained": True, "citations": [],
                 "disclaimer": DISCLAIMER, "mode": "abstain"}

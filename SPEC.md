@@ -34,9 +34,12 @@ therapy (same salt twice, or two drugs of the same class — "collinearity").
 Every answer is grounded in a cited record and carries the disclaimer:
 "This is not medical advice. Please check with your doctor."
 
-The MVP covers ONE disease area — Type 2 Diabetes — end to end, well
-enough to demo to investors. Expansion to further disease areas is a
-post-MVP decision, not an MVP feature.
+The MVP is NOT constrained to one disease (scope correction
+2026-11-25, Arif): the interaction checker covers the most-used
+medicines across the major disease areas — the ~90% of real-world
+use (FR-25) — while deep, fully explained records are completed
+for Type 2 Diabetes first and added area by area. That breadth of
+checking, with diabetes depth, is what gets demoed to investors.
 
 ## Users
 
@@ -72,14 +75,16 @@ Data layer (diabetes-first):
   Every brand record carries its source.
 - FR-3: Maintain an interaction dataset for the MVP generics covering
   drug–drug pairs, drug–food/alcohol, and therapeutic duplication.
-  Coverage priority (decision 2026-11-25, Arif): the medicines that
-  make up ~90% of real-world use for a Type 2 Diabetes patient's
-  medicine list come first — the ~30 T2D generics plus the top
-  co-medications (antihypertensives, statins, antiplatelets, PPIs,
-  levothyroxine, common analgesics and antibiotics; context list
-  ~50 drugs) — with pairs checked across the whole combined set;
-  the long tail of rarely used medicines is a post-MVP expansion.
-  Each
+  Coverage priority (decisions 2026-11-25, Arif): the medicines
+  that make up ~90% of real-world use come first, ACROSS diseases —
+  not diabetes alone. The checkable universe (FR-25) spans the
+  major areas: diabetes, hypertension/cardiac, neurology and
+  psychiatry (neuro tablets: antiepileptics, antidepressants,
+  antipsychotics, neuropathic-pain agents, Parkinson's, dementia,
+  migraine), thyroid, gastrointestinal, pain/inflammation,
+  infections, respiratory, and allergy — with pairs checked across
+  the whole combined set; the long tail of rarely used medicines
+  is a post-MVP expansion. Each
   record with severity (Major / Moderate / Minor / Unknown — the
   Drugs.com convention, confirmed by the REA/reference study in
   docs/rea-reverse-engineering.md), mechanism, management note, and
@@ -198,6 +203,16 @@ Memory integration (added 2026-11-25, Arif's direction):
   keyless demo, and in live mode when the adapter is deployed.
   Memory-layer-pro's own guarantees carry over: tenant isolation,
   privacy screening on write, and user export/forget.
+- FR-25: Broad checkable universe: beyond the diabetes catalogue
+  (FR-1, which stays the deep, fully explained core), the checker
+  accepts the top-used generics across the major disease areas
+  listed in FR-3 (target ~250–400 generics, drawn from the DDInter
+  drug list intersected with Jan Aushadhi / NPPA and common Indian
+  brands, neuro tablets included). For these, the record carries
+  name, class (RxClass), and interaction/duplication coverage;
+  deep handling explanations are diabetes-complete in the MVP and
+  are added area by area afterwards. A medicine outside both sets
+  still abstains explicitly (FR-10).
 - FR-24: If the memory adapter is unreachable, the explorer still
   answers statelessly (checks and chat work; nothing is remembered)
   and says memory is unavailable — memory failure never blocks or
@@ -273,9 +288,12 @@ Memory integration (added 2026-11-25, Arif's direction):
 - No scraping of 1mg, PharmEasy, CIMS/MIMS, Drugs.com, or Medscape data.
   Reference products may be studied for behaviour and UX only (see
   docs/rea-reverse-engineering.md); their data and text are not reused.
-- Diabetes (Type 2) only. One host, Docker Compose. Python (FastAPI) +
-  PostgreSQL, reusing Clinivault-AI's grounded-generation + abstention
-  pattern where it fits.
+- Breadth-first checking, depth-first explanation (2026-11-25):
+  the checker covers the ~90% most-used medicines across diseases
+  (FR-25); deep records are diabetes-complete first. One host,
+  Docker Compose. Python (FastAPI) + PostgreSQL, reusing
+  Clinivault-AI's grounded-generation + abstention pattern where
+  it fits.
 - Keys and secrets in environment only, never in chat, files, or the
   repo. Git delivery follows Arif's standing rule: commits authored by
   Arif only, delivered as a bundle he pushes himself.
@@ -286,8 +304,10 @@ Memory integration (added 2026-11-25, Arif's direction):
   person. Information and education for qualified professionals only.
 - No payments, subscriptions, user accounts, or app-store release in
   the MVP (that is the sellable version, a separate spec).
-- No disease areas beyond Type 2 Diabetes; no Ayurvedic/herbal product
-  database beyond dataset food/supplement interaction records.
+- No deep-explanation records beyond the areas actually built
+  (diabetes first); no Ayurvedic/herbal product database beyond
+  dataset food/supplement interaction records. (Interaction
+  checking across disease areas IS in scope — FR-25.)
 - No native mobile apps; the PWA is the MVP client.
 - No claim of clinical verification beyond the review state actually
   recorded per record (I4).

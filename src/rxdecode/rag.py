@@ -116,7 +116,7 @@ class RetrievalIndex:
         self.chunks = chunks
         self.embedder = embedder
         self.vectors = embedder.encode([c["text"] for c in chunks])
-        self.fts = sqlite3.connect(":memory:")
+        self.fts = sqlite3.connect(":memory:", check_same_thread=False)
         self.fts.execute("CREATE VIRTUAL TABLE chunks USING fts5(id UNINDEXED, text)")
         self.fts.executemany("INSERT INTO chunks (id, text) VALUES (?, ?)",
                              [(c["id"], c["text"]) for c in chunks])

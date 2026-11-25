@@ -39,7 +39,9 @@ def candidates_from_text(dataset: Dataset, text: str, limit: int = 5) -> list[di
         if b["brand"].lower() in lowered:
             found[b["id"]] = {"kind": "brand", "id": b["id"], "name": b["brand"],
                               "matched_text": b["brand"], "needs_confirmation": True}
-    return list(found.values())[:limit]
+    # Most specific (longest) match first — "Glycomet-GP 1" beats "Glycomet".
+    return sorted(found.values(),
+                  key=lambda c: -len(c["matched_text"]))[:limit]
 
 
 def _gemini_extract_text(image_bytes: bytes, media_type: str) -> str | None:

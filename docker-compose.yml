@@ -1,0 +1,20 @@
+# RxDecode MVP stack (FR-17). One small host, keyless demo by default.
+# Deviation from SPEC's "API + database" wording, recorded as a Genesis
+# decision: the MVP dataset ships as versioned JSON files loaded
+# in-process (the check path is in-memory and sub-second, NFR-1); the
+# data model is relational (catalogue / brands / interactions tables in
+# file form) and ports to PostgreSQL unchanged when a deployment needs
+# it. Memory runs in Memory-layer-pro's labelled mock mode unless a
+# live adapter is configured via the environment.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RXDECODE_MEMORY_MODE: "${RXDECODE_MEMORY_MODE:-mock}"
+      MEMORY_LAYER_URL: "${MEMORY_LAYER_URL:-}"
+      MEMORY_LAYER_API_KEY: "${MEMORY_LAYER_API_KEY:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      RXDECODE_DAILY_CAP: "${RXDECODE_DAILY_CAP:-1000}"
+    restart: unless-stopped

@@ -76,11 +76,16 @@ class Dataset:
         for g in self.generics.values():
             if g["name"].lower() == q or g["id"] == q:
                 return {"kind": "generic", "record": g}
-        brand_hits = [b for b in self.brands.values() if q in b["brand"].lower()]
+        if len(q) < 3:
+            return None  # too short for substring matching ("is" -> Istamet)
+        import re as _re
+        bounded = lambda text: _re.search(  # noqa: E731 - word-boundary match
+            r"(?<![a-z0-9])" + _re.escape(q) + r"(?![a-z0-9])", text) is not None
+        brand_hits = [b for b in self.brands.values() if bounded(b["brand"].lower())]
         if brand_hits:
             return {"kind": "brand", "record": min(brand_hits, key=lambda b: len(b["brand"]))}
         gen_hits = [g for g in self.generics.values()
-                    if q in g["name"].lower() or q in g["id"].replace("_", " ")]
+                    if bounded(g["name"].lower()) or bounded(g["id"].replace("_", " "))]
         if gen_hits:
             return {"kind": "generic", "record": gen_hits[0]}
         return None

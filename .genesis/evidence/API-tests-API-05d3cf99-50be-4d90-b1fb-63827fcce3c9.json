@@ -1,0 +1,30 @@
+{
+  "task": "API",
+  "gate": "tests-API",
+  "kind": "command",
+  "attempt": "05d3cf99-50be-4d90-b1fb-63827fcce3c9",
+  "command": "python3 -m pytest tests/test_api.py -q",
+  "started_at": "2026-11-25T01:58:58.626Z",
+  "observed_at": "2026-11-25T01:59:01.259Z",
+  "exit_code": null,
+  "signal": "SIGKILL",
+  "stdout": "",
+  "stderr": "",
+  "failure": "configuration-changed",
+  "receipt": null,
+  "revision": {
+    "commit": "988243f0d7dc355ea97d2a2e34dd8030bbac5859",
+    "dirty": true
+  },
+  "source_hash": "cae20e2d6d98e9d58ac0ec519b4854fa2dffeaabd786eb69fabe819e46dfabcb",
+  "before_hash": "90afc1e3a9352202dbb094ff20a5472d0d0acff53b8b959fd8aa350ee359dbd3",
+  "config_hash": "ac97c0f9e6b5468799781c2da0b316b45aafa3c3222597666d6737571685bbbb",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "e6623e29a2a7a2a659655bcd36625902e6aa6f93587d492db03331edd2fd1bf5"
+}

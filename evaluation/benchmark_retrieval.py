@@ -20,10 +20,19 @@ import os
 import sys
 from pathlib import Path
 
-# HF downloads on this VM: clean bracketed IPv6 entries from NO_PROXY and
-# disable Xet (403 through the proxy) — lessons from the Clinivault run.
-_no_proxy = os.environ.get("NO_PROXY", "")
-os.environ["NO_PROXY"] = ",".join(p for p in _no_proxy.split(",") if "[" not in p)
+# HF downloads on this VM: proxy env vars contain bracketed IPv6 entries
+# that httpx cannot parse ("Invalid port: ':1]'") — drop any proxy value
+# containing '[' from every proxy variable, and disable Xet (403 through
+# the proxy). Lessons from the Clinivault run and the first attempt here.
+for _var in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY",
+             "no_proxy", "NO_PROXY", "all_proxy", "ALL_PROXY"):
+    _val = os.environ.get(_var, "")
+    if "[" in _val:
+        _clean = ",".join(p for p in _val.split(",") if "[" not in p)
+        if _clean:
+            os.environ[_var] = _clean
+        else:
+            os.environ.pop(_var, None)
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))

@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:55:08.227Z"
+    "updated_at": "2026-11-25T01:59:14.204Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,19 +23,19 @@
     }
   },
   "lifecycle": {
-    "phase": "build",
+    "phase": "specification",
     "status": "active",
-    "active_task": "API",
+    "active_task": "SPEC-1",
     "blocker": null,
-    "next_action": "Run the task pre-flight."
+    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
   },
   "commands": {},
   "workflow": {
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T01:39:18.575Z",
-      "source_hash": "7559cf0983c2ac02a84484ff3896a6841d6e9ea81b734c5a794d75d0a3c411d7",
+      "at": "2026-11-25T01:59:14.203Z",
+      "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -62,6 +62,7 @@
         "FR-22",
         "FR-23",
         "FR-24",
+        "FR-25",
         "FR-3",
         "FR-4",
         "FR-5",
@@ -77,22 +78,17 @@
       ]
     },
     "plan_check": {
-      "at": "2026-11-25T01:39:47.874Z",
+      "at": "2026-11-25T01:58:51.374Z",
       "source_hash": "0e3d810cf3556b78fad5c1744c34c64c7e1effb0cb898241c0d1084088d5060c"
     },
-    "plan_approval": {
-      "human": "Arif",
-      "reason": "Owner instructed start build 2026-11-25, test at each step; hosting deferred, build first",
-      "at": "2026-11-25T01:39:50.988Z",
-      "source_hash": "0e3d810cf3556b78fad5c1744c34c64c7e1effb0cb898241c0d1084088d5060c"
-    }
+    "plan_approval": null
   },
   "artifacts": [
     {
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "approved",
+      "status": "checked",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -119,6 +115,7 @@
         "FR-22",
         "FR-23",
         "FR-24",
+        "FR-25",
         "FR-3",
         "FR-4",
         "FR-5",
@@ -132,13 +129,8 @@
         "NFR-4",
         "NFR-5"
       ],
-      "source_hash": "7559cf0983c2ac02a84484ff3896a6841d6e9ea81b734c5a794d75d0a3c411d7",
-      "approval": {
-        "human": "Arif",
-        "reason": "Owner direction in chat 2026-11-25: free MVP for investors, 50 USD budget allocation, name RxDecode confirmed, instructed start build with RAG pipeline (multi-embedding comparison, hybrid, reranker if measured) and Memory-layer-pro integration; uncorrected open-question defaults adopted, Q4 reviewer stays open with draft marking",
-        "at": "2026-11-25T01:39:31.277Z",
-        "source_hash": "7559cf0983c2ac02a84484ff3896a6841d6e9ea81b734c5a794d75d0a3c411d7"
-      }
+      "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
+      "approval": null
     }
   ],
   "assumptions": [],
@@ -173,6 +165,16 @@
       "recorded_at": "2026-11-25T01:55:08.226Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-a58d7b87",
+      "title": "Scope clarified: interaction coverage spans diseases (diabetes deep, neuro and other areas checkable), 90% most-used first",
+      "text": "Arif 2026-11-25 correction: not diabetes co-medications only - the interaction checker must cover many medicines across diseases: diabetes in depth, plus neuro tablets (antiepileptics, antidepressants, antipsychotics, neuropathic-pain, Parkinsons, dementia, migraine) and the other major areas (cardiac/HTN, thyroid, GI, pain, infections, respiratory, allergy). Deep handling explanations stay diabetes-complete for the MVP; the broader set is checkable (interactions + duplication via RxClass + basic records). This is the ~90% most-used set; the long tail follows.",
+      "status": "accepted",
+      "source": "chat 2026-11-25",
+      "recorded_at": "2026-11-25T01:58:59.745Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -190,7 +192,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "done",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -203,13 +205,8 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pass",
-          "evidence": {
-            "human": "Arif",
-            "reason": "Owner direction in chat 2026-11-25: free MVP for investors, 50 USD budget allocation, name RxDecode confirmed, instructed start build with RAG pipeline (multi-embedding comparison, hybrid, reranker if measured) and Memory-layer-pro integration; uncorrected open-question defaults adopted, Q4 reviewer stays open with draft marking",
-            "source_hash": "f826b0ce02a8cad72e80ad59432a5baba5a93c19b2f958190da248497120720c",
-            "observed_at": "2026-11-25T01:39:31.277Z"
-          },
+          "status": "pending",
+          "evidence": null,
           "kind": "review"
         }
       ],
@@ -219,7 +216,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T01:39:31.277Z"
+      "updated_at": "2026-11-25T01:59:14.204Z"
     },
     {
       "id": "DATA",
@@ -492,8 +489,14 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_api.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "fail",
+          "evidence": {
+            "path": ".genesis/evidence/API-tests-API-05d3cf99-50be-4d90-b1fb-63827fcce3c9.json",
+            "hash": "e6623e29a2a7a2a659655bcd36625902e6aa6f93587d492db03331edd2fd1bf5",
+            "source_hash": "cae20e2d6d98e9d58ac0ec519b4854fa2dffeaabd786eb69fabe819e46dfabcb",
+            "config_hash": "ac97c0f9e6b5468799781c2da0b316b45aafa3c3222597666d6737571685bbbb",
+            "observed_at": "2026-11-25T01:59:01.259Z"
+          }
         },
         {
           "id": "independent-review",
@@ -536,7 +539,7 @@
     {
       "id": "PHOTOUI",
       "outcome": "M4 photo strip identification with user confirmation, PWA chat UI, report export, keyless demo mode",
-      "state": "queued",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -571,7 +574,48 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.389Z",
-      "updated_at": "2026-11-25T01:39:32.389Z"
+      "updated_at": "2026-11-25T01:39:32.389Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "SPEC.md": "5a11d191fe76881dc1f95eb8aca4089175eec29d97880c6491956bce8de2cb51",
+        "data/README.md": "13ce755d8f09facfa65014e81e6898a11ab012bb4bfba5566a6c9610ce4540ae",
+        "data/brands.json": "15f30c1fcd2ba8a876a916b7575c44daf5eb64df58eafe44d249ca0e55a0f351",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "10c4ed6d2829ad6e174c6419f1f7ecc61015d8d94d94cc3e34791841a8efb946",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "ac871b049fa907d836f5de778c5cbb2b4ba55fe041ade61604674730f4a1de07",
+        "data/interactions_seed.json": "01706d7c3fc460b84fc5f77faaa2762d47939193c48d0d5fecc2855693b0c41c",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "66199707e7a533a26db153514fd98ade4a52750ca6a2a53994bf43ca0820531f",
+        "evaluation/benchmark_results.json": "dc81e172b85f3b85682ff5840b2e04b53a348330c2eb8bd58a51227bb7bfc363",
+        "evaluation/benchmark_retrieval.py": "79e96272c00f6525a5aa4fc18d5d8cbecff59f8b0dd76b94d2a227efaec4ae86",
+        "evaluation/eval_set.json": "2a69dc8815d8bb0b6ba015e5cec3dc2033defff852f99ef5fb53cbd4fa827ed9",
+        "evaluation/retrieval_config.json": "ad6205f455cd43f04a09369147161aec10b6214be9c01e34fafedbcdde91d9bd",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "e673c0f99347ff38ad0f19a952e1ed2e317bd0b71a92c27a39dc839c8ae5164c",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "3ca358c338e8cce3d515d7c4f8f6311776841014c3d7b08a2c18c45079fe7a71",
+        "src/rxdecode/checker.py": "7899968f25b9a389fee569351dd6d5301095babdc71ff38908af802055aa849a",
+        "src/rxdecode/data.py": "be8c56770de302ea1bbcfd08ed1c3108106500cecdb894c7f12d7e19b64a65c6",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "2b0c13af683860bb35ae9766edc80cc50df791c4a36bb290c5be13a5e8ca23da",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5dfd2655a32d2e5e37ded1137bf95559f640f0c241f352b237b86443d09a0874",
+        "tests/test_checker.py": "381cf254b1f51e942019e2e3b3c5f1796d18aae873372ddac0f32ce6be90dc3f",
+        "tests/test_data.py": "3fdc86b58efe37c6eaf4d755cf47ac4cb23ecc7aa479488ee7bc91cb97f97b15",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "06e23278d138dbf2af3ee81406915000f45c9f0caf28fcb4eddce3e34017c4c7",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "DEMO",
@@ -1036,6 +1080,24 @@
       "human": "Marley",
       "reason": "Self-review against SPEC FR-6..FR-10, NFR-5, AC-2/AC-3 (labelled self-review): frozen 17-case set incl. all 3 FR-14 demo cases passes.",
       "revision": null
+    },
+    {
+      "id": "c3770c6a-806c-4d0e-ac13-5b54ba5ed45c",
+      "at": "2026-11-25T01:58:57.642Z",
+      "action": "pause",
+      "task": "PHOTOUI",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "7f7ae8cd-a196-4393-97d1-aa16f8328651",
+      "at": "2026-11-25T01:58:58.075Z",
+      "action": "resume",
+      "task": "API",
+      "human": null,
+      "reason": null,
+      "revision": null
     }
   ],
   "attempts": [
@@ -1158,6 +1220,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-11-25T01:48:43.529Z"
+    },
+    {
+      "id": "05d3cf99-50be-4d90-b1fb-63827fcce3c9",
+      "task": "API",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_api.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 25048,
+      "child_pid": 25084,
+      "started_at": "2026-11-25T01:58:58.626Z",
+      "status": "failed",
+      "before_hash": "90afc1e3a9352202dbb094ff20a5472d0d0acff53b8b959fd8aa350ee359dbd3",
+      "config_hash": "ac97c0f9e6b5468799781c2da0b316b45aafa3c3222597666d6737571685bbbb",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "configuration-changed",
+      "ended_at": "2026-11-25T01:59:01.259Z"
     }
   ],
   "authorizations": [],

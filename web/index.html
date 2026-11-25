@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxDecode — Indian diabetes medicine explorer</title>
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22RxDecode%22,%22short_name%22:%22RxDecode%22,%22display%22:%22standalone%22,%22start_url%22:%22/%22}">
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f6f8f7;color:#17301f}
+ header{background:#14532d;color:#fff;padding:14px 18px}
+ main{max-width:860px;margin:0 auto;padding:16px}
+ section{background:#fff;border:1px solid #d8e2da;border-radius:10px;padding:14px;margin-bottom:14px}
+ input,button,textarea{font-size:15px;padding:8px;border-radius:6px;border:1px solid #b9c8bc}
+ button{background:#14532d;color:#fff;cursor:pointer}
+ .chip{display:inline-block;background:#e3efe5;border-radius:14px;padding:3px 10px;margin:2px}
+ .sev-Major{color:#b91c1c;font-weight:700}.sev-Moderate{color:#b45309;font-weight:700}.sev-Minor{color:#475569}
+ .disc{font-style:italic;color:#555;border-top:1px solid #ddd;margin-top:10px;padding-top:8px}
+ li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>RxDecode</h1><div>Indian diabetes medicines: identify, explain, check together.</div></header>
+<main>
+<section>
+ <h2>1. Pick medicines (brand or generic)</h2>
+ <input id="q" placeholder="e.g. Glycomet-GP, Janumet, metformin" size="34">
+ <button onclick="search()">Search</button>
+ <div id="results"></div>
+ <div>Selected: <span id="selected"></span></div>
+ <button onclick="runCheck()">Run combined check</button>
+ <button onclick="saveList()">Remember my list</button>
+ <button onclick="recallList()">Recall my list</button>
+ <div id="report"></div>
+</section>
+<section>
+ <h2>2. Ask about a medicine</h2>
+ <input id="question" placeholder="e.g. How is metformin cleared from the body?" size="44">
+ <button onclick="ask()">Ask</button>
+ <div id="answer"></div>
+</section>
+<section>
+ <h2>3. Photo of a strip</h2>
+ <input type="file" id="photo" accept="image/*">
+ <input id="ocr" placeholder="…or paste the text printed on the strip" size="34">
+ <button onclick="identify()">Identify</button>
+ <div id="candidates"></div>
+</section>
+<section>
+ <h2>4. Investor demo cases (keyless)</h2>
+ <button onclick="demo()">Load demo cases</button>
+ <div id="demo"></div>
+</section>
+<p class="disc">This is not medical advice. Please check with your doctor.</p>
+</main>
+<script>
+let selected = [];
+const userId = "demo-user";
+async function j(url, opts) { const r = await fetch(url, opts); return r.json(); }
+function renderSelected() {
+  document.getElementById('selected').innerHTML =
+    selected.map((s, i) => `<span class="chip">${s} <a href="#" onclick="selected.splice(${i},1);renderSelected();return false">×</a></span>`).join('');
+}
+async function search() {
+  const q = document.getElementById('q').value;
+  const d = await j('/v1/medicines?q=' + encodeURIComponent(q));
+  document.getElementById('results').innerHTML = d.results.map(r =>
+    `<div><button onclick="selected.push('${r.name.replace(/'/g, "")}');renderSelected()">+ ${r.name}</button> <small>${r.kind} · ${r.company}</small></div>`).join('');
+}
+function renderReport(rep, el) {
+  const ints = rep.interactions.map(i => `<li><span class="sev-${i.severity}">${i.severity}</span>: ${i.a} + ${i.b} — ${i.mechanism}<br><small>${i.management} (source: ${i.source})</small></li>`).join('');
+  const dups = rep.duplications.map(d => `<li>${d.detail}</li>`).join('');
+  const food = rep.food.map(f => `<li><span class="sev-${f.severity}">${f.severity}</span>: ${f.a} + ${f.b} — ${f.mechanism}</li>`).join('');
+  const abst = rep.abstentions.map(a => `<li>${a}</li>`).join('');
+  el.innerHTML = `<h3>Report</h3><p>Components checked: ${rep.components.join(', ')}</p>
+    <h4>Interactions</h4><ul>${ints || '<li>None found in the dataset</li>'}</ul>
+    <h4>Duplicate therapy</h4><ul>${dups || '<li>None</li>'}</ul>
+    <h4>Food / alcohol</h4><ul>${food || '<li>None</li>'}</ul>
+    <ul>${abst}</ul><p class="disc">${rep.disclaimer}</p>`;
+}
+async function runCheck() {
+  const rep = await j('/v1/check', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({medicines: selected, context: []})});
+  renderReport(rep, document.getElementById('report'));
+}
+async function saveList() {
+  const d = await j('/v1/memory/medicines', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({user_id: userId, medicines: selected})});
+  alert('Memory (' + d.memory_mode + '): saved. List now: ' + d.medicines.join(', '));
+}
+async function recallList() {
+  const d = await j('/v1/memory/medicines?user_id=' + userId);
+  selected = d.medicines || []; renderSelected();
+}
+async function ask() {
+  const q = document.getElementById('question').value;
+  const d = await j('/v1/ask', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({question: q})});
+  const cites = (d.citations || []).map(c => `[${c.record_id}]`).join(' ');
+  document.getElementById('answer').innerHTML =
+    `<p>${d.answer.replace(/\n/g, '<br>')}</p><p><small>Citations: ${cites} · mode: ${d.mode}</small></p><p class="disc">${d.disclaimer}</p>`;
+}
+async function identify() {
+  const ocr = document.getElementById('ocr').value;
+  let payload = {ocr_text: ocr || null};
+  const file = document.getElementById('photo').files[0];
+  if (file && !ocr) {
+    const buf = await file.arrayBuffer();
+    let bin = ''; new Uint8Array(buf).forEach(b => bin += String.fromCharCode(b));
+    payload = {image_base64: btoa(bin), media_type: file.type};
+  }
+  const d = await j('/v1/identify', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)});
+  document.getElementById('candidates').innerHTML = d.message + '<br>' +
+    d.candidates.map(c => `<button onclick="selected.push('${c.name.replace(/'/g, "")}');renderSelected()">Confirm: ${c.name}</button>`).join(' ');
+}
+async function demo() {
+  const d = await j('/v1/demo');
+  document.getElementById('demo').innerHTML = d.cases.map((c, i) =>
+    `<div><h4>${c.title}: ${c.medicines.join(' + ')}</h4><div id="demo${i}"></div></div>`).join('');
+  d.cases.forEach((c, i) => renderReport(c.report, document.getElementById('demo' + i)));
+}
+</script>
+</body>
+</html>
