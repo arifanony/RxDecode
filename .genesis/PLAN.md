@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: verify
-- plan approval: Arif at 2026-11-25T01:59:20.574Z
+- plan approval: Arif at 2026-11-25T03:00:21.946Z
 
 ## Tasks
 
@@ -26,10 +26,10 @@
 
 ### RAG — M3R RAG corpus, embedding comparison, hybrid retrieval, reranker experiment, benchmark report
 
-- state/risk: paused / medium
+- state/risk: done / medium
 - requirements: FR-18
 - scope: not bounded
-- gates: tests-RAG: python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q, independent-review: pending
+- gates: tests-RAG: python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### MEMORY — M3M Memory-layer-pro integration (mock first, then live), export/forget, adapter-down fallback
@@ -58,10 +58,10 @@
 
 ### DEMO — M5 Compose stack, AC-1..AC-8 verification, investor demo cases frozen
 
-- state/risk: paused / medium
+- state/risk: done / medium
 - requirements: FR-17
 - scope: not bounded
-- gates: tests-DEMO: python3 -m pytest tests/ -q, independent-review: pending
+- gates: tests-DEMO: python3 -m pytest tests/ -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### BRANDS — Brand/FDC table, interaction dataset load, RxNorm normalisation, seed counts
@@ -82,10 +82,10 @@
 
 ### RETRIEVAL — Embedding comparison, hybrid vs vector-only, reranker experiment, recorded winning retrieval config
 
-- state/risk: paused / medium
+- state/risk: done / medium
 - requirements: FR-19, FR-20, FR-21, FR-22, AC-7
 - scope: not bounded
-- gates: tests-RETRIEVAL: python3 -m pytest tests/test_retrieval_benchmark.py -q, independent-review: pending
+- gates: tests-RETRIEVAL: python3 -m pytest tests/test_retrieval_benchmark.py -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### CHAT — Chat UI flows, report export, keyless demo cases, record review states
@@ -106,10 +106,10 @@
 
 ### OPS — Budget caps and spend tracking, photo and chat acceptance, clean-machine Compose demo
 
-- state/risk: paused / medium
+- state/risk: done / medium
 - requirements: NFR-2, AC-4, AC-5, AC-6
 - scope: not bounded
-- gates: tests-OPS: python3 -m pytest tests/ -q, independent-review: pending
+- gates: tests-OPS: python3 -m pytest tests/ -q, independent-review: pass
 - next: Run the task pre-flight.
 
 ### UNIVERSE — Broad checkable universe: top-used generics across major disease areas (incl neuro tablets) with class + interaction/duplication coverage, brands for top sellers

@@ -1,0 +1,30 @@
+{
+  "task": "RAG",
+  "gate": "tests-RAG",
+  "kind": "command",
+  "attempt": "aa45b9b2-c324-4222-aa5b-b54fe7b7cefe",
+  "command": "python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q",
+  "started_at": "2026-11-25T02:59:14.264Z",
+  "observed_at": "2026-11-25T02:59:19.533Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "........                                                                 [100%]\n8 passed in 3.54s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "bb6eefd0a3cd6674c53566966e6cd3103db7e39e",
+    "dirty": true
+  },
+  "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "before_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "config_hash": "e4183cd0d4a59c33c3300d845fcdbc43ef4549e48155ca40dc19a2680278c2e2",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "d6849a3d4dbb2619f06385175cb310868ffd9643ba4c76993022932bb7774236"
+}

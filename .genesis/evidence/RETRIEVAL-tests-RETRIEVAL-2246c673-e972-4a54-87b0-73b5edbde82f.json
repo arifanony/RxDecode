@@ -1,0 +1,30 @@
+{
+  "task": "RETRIEVAL",
+  "gate": "tests-RETRIEVAL",
+  "kind": "command",
+  "attempt": "2246c673-e972-4a54-87b0-73b5edbde82f",
+  "command": "python3 -m pytest tests/test_retrieval_benchmark.py -q",
+  "started_at": "2026-11-25T02:59:38.006Z",
+  "observed_at": "2026-11-25T02:59:40.290Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "..                                                                       [100%]\n2 passed in 0.01s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "bb6eefd0a3cd6674c53566966e6cd3103db7e39e",
+    "dirty": true
+  },
+  "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "before_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "config_hash": "533fabe5bcc4105e0ac5dd7c635f90e046c79fc6a82b432f6ac877f5093f974c",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "255e27e6971e10bea0f50a37b7f6f3a7939fc436c56af620e982c3d7b4fd3f0b"
+}

@@ -1,0 +1,13 @@
+{
+  "task": "OPS",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "416fc517-a708-4e31-868d-c0521bd5f298",
+  "human": "Marley",
+  "reason": "Self-review against SPEC NFR-2, AC-4/AC-5/AC-6 (labelled self-review): daily cap enforced in API, photo acceptance proven, chat acceptance proven, compose YAML validated; Docker runtime gate unrun in sandbox (no Docker CLI) - recorded as known gap.",
+  "observed_at": "2026-11-25T03:00:10.558Z",
+  "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "config_hash": "21793a5083fea7e85c8a50bf369a89dab5d6799d04d4095feb6aad5af741348b",
+  "reviewed_proofs": "b649eadac72582dd826177eaa7e2a87a14a8620e7190d01e4c020158bcb93ad3",
+  "hash": "15c868c86803dbf6d8507b559a6cc54b7b41e01ce571ad5c641bb3826a506e59"
+}

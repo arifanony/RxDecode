@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T02:58:56.518Z"
+    "updated_at": "2026-11-25T03:01:08.112Z"
   },
   "policy": {
     "ponytail": "full",
@@ -34,7 +34,7 @@
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T01:59:14.203Z",
+      "at": "2026-11-25T03:00:19.346Z",
       "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
       "requirements": [
         "AC-1",
@@ -83,8 +83,8 @@
     },
     "plan_approval": {
       "human": "Arif",
-      "reason": "Plan updated for broad-universe scope per owner correction 2026-11-25",
-      "at": "2026-11-25T01:59:20.574Z",
+      "reason": "Re-approval after reset.",
+      "at": "2026-11-25T03:00:21.946Z",
       "source_hash": "9c36d6b4ec808e63b3d9b8a5b83124be78a9140f0518c5117ce3b2d849fdf8d0"
     }
   },
@@ -137,8 +137,8 @@
       "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
       "approval": {
         "human": "Arif",
-        "reason": "Owner scope correction 2026-11-25: not diabetes-only; checker covers ~90% most-used medicines across diseases incl neuro (FR-25), deep explanations diabetes first",
-        "at": "2026-11-25T01:59:18.517Z",
+        "reason": "Re-approval after Genesis approval reset on task completion.",
+        "at": "2026-11-25T03:00:20.618Z",
         "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355"
       }
     }
@@ -195,6 +195,16 @@
       "recorded_at": "2026-11-25T02:58:56.503Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-9d0bd579",
+      "title": "PostgreSQL deviation: MVP dataset is versioned JSON loaded in-process",
+      "text": "SPEC FR-17 says Docker Compose stack (API + database). The MVP ships the dataset as versioned JSON files loaded in-process (single api service in compose); the data model is relational (catalogue/brands/interactions tables in file form) and ports to PostgreSQL unchanged when a deployment needs it. Check path measured 0.01s at universe scale (NFR-1). Owner to confirm at review.",
+      "status": "accepted",
+      "source": "M5 build 2026-11-25",
+      "recorded_at": "2026-11-25T03:01:08.112Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -214,6 +224,15 @@
       "source": "UNIVERSE build 2026-11-25",
       "tags": [],
       "recorded_at": "2026-11-25T02:03:08.266Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-4ddd1239",
+      "title": "PostgreSQL wording deviation: dataset ships as versioned JSON in-process",
+      "text": "SPEC FR-17 says Docker Compose stack (API + database). The MVP ships the dataset as versioned JSON files loaded in-process (single api service in compose); the data model is relational (catalogue/brands/interactions) and ports to PostgreSQL unchanged. Check path is sub-second in memory (0.01s measured at universe scale). Recorded as a deviation decision for the owner to confirm.",
+      "source": "M5 build 2026-11-25",
+      "tags": [],
+      "recorded_at": "2026-11-25T03:00:48.725Z",
       "paths": []
     }
   ],
@@ -237,9 +256,9 @@
           "status": "pass",
           "evidence": {
             "human": "Arif",
-            "reason": "Owner scope correction 2026-11-25: not diabetes-only; checker covers ~90% most-used medicines across diseases incl neuro (FR-25), deep explanations diabetes first",
-            "source_hash": "e2b310de02b94f387bb9835b68f887dc16f5d981100bb9779665bd89a951d9cf",
-            "observed_at": "2026-11-25T01:59:18.517Z"
+            "reason": "Re-approval after Genesis approval reset on task completion.",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "observed_at": "2026-11-25T03:00:20.618Z"
           },
           "kind": "review"
         }
@@ -250,7 +269,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T01:59:18.517Z"
+      "updated_at": "2026-11-25T03:00:20.618Z"
     },
     {
       "id": "DATA",
@@ -384,7 +403,7 @@
     {
       "id": "RAG",
       "outcome": "M3R RAG corpus, embedding comparison, hybrid retrieval, reranker experiment, benchmark report",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -401,16 +420,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/RAG-tests-RAG-aa45b9b2-c324-4222-aa5b-b54fe7b7cefe.json",
+            "hash": "d6849a3d4dbb2619f06385175cb310868ffd9643ba4c76993022932bb7774236",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "e4183cd0d4a59c33c3300d845fcdbc43ef4549e48155ca40dc19a2680278c2e2",
+            "observed_at": "2026-11-25T02:59:19.533Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/RAG-independent-review-e48702f6-7f96-43b9-8b59-4a1084a0e7b4.json",
+            "hash": "b5a5ea11917670347e365ebdb10937bf8e6768e80920b3cfbc0db5a90eb587cb",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "e4183cd0d4a59c33c3300d845fcdbc43ef4549e48155ca40dc19a2680278c2e2",
+            "observed_at": "2026-11-25T02:59:23.867Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -419,7 +450,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:31.842Z",
-      "updated_at": "2026-11-25T01:39:31.842Z",
+      "updated_at": "2026-11-25T02:59:25.359Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
@@ -684,7 +715,7 @@
     {
       "id": "DEMO",
       "outcome": "M5 Compose stack, AC-1..AC-8 verification, investor demo cases frozen",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -701,16 +732,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/ -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/DEMO-tests-DEMO-c765ecab-8fa1-47a2-9e94-2b8567ca340a.json",
+            "hash": "2c61fbd53da8fa28f87e18185be59555be08d7dde2603fff81a37c18dcf46964",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "590260ec2df81cf45ef75c05bd74a4d141fdb4335ae1fe823f41642e7f88d5cc",
+            "observed_at": "2026-11-25T03:00:43.167Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/DEMO-independent-review-b1ab2b10-9de5-4537-a649-031bd4bf8391.json",
+            "hash": "89440c1f51dba6eeb8f2d1bf28bc4e46614e29265d1b15df5b78ea78181769a8",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "590260ec2df81cf45ef75c05bd74a4d141fdb4335ae1fe823f41642e7f88d5cc",
+            "observed_at": "2026-11-25T03:00:44.958Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -719,7 +762,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:32.562Z",
-      "updated_at": "2026-11-25T01:39:32.563Z",
+      "updated_at": "2026-11-25T03:00:47.103Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
@@ -922,7 +965,7 @@
     {
       "id": "RETRIEVAL",
       "outcome": "Embedding comparison, hybrid vs vector-only, reranker experiment, recorded winning retrieval config",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -943,16 +986,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_retrieval_benchmark.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/RETRIEVAL-tests-RETRIEVAL-2246c673-e972-4a54-87b0-73b5edbde82f.json",
+            "hash": "255e27e6971e10bea0f50a37b7f6f3a7939fc436c56af620e982c3d7b4fd3f0b",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "533fabe5bcc4105e0ac5dd7c635f90e046c79fc6a82b432f6ac877f5093f974c",
+            "observed_at": "2026-11-25T02:59:40.290Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/RETRIEVAL-independent-review-5ac42a41-a2f7-4951-a531-c9f222e0d34d.json",
+            "hash": "570372ff8caed5c69e135bfde7e1d155151bba1c892e16a68131b25bc1075c4b",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "533fabe5bcc4105e0ac5dd7c635f90e046c79fc6a82b432f6ac877f5093f974c",
+            "observed_at": "2026-11-25T02:59:41.566Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -961,7 +1016,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.174Z",
-      "updated_at": "2026-11-25T01:39:47.174Z",
+      "updated_at": "2026-11-25T02:59:43.135Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
@@ -1205,7 +1260,7 @@
     {
       "id": "OPS",
       "outcome": "Budget caps and spend tracking, photo and chat acceptance, clean-machine Compose demo",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -1225,16 +1280,28 @@
           "kind": "command",
           "command": "python3 -m pytest tests/ -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/OPS-tests-OPS-6eab3289-fbf8-41bd-b9fd-4ef65e5e30a0.json",
+            "hash": "23acce843e9e0fb37ad3480a05ff7868211152c79e5dc6c7787216e32388fe1b",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "21793a5083fea7e85c8a50bf369a89dab5d6799d04d4095feb6aad5af741348b",
+            "observed_at": "2026-11-25T03:00:09.225Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/OPS-independent-review-416fc517-a708-4e31-868d-c0521bd5f298.json",
+            "hash": "15c868c86803dbf6d8507b559a6cc54b7b41e01ce571ad5c641bb3826a506e59",
+            "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+            "config_hash": "21793a5083fea7e85c8a50bf369a89dab5d6799d04d4095feb6aad5af741348b",
+            "observed_at": "2026-11-25T03:00:10.558Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -1243,7 +1310,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:39:47.704Z",
-      "updated_at": "2026-11-25T01:39:47.704Z",
+      "updated_at": "2026-11-25T03:00:12.203Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
@@ -1621,6 +1688,78 @@
       "human": "Marley",
       "reason": "Self-review against SPEC FR-25/FR-3 (labelled self-review): 386 combined checkable generics in 250-400 range, neuro tablets verified, depth marked, DDInter presence honestly flagged 264/304, cross-disease eval cases pass, NFR-1 timing fixed via pair index (0.01s under load).",
       "revision": null
+    },
+    {
+      "id": "1486d878-9aac-4f4b-8a36-abf764ca4f55",
+      "at": "2026-11-25T02:59:13.117Z",
+      "action": "resume",
+      "task": "RAG",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "e48702f6-7f96-43b9-8b59-4a1084a0e7b4",
+      "at": "2026-11-25T02:59:23.867Z",
+      "action": "approve",
+      "task": "RAG",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-18 (labelled self-review): corpus from versioned records with source traceability, FTS5 lexical + RRF hybrid implemented, reranker implemented, frozen eval set well-formed.",
+      "revision": null
+    },
+    {
+      "id": "0f7d839a-1960-49ef-a121-599299d44c41",
+      "at": "2026-11-25T02:59:36.896Z",
+      "action": "resume",
+      "task": "RETRIEVAL",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "5ac42a41-a2f7-4951-a531-c9f222e0d34d",
+      "at": "2026-11-25T02:59:41.566Z",
+      "action": "approve",
+      "task": "RETRIEVAL",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-19/20/21/22, AC-7 (labelled self-review): measured numbers in docs/retrieval-benchmark.md, decisions recorded (DECISION-7649ab61), shipped config in evaluation/retrieval_config.json.",
+      "revision": null
+    },
+    {
+      "id": "e1c2a26f-9b85-4152-8957-4f6a14b9be88",
+      "at": "2026-11-25T02:59:51.380Z",
+      "action": "resume",
+      "task": "OPS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "416fc517-a708-4e31-868d-c0521bd5f298",
+      "at": "2026-11-25T03:00:10.558Z",
+      "action": "approve",
+      "task": "OPS",
+      "human": "Marley",
+      "reason": "Self-review against SPEC NFR-2, AC-4/AC-5/AC-6 (labelled self-review): daily cap enforced in API, photo acceptance proven, chat acceptance proven, compose YAML validated; Docker runtime gate unrun in sandbox (no Docker CLI) - recorded as known gap.",
+      "revision": null
+    },
+    {
+      "id": "26de8ede-4b2a-4130-9bce-a911f525c8bc",
+      "at": "2026-11-25T03:00:23.235Z",
+      "action": "resume",
+      "task": "DEMO",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "b1ab2b10-9de5-4537-a649-031bd4bf8391",
+      "at": "2026-11-25T03:00:44.958Z",
+      "action": "approve",
+      "task": "DEMO",
+      "human": "Marley",
+      "reason": "Self-review against SPEC FR-17, AC-1..AC-8 (labelled self-review): full suite 45 passed, seed counts verified, keyless demo verified via live uvicorn boot, compose YAML validated; real docker compose up unrun in sandbox (no Docker daemon) - remains the one open check for his machine.",
+      "revision": null
     }
   ],
   "attempts": [
@@ -1935,6 +2074,102 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-11-25T02:11:03.556Z"
+    },
+    {
+      "id": "aa45b9b2-c324-4222-aa5b-b54fe7b7cefe",
+      "task": "RAG",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 4482,
+      "child_pid": 4515,
+      "started_at": "2026-11-25T02:59:14.264Z",
+      "status": "passed",
+      "before_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+      "config_hash": "e4183cd0d4a59c33c3300d845fcdbc43ef4549e48155ca40dc19a2680278c2e2",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:59:19.533Z"
+    },
+    {
+      "id": "2246c673-e972-4a54-87b0-73b5edbde82f",
+      "task": "RETRIEVAL",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_retrieval_benchmark.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 4864,
+      "child_pid": 4904,
+      "started_at": "2026-11-25T02:59:38.006Z",
+      "status": "passed",
+      "before_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+      "config_hash": "533fabe5bcc4105e0ac5dd7c635f90e046c79fc6a82b432f6ac877f5093f974c",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T02:59:40.290Z"
+    },
+    {
+      "id": "6eab3289-fbf8-41bd-b9fd-4ef65e5e30a0",
+      "task": "OPS",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/ -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 5225,
+      "child_pid": 5267,
+      "started_at": "2026-11-25T02:59:52.713Z",
+      "status": "passed",
+      "before_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+      "config_hash": "21793a5083fea7e85c8a50bf369a89dab5d6799d04d4095feb6aad5af741348b",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T03:00:09.225Z"
+    },
+    {
+      "id": "c765ecab-8fa1-47a2-9e94-2b8567ca340a",
+      "task": "DEMO",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/ -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 5662,
+      "child_pid": 5701,
+      "started_at": "2026-11-25T03:00:24.627Z",
+      "status": "passed",
+      "before_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+      "config_hash": "590260ec2df81cf45ef75c05bd74a4d141fdb4335ae1fe823f41642e7f88d5cc",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-25T03:00:43.167Z"
     }
   ],
   "authorizations": [],

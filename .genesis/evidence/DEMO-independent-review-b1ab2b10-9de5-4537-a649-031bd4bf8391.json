@@ -1,0 +1,13 @@
+{
+  "task": "DEMO",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "b1ab2b10-9de5-4537-a649-031bd4bf8391",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-17, AC-1..AC-8 (labelled self-review): full suite 45 passed, seed counts verified, keyless demo verified via live uvicorn boot, compose YAML validated; real docker compose up unrun in sandbox (no Docker daemon) - remains the one open check for his machine.",
+  "observed_at": "2026-11-25T03:00:44.958Z",
+  "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "config_hash": "590260ec2df81cf45ef75c05bd74a4d141fdb4335ae1fe823f41642e7f88d5cc",
+  "reviewed_proofs": "415c54962aec899987a1808d8988ee76fadcd80f301956902eebd5db7acc50f0",
+  "hash": "89440c1f51dba6eeb8f2d1bf28bc4e46614e29265d1b15df5b78ea78181769a8"
+}

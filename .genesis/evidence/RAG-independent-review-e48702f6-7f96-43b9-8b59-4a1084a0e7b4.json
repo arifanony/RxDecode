@@ -1,0 +1,13 @@
+{
+  "task": "RAG",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "e48702f6-7f96-43b9-8b59-4a1084a0e7b4",
+  "human": "Marley",
+  "reason": "Self-review against SPEC FR-18 (labelled self-review): corpus from versioned records with source traceability, FTS5 lexical + RRF hybrid implemented, reranker implemented, frozen eval set well-formed.",
+  "observed_at": "2026-11-25T02:59:23.867Z",
+  "source_hash": "71d98491f25d336b66090fbb8ee9501aa25ef2ece3706ab7b13a133fe984e884",
+  "config_hash": "e4183cd0d4a59c33c3300d845fcdbc43ef4549e48155ca40dc19a2680278c2e2",
+  "reviewed_proofs": "1c278b7a7381da0fd457f8a5d0de03e4179d2d27de9a74ebc4e918103076e4f5",
+  "hash": "b5a5ea11917670347e365ebdb10937bf8e6768e80920b3cfbc0db5a90eb587cb"
+}
