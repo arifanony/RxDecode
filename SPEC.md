@@ -145,6 +145,57 @@ Platform:
   catalogue, brand table, and interaction dataset from versioned files
   in the repo.
 
+RAG pipeline and retrieval experiments (added 2026-11-25, Arif's
+direction — the chat compares and explains, so retrieval quality is
+measured, not assumed; this reuses the Clinivault-AI discipline):
+
+- FR-18: A retrieval corpus built from the catalogue records (FR-1),
+  interaction records (FR-3), FDA label sections (openFDA/DailyMed),
+  and the Type 2 Diabetes guideline material already curated in
+  Clinivault-AI — chunked, indexed, and versioned in the repo, with
+  every chunk traceable to its source record/document.
+- FR-19: Embedding-model comparison on a frozen retrieval evaluation
+  set (questions with known relevant records): at minimum
+  e5-small-v2, bge-small-en-v1.5, and all-MiniLM-L6-v2 (all free and
+  local), scored on Hit@1, Hit@5, and MRR. The production embedding
+  model is the measured winner; the comparison and the choice are
+  recorded as a Genesis decision with the numbers, not asserted.
+- FR-20: Hybrid retrieval: lexical search (PostgreSQL FTS / BM25)
+  fused with vector search (reciprocal rank fusion), compared against
+  vector-only on the same frozen set; hybrid is adopted only if it
+  measurably beats vector-only, otherwise vector-only ships and the
+  result is recorded.
+- FR-21: Reranker experiment: a cross-encoder reranker
+  (ms-marco-MiniLM-L-6-v2, free) applied to the top-20 retrieved
+  chunks, adopted only if it improves Hit@1 and MRR without reducing
+  Hit@5 — the same pre-registered bar Clinivault-AI used (where the
+  reranker failed and was NOT adopted; the same honest outcome is
+  acceptable here if the numbers say so).
+- FR-22: The grounded chat (FR-16) retrieves through the winning
+  FR-19/20/21 configuration; retrieval configuration (embedding
+  model, fusion, reranker on/off) is a recorded, reproducible setting,
+  and the chat still abstains (FR-10) when retrieval returns nothing
+  relevant.
+
+Memory integration (added 2026-11-25, Arif's direction):
+
+- FR-23: Integrate Memory-layer-pro (Arif's production memory
+  adapter, ~/workspace/Memory-layer-pro, production-v2) as the
+  product's memory system, through its HTTP API / Python client:
+  per-user medicine lists, past check reports, and conversation
+  context are stored as tenant-scoped memories, so the explorer
+  remembers a user's medicines across sessions and can compare a new
+  medicine against their existing list. Integration must run in
+  Memory-layer-pro's labelled mock mode for development and the
+  keyless demo, and in live mode when the adapter is deployed.
+  Memory-layer-pro's own guarantees carry over: tenant isolation,
+  privacy screening on write, and user export/forget.
+- FR-24: If the memory adapter is unreachable, the explorer still
+  answers statelessly (checks and chat work; nothing is remembered)
+  and says memory is unavailable — memory failure never blocks or
+  corrupts a check (I1 applies to remembered lists too: a remembered
+  medicine is re-expanded and re-checked deterministically).
+
 ## Non-functional requirements
 
 - NFR-1: `/v1/check` for up to 6 medicines answers in under 1 second
@@ -169,8 +220,12 @@ Platform:
 - NFR-3: Dataset quality gate: every catalogue/interaction record has a
   source citation and a review state (draft / reviewed); the demo cases
   (FR-14) use reviewed records only.
-- NFR-4: No user accounts and no storage of personal health data in the
-  MVP; photo uploads are processed and discarded, not retained.
+- NFR-4: No user accounts in the MVP. Personal data is limited to what
+  the memory integration (FR-23) stores — a user's medicine list,
+  past checks, and chat context — held only inside Memory-layer-pro
+  under its tenant scoping, privacy screening, and export/forget
+  rights; a demo identity is used in mock mode. Photo uploads are
+  processed and discarded, never retained.
 - NFR-5: The whole demo (FR-14 cases) must pass an automated evaluation:
   a frozen test set of medicine sets with expected
   interactions/duplications/flags, run in CI on every change.
@@ -247,6 +302,16 @@ Platform:
   on out-of-scope questions (e.g. a malaria drug).
 - AC-6: `docker compose up` on a clean machine serves the full demo
   (UI + API + demo mode) with no API key configured.
+- AC-7: The retrieval benchmark report exists in the repo: the frozen
+  evaluation set, per-model Hit@1/Hit@5/MRR for FR-19, hybrid vs
+  vector-only for FR-20, reranker on/off for FR-21, and the recorded
+  configuration the chat ships with. Numbers are measured on this
+  machine, not quoted from elsewhere.
+- AC-8: Memory integration proven by tests: a medicine list saved
+  through Memory-layer-pro (mock mode) is recalled in a later
+  session, a new medicine is checked against the remembered list,
+  export returns the stored memories, forget removes them, and the
+  explorer still answers with the adapter down (FR-24).
 
 ## Milestones
 
@@ -258,9 +323,14 @@ Platform:
   context flags, abstention (FR-5…FR-10) + evaluation set (NFR-5).
 - M3 — API + chat: `/v1` API (FR-15), grounded chat (FR-16),
   disclaimer rendering (I5).
+- M3R — RAG: corpus (FR-18), embedding comparison (FR-19), hybrid
+  retrieval (FR-20), reranker experiment (FR-21), chat wired to the
+  winning configuration (FR-22), benchmark report (AC-7).
+- M3M — Memory: Memory-layer-pro integration (FR-23, FR-24),
+  proven by the AC-8 tests in mock mode first.
 - M4 — Photo + UI: strip identification (FR-12), PWA chat UI (FR-11),
   report export (FR-13), demo mode (FR-14).
-- M5 — Demo hardening: Compose stack (FR-17), AC-1…AC-6 verified,
+- M5 — Demo hardening: Compose stack (FR-17), AC-1…AC-8 verified,
   investor demo script and cases frozen.
 
 ## Risks
@@ -285,7 +355,11 @@ Platform:
 
 ## Open questions
 
-For Arif to verify — proposed defaults, correct any line:
+Status 2026-11-25: Arif instructed "start build it" without
+correcting the proposed defaults, so Q1, Q2, Q3, Q5, Q7 and Q8 are
+adopted as their defaults below and Q6 is decided (RxDecode). Q4
+(reviewer) remains genuinely open — until it is answered, records
+stay marked draft per I4, which the demo states honestly.
 
 - Q1: Demo audience language — English only for MVP? (Default: yes;
   Tamil/Hindi later.)

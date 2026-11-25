@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:30:06.775Z"
+    "updated_at": "2026-11-25T01:39:51.387Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,19 +23,19 @@
     }
   },
   "lifecycle": {
-    "phase": "specification",
+    "phase": "build",
     "status": "active",
-    "active_task": "SPEC-1",
+    "active_task": "DATA",
     "blocker": null,
-    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+    "next_action": "Run the task pre-flight."
   },
   "commands": {},
   "workflow": {
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T01:30:06.775Z",
-      "source_hash": "667a52e2f43fe5ae05f53bf14de5f267c661352e3c751f065c60fb693dd71216",
+      "at": "2026-11-25T01:39:18.575Z",
+      "source_hash": "7559cf0983c2ac02a84484ff3896a6841d6e9ea81b734c5a794d75d0a3c411d7",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -43,6 +43,8 @@
         "AC-4",
         "AC-5",
         "AC-6",
+        "AC-7",
+        "AC-8",
         "FR-1",
         "FR-10",
         "FR-11",
@@ -52,7 +54,14 @@
         "FR-15",
         "FR-16",
         "FR-17",
+        "FR-18",
+        "FR-19",
         "FR-2",
+        "FR-20",
+        "FR-21",
+        "FR-22",
+        "FR-23",
+        "FR-24",
         "FR-3",
         "FR-4",
         "FR-5",
@@ -67,15 +76,23 @@
         "NFR-5"
       ]
     },
-    "plan_check": null,
-    "plan_approval": null
+    "plan_check": {
+      "at": "2026-11-25T01:39:47.874Z",
+      "source_hash": "0e3d810cf3556b78fad5c1744c34c64c7e1effb0cb898241c0d1084088d5060c"
+    },
+    "plan_approval": {
+      "human": "Arif",
+      "reason": "Owner instructed start build 2026-11-25, test at each step; hosting deferred, build first",
+      "at": "2026-11-25T01:39:50.988Z",
+      "source_hash": "0e3d810cf3556b78fad5c1744c34c64c7e1effb0cb898241c0d1084088d5060c"
+    }
   },
   "artifacts": [
     {
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "checked",
+      "status": "approved",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -83,6 +100,8 @@
         "AC-4",
         "AC-5",
         "AC-6",
+        "AC-7",
+        "AC-8",
         "FR-1",
         "FR-10",
         "FR-11",
@@ -92,7 +111,14 @@
         "FR-15",
         "FR-16",
         "FR-17",
+        "FR-18",
+        "FR-19",
         "FR-2",
+        "FR-20",
+        "FR-21",
+        "FR-22",
+        "FR-23",
+        "FR-24",
         "FR-3",
         "FR-4",
         "FR-5",
@@ -106,8 +132,13 @@
         "NFR-4",
         "NFR-5"
       ],
-      "source_hash": "667a52e2f43fe5ae05f53bf14de5f267c661352e3c751f065c60fb693dd71216",
-      "approval": null
+      "source_hash": "7559cf0983c2ac02a84484ff3896a6841d6e9ea81b734c5a794d75d0a3c411d7",
+      "approval": {
+        "human": "Arif",
+        "reason": "Owner direction in chat 2026-11-25: free MVP for investors, 50 USD budget allocation, name RxDecode confirmed, instructed start build with RAG pipeline (multi-embedding comparison, hybrid, reranker if measured) and Memory-layer-pro integration; uncorrected open-question defaults adopted, Q4 reviewer stays open with draft marking",
+        "at": "2026-11-25T01:39:31.277Z",
+        "source_hash": "7559cf0983c2ac02a84484ff3896a6841d6e9ea81b734c5a794d75d0a3c411d7"
+      }
     }
   ],
   "assumptions": [],
@@ -129,7 +160,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -142,8 +173,13 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null,
+          "status": "pass",
+          "evidence": {
+            "human": "Arif",
+            "reason": "Owner direction in chat 2026-11-25: free MVP for investors, 50 USD budget allocation, name RxDecode confirmed, instructed start build with RAG pipeline (multi-embedding comparison, hybrid, reranker if measured) and Memory-layer-pro integration; uncorrected open-question defaults adopted, Q4 reviewer stays open with draft marking",
+            "source_hash": "f826b0ce02a8cad72e80ad59432a5baba5a93c19b2f958190da248497120720c",
+            "observed_at": "2026-11-25T01:39:31.277Z"
+          },
           "kind": "review"
         }
       ],
@@ -153,7 +189,555 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T01:30:06.775Z"
+      "updated_at": "2026-11-25T01:39:31.277Z"
+    },
+    {
+      "id": "DATA",
+      "outcome": "M1 data layer: catalogue, Indian brand/FDC table, DDInter interaction load, RxNorm normalisation",
+      "state": "active",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-1"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-DATA",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_data.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:31.471Z",
+      "updated_at": "2026-11-25T01:39:31.471Z",
+      "base_manifest": {
+        "SPEC.md": "3db36941f63e17656c7840b7690bcc1b62b9a48adffc365515378273067a8fc6",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045"
+      }
+    },
+    {
+      "id": "CHECKER",
+      "outcome": "M2 deterministic checker: FDC expansion, interaction, duplication, food, context flags, abstention + frozen eval set",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-5"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-CHECKER",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_checker.py tests/test_eval.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:31.663Z",
+      "updated_at": "2026-11-25T01:39:31.664Z"
+    },
+    {
+      "id": "RAG",
+      "outcome": "M3R RAG corpus, embedding comparison, hybrid retrieval, reranker experiment, benchmark report",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-18"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-RAG",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_rag.py tests/test_retrieval_benchmark.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:31.842Z",
+      "updated_at": "2026-11-25T01:39:31.842Z"
+    },
+    {
+      "id": "MEMORY",
+      "outcome": "M3M Memory-layer-pro integration (mock first, then live), export/forget, adapter-down fallback",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-23"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-MEMORY",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_memory_integration.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:32.030Z",
+      "updated_at": "2026-11-25T01:39:32.030Z"
+    },
+    {
+      "id": "API",
+      "outcome": "M3 API /v1 + grounded chat with citations, abstention, platform disclaimer",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-15"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-API",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_api.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:32.206Z",
+      "updated_at": "2026-11-25T01:39:32.207Z"
+    },
+    {
+      "id": "PHOTOUI",
+      "outcome": "M4 photo strip identification with user confirmation, PWA chat UI, report export, keyless demo mode",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-12"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-PHOTOUI",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_photo.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:32.389Z",
+      "updated_at": "2026-11-25T01:39:32.389Z"
+    },
+    {
+      "id": "DEMO",
+      "outcome": "M5 Compose stack, AC-1..AC-8 verification, investor demo cases frozen",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-17"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-DEMO",
+          "kind": "command",
+          "command": "python3 -m pytest tests/ -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:32.562Z",
+      "updated_at": "2026-11-25T01:39:32.563Z"
+    },
+    {
+      "id": "BRANDS",
+      "outcome": "Brand/FDC table, interaction dataset load, RxNorm normalisation, seed counts",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "AC-1"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-BRANDS",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_data.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:46.801Z",
+      "updated_at": "2026-11-25T01:39:46.801Z"
+    },
+    {
+      "id": "EVALSET",
+      "outcome": "Checker sub-checks (pair, duplication, food, context flags), abstention, frozen evaluation set in CI",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "FR-10",
+        "NFR-1",
+        "NFR-5",
+        "AC-2",
+        "AC-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-EVALSET",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_eval.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:46.994Z",
+      "updated_at": "2026-11-25T01:39:46.995Z"
+    },
+    {
+      "id": "RETRIEVAL",
+      "outcome": "Embedding comparison, hybrid vs vector-only, reranker experiment, recorded winning retrieval config",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-19",
+        "FR-20",
+        "FR-21",
+        "FR-22",
+        "AC-7"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-RETRIEVAL",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_retrieval_benchmark.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:47.174Z",
+      "updated_at": "2026-11-25T01:39:47.174Z"
+    },
+    {
+      "id": "CHAT",
+      "outcome": "Chat UI flows, report export, keyless demo cases, record review states",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-11",
+        "FR-13",
+        "FR-14",
+        "FR-16",
+        "NFR-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-CHAT",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_api.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:47.352Z",
+      "updated_at": "2026-11-25T01:39:47.353Z"
+    },
+    {
+      "id": "MEMPRIV",
+      "outcome": "Memory fallback when adapter down, tenant-scoped storage limits, export/forget proof",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-24",
+        "NFR-4",
+        "AC-8"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-MEMPRIV",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_memory_integration.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:47.529Z",
+      "updated_at": "2026-11-25T01:39:47.530Z"
+    },
+    {
+      "id": "OPS",
+      "outcome": "Budget caps and spend tracking, photo and chat acceptance, clean-machine Compose demo",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "NFR-2",
+        "AC-4",
+        "AC-5",
+        "AC-6"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-OPS",
+          "kind": "command",
+          "command": "python3 -m pytest tests/ -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-25T01:39:47.704Z",
+      "updated_at": "2026-11-25T01:39:47.704Z"
     }
   ],
   "learning_proposals": [],
@@ -177,6 +761,15 @@
       "source_hash": "d2606ab90386d62f2e9b0f2b0ca86a62b8c0f6b3533c38fbd79378789e1ad60f"
     }
   },
-  "checkpoint": null,
+  "checkpoint": {
+    "at": "2026-11-25T01:39:51.360Z",
+    "revision": {
+      "commit": "f2e5d3953d1bcbc692da59a492e3d3eb774456e8",
+      "dirty": true,
+      "source_hash": "f826b0ce02a8cad72e80ad59432a5baba5a93c19b2f958190da248497120720c"
+    },
+    "active_task": "DATA",
+    "next_action": "Run the task pre-flight."
+  },
   "legacy": null
 }
