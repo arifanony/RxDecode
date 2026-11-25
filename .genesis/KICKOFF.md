@@ -17,7 +17,7 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: e5dc1871bbe997db9f88179acd400e58b404b55033cd55dbed1b2b917b125b77. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: b21a371aeba0c72603244edca8ddad5c8b16eb4286b28e4d399c432b52bd3e12. Use --since only after receiving that full packet; kickoff is not the packet.
 - DECISION-2bc94dcf: MVP coverage = T2D generics + top co-medications (~90% of a real T2D medicine list)
 - DECISION-7a19eac2: MVP budget: USD 50 cap, allocated to demo reliability, never data
 - DECISION-a58d7b87: Scope clarified: interaction coverage spans diseases (diabetes deep, neuro and other areas checkable), 90% most-used first

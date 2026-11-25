@@ -17,9 +17,10 @@ from .checker import check as run_check
 from .data import DISCLAIMER, Dataset
 from .rag import RetrievalIndex, load_config, tokens
 
-ABSTAIN = ("I don't have a record for that in the RxDecode Type 2 Diabetes "
-           "dataset, so I can't answer from a cited source. This explorer "
-           "covers diabetes medicines only (FR-10).")
+ABSTAIN = ("I don't have a record for that in the RxDecode dataset, so I "
+           "can't answer from a cited source. Deep explanations cover Type 2 "
+           "Diabetes medicines; interaction checking covers the top-used "
+           "medicines across the major disease areas (FR-10, FR-25).")
 
 
 def _relevant_chunks(index: RetrievalIndex, question: str, top_k: int = 4) -> list[dict]:

@@ -42,7 +42,7 @@ def test_ask_grounded_with_citations():
 
 
 def test_ask_abstains_out_of_scope():
-    r = client.post("/v1/ask", json={"question": "What is the dose of artemether for malaria?"}).json()
+    r = client.post("/v1/ask", json={"question": "What is the dose of methotrexate for rheumatoid arthritis?"}).json()
     assert r["abstained"] is True
     assert r["disclaimer"] == DISCLAIMER
 

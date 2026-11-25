@@ -386,6 +386,39 @@
    "management": "Monitor glucose when an NSAID is started or stopped in a sulfonylurea user.",
    "source": "openFDA/DailyMed label (public domain), curated 2026-11-25",
    "review_state": "draft"
+  },
+  {
+   "id": "cur_tram_ssri",
+   "type": "drug_drug",
+   "a": "tramadol",
+   "b": "ssri",
+   "severity": "Major",
+   "mechanism": "Tramadol plus an SSRI can cause serotonin syndrome and increases seizure risk; both effects are warned on the tramadol label.",
+   "management": "Avoid or use with close monitoring for agitation, tremor, fever and confusion (serotonin syndrome signs).",
+   "source": "openFDA/DailyMed labels (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "cur_valp_lamo",
+   "type": "drug_drug",
+   "a": "valproate",
+   "b": "lamotrigine",
+   "severity": "Major",
+   "mechanism": "Valproate inhibits lamotrigine glucuronidation, roughly doubling lamotrigine levels and the risk of serious rash (Stevens-Johnson).",
+   "management": "Use the reduced lamotrigine dosing schedule for valproate co-therapy given on the lamotrigine label.",
+   "source": "openFDA/DailyMed labels (public domain), curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "cur_warf_asp",
+   "type": "drug_drug",
+   "a": "warfarin",
+   "b": "aspirin",
+   "severity": "Major",
+   "mechanism": "Aspirin adds antiplatelet effect to warfarin anticoagulation, increasing major bleeding risk.",
+   "management": "Combine only for a clear indication; monitor INR and bleeding signs closely.",
+   "source": "openFDA/DailyMed labels (public domain), curated 2026-11-25",
+   "review_state": "draft"
   }
  ],
  "version": "0.1.0"

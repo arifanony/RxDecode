@@ -19,7 +19,7 @@ def main() -> None:
     resolved = sum(1 for g in ds.generics.values() if g.get("rxcui"))
     print(f"  rxcui_resolved: {resolved}")
     assert counts["generics"] == 30 and counts["brands"] >= 60
-    assert counts["interactions"] >= 1000
+    assert counts["interactions"] >= 10000
     print("seed OK")
 
 

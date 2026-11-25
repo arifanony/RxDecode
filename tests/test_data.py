@@ -81,6 +81,30 @@ def test_seed_loads_via_dataset_counts_printout():
     assert c["generics"] == 30 and c["brands"] >= 60 and c["interactions"] >= 500
 
 
+def test_broad_checkable_universe_fr25():
+    c = DS.counts()
+    # FR-25 target: ~250-400 checkable generics across disease areas.
+    assert 250 <= c["checkable_universe"] <= 450, c
+    areas = {g.get("area") for g in DS.generics.values() if g.get("area")}
+    assert {"hypertension_cardiac", "neuro_psychiatry", "thyroid_endocrine",
+            "gastrointestinal", "pain_inflammation", "infections",
+            "respiratory_allergy"} <= areas
+    # Neuro tablets are explicitly in scope (owner direction).
+    for gid in ("levetiracetam", "valproate", "carbamazepine", "phenytoin",
+                "escitalopram", "sertraline", "olanzapine", "risperidone",
+                "quetiapine", "pregabalin", "levodopa_carbidopa", "donepezil",
+                "sumatriptan", "clonazepam", "zolpidem", "lithium_carbonate"):
+        assert DS.substance(gid) is not None, gid
+
+
+def test_record_depth_marked():
+    assert DS.substance("metformin")["depth"] == "full"       # diabetes-deep
+    assert DS.substance("levetiracetam")["depth"] == "checkable"  # FR-25 light
+    uni = json.loads((DATA_DIR / "universe.json").read_text())
+    in_dd = sum(1 for r in uni["records"] if r["in_ddinter"])
+    assert in_dd >= 250  # most universe records have real DDInter coverage
+
+
 def test_data_files_exist():
     for name in ("catalogue.json", "brands.json", "interactions.json",
                  "context_drugs.json", "rxnorm_cache.json"):

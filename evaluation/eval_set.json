@@ -158,14 +158,14 @@
    "context": [],
    "expect": {
     "abstains": [
-     "Artemether"
+     "Methotrexate"
     ]
    },
    "id": "abstention_out_of_scope",
    "inputs": [
-    "Artemether"
+    "Methotrexate"
    ],
-   "note": "FR-10: a malaria medicine is outside the dataset and abstains, never guesses."
+   "note": "FR-10: a medicine outside the checkable universe abstains, never guesses."
   },
   {
    "context": [],
@@ -308,6 +308,77 @@
     ]
    },
    "note": "Co-med addendum: pair supported by a real DDInter 2.0 record (Moderate) across the combined set."
+  },
+  {
+   "id": "universe_tramadol_ssri",
+   "inputs": [
+    "Tramazac 50",
+    "Nexito 10"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_tram_ssri"
+    ]
+   },
+   "note": "FR-25 cross-disease: tramadol + SSRI serotonin risk (label record; pair absent from DDInter bulk download)."
+  },
+  {
+   "id": "universe_valproate_lamotrigine",
+   "inputs": [
+    "Valparin 200",
+    "Lamitor 50"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_valp_lamo"
+    ]
+   },
+   "note": "FR-25 neuro: valproate doubles lamotrigine levels (label record)."
+  },
+  {
+   "id": "universe_carbamazepine_ocp",
+   "inputs": [
+    "Tegrital 200",
+    "Ethinylestradiol"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "ddi_carbamazepine_ethinylestradiol"
+    ]
+   },
+   "note": "FR-25 neuro: carbamazepine + oral contraceptive component, real DDInter Major record."
+  },
+  {
+   "id": "universe_warfarin_aspirin",
+   "inputs": [
+    "Ecosprin 75",
+    "Warfarin"
+   ],
+   "context": [],
+   "expect": {
+    "interaction_ids": [
+     "cur_warf_asp"
+    ]
+   },
+   "note": "FR-25 cardiac: warfarin + aspirin bleeding risk (label record)."
+  },
+  {
+   "id": "universe_two_statins_duplication",
+   "inputs": [
+    "Atorva 10",
+    "Roseday 10"
+   ],
+   "context": [],
+   "expect": {
+    "duplications_same_class": [
+     "atorvastatin",
+     "rosuvastatin"
+    ]
+   },
+   "note": "FR-25: class duplication runs across the whole universe."
   }
  ],
  "dataset": "rxdecode-frozen-eval",

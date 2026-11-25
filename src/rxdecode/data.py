@@ -29,15 +29,26 @@ class Dataset:
 
     def __init__(self) -> None:
         catalogue = _load("catalogue.json")
-        self.generics: dict[str, dict] = {g["id"]: g for g in catalogue["generics"]}
+        self.generics: dict[str, dict] = {}
+        for g in catalogue["generics"]:
+            self.generics[g["id"]] = {**g, "depth": "full"}
         context = _load("context_drugs.json")
         for d in context["drugs"]:
             self.generics.setdefault(d["id"], {
                 "id": d["id"], "name": d["name"], "drug_class": d["drug_class"],
                 "class_label": d["class_label"], "context_drug": True,
+                "depth": "checkable",
                 "source": "RxDecode context-drug registry (FR-9 co-medicines)",
                 "review_state": "draft",
             })
+        # FR-25 broad checkable universe: light records (name/class/area).
+        universe_path = DATA_DIR / "universe.json"
+        if universe_path.exists():
+            universe = json.loads(universe_path.read_text())
+            for r in universe["records"]:
+                self.generics.setdefault(r["id"], {
+                    **r, "context_drug": True, "depth": "checkable",
+                })
         brands = _load("brands.json")
         self.brands: dict[str, dict] = {b["id"]: b for b in brands["brands"]}
         interactions = _load("interactions.json")
@@ -113,6 +124,7 @@ class Dataset:
         return {
             "generics": sum(1 for g in self.generics.values() if not g.get("context_drug")),
             "context_drugs": sum(1 for g in self.generics.values() if g.get("context_drug")),
+            "checkable_universe": len(self.generics),
             "brands": len(self.brands),
             "interactions": len(self.interactions),
         }

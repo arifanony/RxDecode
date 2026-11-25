@@ -37,11 +37,16 @@ ALIASES = {
 def name_map() -> dict[str, str]:
     catalogue = json.loads((HERE / "catalogue.json").read_text())
     context = json.loads((HERE / "context_drugs.json").read_text())
+    universe = json.loads((HERE / "universe.json").read_text())
     m: dict[str, str] = {}
     for g in catalogue["generics"]:
         m[g["name"].split(" (")[0].lower()] = g["id"]
     for d in context["drugs"]:
         m[d["name"].lower()] = d["id"]
+    for r in universe["records"]:
+        m[r["name"].lower()] = r["id"]
+        if r.get("ddinter_name"):
+            m[r["ddinter_name"].lower()] = r["id"]
     m.update(ALIASES)
     return m
 

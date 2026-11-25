@@ -1313,6 +1313,584 @@
    "form": "tablet",
    "source": "Manufacturer product information, curated 2026-11-25",
    "review_state": "draft"
+  },
+  {
+   "id": "levipil_500",
+   "brand": "Levipil 500",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "levetiracetam",
+     "strength": "500 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "tegrital_200",
+   "brand": "Tegrital 200",
+   "company": "Novartis",
+   "components": [
+    {
+     "generic": "carbamazepine",
+     "strength": "200 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "valparin_200",
+   "brand": "Valparin 200",
+   "company": "Sanofi",
+   "components": [
+    {
+     "generic": "valproate",
+     "strength": "200 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "eptoin_100",
+   "brand": "Eptoin 100",
+   "company": "Abbott",
+   "components": [
+    {
+     "generic": "phenytoin",
+     "strength": "100 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "lamitor_50",
+   "brand": "Lamitor 50",
+   "company": "Torrent",
+   "components": [
+    {
+     "generic": "lamotrigine",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "frisium_10",
+   "brand": "Frisium 10",
+   "company": "Sanofi",
+   "components": [
+    {
+     "generic": "clobazam",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "topamac_50",
+   "brand": "Topamac 50",
+   "company": "Janssen",
+   "components": [
+    {
+     "generic": "topiramate",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "nexito_10",
+   "brand": "Nexito 10",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "escitalopram",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "serta_50",
+   "brand": "Serta 50",
+   "company": "Intas",
+   "components": [
+    {
+     "generic": "sertraline",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "duzela_30",
+   "brand": "Duzela 30",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "duloxetine",
+     "strength": "30 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "oleanz_5",
+   "brand": "Oleanz 5",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "olanzapine",
+     "strength": "5 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "qutipin_100",
+   "brand": "Qutipin 100",
+   "company": "Intas",
+   "components": [
+    {
+     "generic": "quetiapine",
+     "strength": "100 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "risperdal_2",
+   "brand": "Risperdal 2",
+   "company": "Janssen",
+   "components": [
+    {
+     "generic": "risperidone",
+     "strength": "2 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "syndopa_110",
+   "brand": "Syndopa 110",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "levodopa_carbidopa",
+     "strength": "100/10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "pacitane_2",
+   "brand": "Pacitane 2",
+   "company": "Pfizer",
+   "components": [
+    {
+     "generic": "trihexyphenidyl",
+     "strength": "2 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "aricep_5",
+   "brand": "Aricep 5",
+   "company": "Eisai",
+   "components": [
+    {
+     "generic": "donepezil",
+     "strength": "5 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "suminat_50",
+   "brand": "Suminat 50",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "sumatriptan",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "petril_05",
+   "brand": "Petril 0.5",
+   "company": "Micro Labs",
+   "components": [
+    {
+     "generic": "clonazepam",
+     "strength": "0.5 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "larpose_1",
+   "brand": "Larpose 1",
+   "company": "Cipla",
+   "components": [
+    {
+     "generic": "lorazepam",
+     "strength": "1 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "zolfresh_10",
+   "brand": "Zolfresh 10",
+   "company": "Zydus",
+   "components": [
+    {
+     "generic": "zolpidem",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "lithosun_300",
+   "brand": "Lithosun 300",
+   "company": "Sun Pharma",
+   "components": [
+    {
+     "generic": "lithium_carbonate",
+     "strength": "300 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "nebicard_5",
+   "brand": "Nebicard 5",
+   "company": "Torrent",
+   "components": [
+    {
+     "generic": "nebivolol",
+     "strength": "5 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "olmesar_20",
+   "brand": "Olmesar 20",
+   "company": "Macleods",
+   "components": [
+    {
+     "generic": "olmesartan",
+     "strength": "20 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "cilacar_10",
+   "brand": "Cilacar 10",
+   "company": "JB Chemicals",
+   "components": [
+    {
+     "generic": "cilnidipine",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "dytor_10",
+   "brand": "Dytor 10",
+   "company": "Torrent",
+   "components": [
+    {
+     "generic": "torsemide",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "lasilactone",
+   "brand": "Lasilactone",
+   "company": "Sanofi",
+   "components": [
+    {
+     "generic": "furosemide",
+     "strength": "20 mg"
+    },
+    {
+     "generic": "spironolactone",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "omez_20",
+   "brand": "Omez 20",
+   "company": "Dr Reddy's",
+   "components": [
+    {
+     "generic": "omeprazole",
+     "strength": "20 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "razo_20",
+   "brand": "Razo 20",
+   "company": "Dr Reddy's",
+   "components": [
+    {
+     "generic": "rabeprazole",
+     "strength": "20 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "domstal_10",
+   "brand": "Domstal 10",
+   "company": "Torrent",
+   "components": [
+    {
+     "generic": "domperidone",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "voveran_50",
+   "brand": "Voveran 50",
+   "company": "Novartis",
+   "components": [
+    {
+     "generic": "diclofenac",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "zerodol_100",
+   "brand": "Zerodol 100",
+   "company": "Ipca",
+   "components": [
+    {
+     "generic": "aceclofenac",
+     "strength": "100 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "tramazac_50",
+   "brand": "Tramazac 50",
+   "company": "Zydus",
+   "components": [
+    {
+     "generic": "tramadol",
+     "strength": "50 mg"
+    }
+   ],
+   "form": "capsule",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "azithral_500",
+   "brand": "Azithral 500",
+   "company": "Alembic",
+   "components": [
+    {
+     "generic": "azithromycin",
+     "strength": "500 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "monocef_1g",
+   "brand": "Monocef 1g",
+   "company": "Aristo",
+   "components": [
+    {
+     "generic": "ceftriaxone",
+     "strength": "1000 mg"
+    }
+   ],
+   "form": "injection",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "moxikind_250",
+   "brand": "Moxikind 250",
+   "company": "Mankind",
+   "components": [
+    {
+     "generic": "amoxicillin",
+     "strength": "250 mg"
+    }
+   ],
+   "form": "capsule",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "eltroxin_50",
+   "brand": "Eltroxin 50",
+   "company": "GSK",
+   "components": [
+    {
+     "generic": "levothyroxine",
+     "strength": "50 mcg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "montair_10",
+   "brand": "Montair 10",
+   "company": "Cipla",
+   "components": [
+    {
+     "generic": "montelukast",
+     "strength": "10 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "asthalin_100",
+   "brand": "Asthalin 100",
+   "company": "Cipla",
+   "components": [
+    {
+     "generic": "salbutamol",
+     "strength": "100 mcg"
+    }
+   ],
+   "form": "inhaler",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "allegra_120",
+   "brand": "Allegra 120",
+   "company": "Sanofi",
+   "components": [
+    {
+     "generic": "fexofenadine",
+     "strength": "120 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "shelcal_500",
+   "brand": "Shelcal 500",
+   "company": "Torrent",
+   "components": [
+    {
+     "generic": "calcium_carbonate",
+     "strength": "500 mg"
+    }
+   ],
+   "form": "tablet",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
+  },
+  {
+   "id": "dexorange",
+   "brand": "Dexorange",
+   "company": "Franco-Indian",
+   "components": [
+    {
+     "generic": "ferrous_sulfate",
+     "strength": "iron tonic"
+    }
+   ],
+   "form": "syrup/capsule",
+   "source": "Manufacturer product information, curated 2026-11-25",
+   "review_state": "draft"
   }
  ],
  "dataset": "rxdecode-brands",
