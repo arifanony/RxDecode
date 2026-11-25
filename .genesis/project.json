@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T01:25:38.337Z"
+    "updated_at": "2026-11-25T01:30:06.775Z"
   },
   "policy": {
     "ponytail": "full",
@@ -34,8 +34,8 @@
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T01:25:38.309Z",
-      "source_hash": "92fa6a936dd4cf1ff3f6a01a16844b900f4bc112e5dfb41f35261f3bd8bab1c9",
+      "at": "2026-11-25T01:30:06.775Z",
+      "source_hash": "667a52e2f43fe5ae05f53bf14de5f267c661352e3c751f065c60fb693dd71216",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -106,13 +106,24 @@
         "NFR-4",
         "NFR-5"
       ],
-      "source_hash": "92fa6a936dd4cf1ff3f6a01a16844b900f4bc112e5dfb41f35261f3bd8bab1c9",
+      "source_hash": "667a52e2f43fe5ae05f53bf14de5f267c661352e3c751f065c60fb693dd71216",
       "approval": null
     }
   ],
   "assumptions": [],
   "invariants": [],
-  "decisions": [],
+  "decisions": [
+    {
+      "id": "DECISION-7a19eac2",
+      "title": "MVP budget: USD 50 cap, allocated to demo reliability, never data",
+      "text": "Arif 2026-11-25: do not over-constrain to free tiers; total MVP budget is USD 50, allocated per SPEC NFR-2: ~$20 hosting (paid small tier, investor link must not sleep), ~$15 Gemini paid credits (demo reliability + photo-ID test volume), ~$10 domain (1 year), ~$5 Vision OCR overflow. Data stays free-only; commercial data licences are five-figure USD and are a post-investment item. Ceiling, not a target; 80% ($40) alert.",
+      "status": "accepted",
+      "source": "chat 2026-11-25",
+      "recorded_at": "2026-11-25T01:30:06.559Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
   "knowledge": [],
   "tasks": [
     {
@@ -142,7 +153,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T01:25:38.337Z"
+      "updated_at": "2026-11-25T01:30:06.775Z"
     }
   ],
   "learning_proposals": [],

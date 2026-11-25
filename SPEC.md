@@ -149,10 +149,23 @@ Platform:
 
 - NFR-1: `/v1/check` for up to 6 medicines answers in under 1 second
   from the local dataset (no live external call on the check path).
-- NFR-2: Free-tier budget: the MVP must run at ₹0 recurring data cost —
-  only free tiers / free datasets / government lists; LLM usage stays
-  inside the Gemini free tier for demo volumes, with per-day request
-  caps enforced in the API so a demo cannot exhaust it silently.
+- NFR-2: Budget: total MVP spend is capped at USD 50 (decision
+  2026-11-25, Arif — "do not constrain that much; put a budget of
+  $50 where it will make more sense"). Data cost stays ₹0 (free
+  datasets / government lists only — the $50 does NOT buy data, and
+  cannot: commercial interaction licences start in the five-figure
+  USD range). The $50 is allocated where reliability matters for the
+  investor demo, in this priority order: (1) ~$20 hosting for the
+  demo period — a paid small tier so the investor link does not
+  sleep or cold-start; (2) ~$15 Gemini API paid credits — beyond the
+  free tier, for demo reliability and the photo-identification test
+  volume (at ~₹0.20–0.35 per answered query this is thousands of
+  answers); (3) ~$10 domain for one year (product name, investor
+  link); (4) ~$5 Google Cloud Vision OCR overflow beyond the 1,000
+  free images/month. Unspent allocation stays unspent — it is a
+  ceiling, not a target. Per-day request caps remain enforced in the
+  API, spend is tracked against the cap, and an alert fires at 80%
+  ($40) so the demo cannot exhaust the budget silently.
 - NFR-3: Dataset quality gate: every catalogue/interaction record has a
   source citation and a review state (draft / reviewed); the demo cases
   (FR-14) use reviewed records only.
@@ -181,10 +194,12 @@ Platform:
 
 ## Constraints
 
-- Free resources only for the MVP: DDInter 2.0 (CC BY-NC-SA), SIDER
-  (CC BY-NC-SA), openFDA/DailyMed (CC0 / public domain), DrugCentral
-  (CC BY-SA), RxNorm/RxClass (NLM terms), Jan Aushadhi and NPPA lists
-  (government-published). Hosting on free tiers; Gemini free tier.
+- Free data resources only for the MVP: DDInter 2.0 (CC BY-NC-SA),
+  SIDER (CC BY-NC-SA), openFDA/DailyMed (CC0 / public domain),
+  DrugCentral (CC BY-SA), RxNorm/RxClass (NLM terms), Jan Aushadhi
+  and NPPA lists (government-published). Cash spend is capped at
+  USD 50 total, allocated per NFR-2 (hosting reliability, Gemini
+  paid credits, domain, OCR overflow) — never for data.
 - LICENCE BOUNDARY (hard): DDInter and SIDER are NON-COMMERCIAL. They
   may power this free, non-monetised MVP/demo only. Before ANY
   commercial use — paid subscriptions, ads, or a paid launch — those
