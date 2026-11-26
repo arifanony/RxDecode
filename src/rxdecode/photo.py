@@ -47,9 +47,13 @@ def candidates_from_text(dataset: Dataset, text: str, limit: int = 5) -> list[di
 def _gemini_extract_text(image_bytes: bytes, media_type: str) -> str | None:
     """Vision OCR via Gemini. Returns None only when no key is configured;
     raises RuntimeError with Google's message when the call itself fails,
-    so a billing/rate failure is never misreported as 'no key'."""
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not key:
+    so a billing/rate failure is never misreported as 'no key' (FR-26:
+    the free key is tried first; on a limit error the paid fallback key
+    is tried)."""
+    from .gemini import is_retryable_status, key_chain
+
+    keys = key_chain()
+    if not keys:
         return None
     # The connector's credential surrogate is only honoured in the
     # x-goog-api-key header (registered placement); a ?key= query param
@@ -65,14 +69,20 @@ def _gemini_extract_text(image_bytes: bytes, media_type: str) -> str | None:
         {"inline_data": {"mime_type": media_type,
                          "data": base64.b64encode(image_bytes).decode()}},
     ]}]}
-    r = httpx.post(
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-2.5-flash:generateContent",
-        headers={"x-goog-api-key": key}, json=payload, timeout=60.0)
-    if r.status_code != 200:
-        raise RuntimeError(f"Gemini vision failed ({r.status_code}): "
-                           f"{r.text[:200]}")
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    last_error: str | None = None
+    for key in keys:
+        r = httpx.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            "gemini-2.5-flash:generateContent",
+            headers={"x-goog-api-key": key}, json=payload, timeout=60.0)
+        if r.status_code == 200:
+            return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        last_error = (f"Gemini vision failed ({r.status_code}): "
+                      f"{r.text[:200]}")
+        if not is_retryable_status(r.status_code):
+            raise RuntimeError(last_error)
+        # Retryable (429/5xx): try the next key in the chain.
+    raise RuntimeError(last_error)
 
 
 def identify(dataset: Dataset, *, ocr_text: str | None = None,

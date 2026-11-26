@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-25T03:22:20.670Z"
+    "updated_at": "2026-11-26T00:47:19.807Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,21 +23,24 @@
     }
   },
   "lifecycle": {
-    "phase": "specification",
+    "phase": "build",
     "status": "active",
-    "active_task": "SPEC-1",
+    "active_task": "AUDIT",
     "blocker": null,
-    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+    "next_action": "Run the task pre-flight."
   },
   "commands": {},
   "workflow": {
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-25T03:18:47.167Z",
-      "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
+      "at": "2026-11-26T00:36:39.654Z",
+      "source_hash": "79928f776f1bbbab3ed45a8b04578c01a6307df2244d52c4ea940dec0af0f3c7",
       "requirements": [
         "AC-1",
+        "AC-10",
+        "AC-11",
+        "AC-12",
         "AC-2",
         "AC-3",
         "AC-4",
@@ -45,6 +48,7 @@
         "AC-6",
         "AC-7",
         "AC-8",
+        "AC-9",
         "FR-1",
         "FR-10",
         "FR-11",
@@ -63,7 +67,13 @@
         "FR-23",
         "FR-24",
         "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-28",
+        "FR-29",
         "FR-3",
+        "FR-30",
+        "FR-31",
         "FR-4",
         "FR-5",
         "FR-6",
@@ -74,23 +84,32 @@
         "NFR-2",
         "NFR-3",
         "NFR-4",
-        "NFR-5"
+        "NFR-5",
+        "NFR-6"
       ]
     },
     "plan_check": {
-      "at": "2026-11-25T01:59:19.973Z",
-      "source_hash": "9c36d6b4ec808e63b3d9b8a5b83124be78a9140f0518c5117ce3b2d849fdf8d0"
+      "at": "2026-11-26T00:40:12.591Z",
+      "source_hash": "df85215c21ce2c00b65f2a99d10359adb324cc3c8e5528d5c63c3bdb68316a27"
     },
-    "plan_approval": null
+    "plan_approval": {
+      "human": "Arif",
+      "reason": "Arif approved the M6 plan (21 tasks covering 49 requirements) in chat on 2026-11-26",
+      "at": "2026-11-26T00:43:59.212Z",
+      "source_hash": "df85215c21ce2c00b65f2a99d10359adb324cc3c8e5528d5c63c3bdb68316a27"
+    }
   },
   "artifacts": [
     {
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "checked",
+      "status": "approved",
       "requirements": [
         "AC-1",
+        "AC-10",
+        "AC-11",
+        "AC-12",
         "AC-2",
         "AC-3",
         "AC-4",
@@ -98,6 +117,7 @@
         "AC-6",
         "AC-7",
         "AC-8",
+        "AC-9",
         "FR-1",
         "FR-10",
         "FR-11",
@@ -116,7 +136,13 @@
         "FR-23",
         "FR-24",
         "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-28",
+        "FR-29",
         "FR-3",
+        "FR-30",
+        "FR-31",
         "FR-4",
         "FR-5",
         "FR-6",
@@ -127,10 +153,16 @@
         "NFR-2",
         "NFR-3",
         "NFR-4",
-        "NFR-5"
+        "NFR-5",
+        "NFR-6"
       ],
-      "source_hash": "b75e3fccb72f278580f5a152205dcac5fbba1c737f7c1018fbe85e188fce1355",
-      "approval": null
+      "source_hash": "79928f776f1bbbab3ed45a8b04578c01a6307df2244d52c4ea940dec0af0f3c7",
+      "approval": {
+        "human": "Arif",
+        "reason": "Arif approved the M6 spec extension (FR-26 to FR-31, AC-9 to AC-12, NFR-6, M6) in chat on 2026-11-26",
+        "at": "2026-11-26T00:39:19.546Z",
+        "source_hash": "79928f776f1bbbab3ed45a8b04578c01a6307df2244d52c4ea940dec0af0f3c7"
+      }
     }
   ],
   "assumptions": [],
@@ -239,7 +271,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -252,8 +284,13 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null,
+          "status": "pass",
+          "evidence": {
+            "human": "Arif",
+            "reason": "Arif approved the M6 spec extension (FR-26 to FR-31, AC-9 to AC-12, NFR-6, M6) in chat on 2026-11-26",
+            "source_hash": "c4c79e21cc41bd3c4dbf69b4ad32e3f7b3f77d947cf125e0d614ff16e9cef7ce",
+            "observed_at": "2026-11-26T00:39:19.546Z"
+          },
           "kind": "review"
         }
       ],
@@ -263,7 +300,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-25T03:18:47.205Z"
+      "updated_at": "2026-11-26T00:39:19.546Z"
     },
     {
       "id": "DATA",
@@ -1444,6 +1481,337 @@
         "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
         "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
       }
+    },
+    {
+      "id": "AUDIT",
+      "outcome": "Open-source audit recorded in docs/open-source-audit.md covering OCR, embeddings and any paid or external service, with adopt, reject or defer per option",
+      "state": "active",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-31"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "audit-doc",
+          "kind": "command",
+          "command": "test -f docs/open-source-audit.md",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/AUDIT-audit-doc-47017283-5459-46b8-b069-975577f9ec87.json",
+            "hash": "c9b7f2ed588c32aa0b42712e4b64ffc858d55b75609b8e2342990129edc591b4",
+            "source_hash": "9b9dc77a2da5d16d5def7df1580eef341c61408a4a44d123c4748edb872ba9c7",
+            "config_hash": "e1d405558ef3c2975e5ea9001f612fe6454add5c083566e9f50e9bf6e0cfa8de",
+            "observed_at": "2026-11-26T00:44:35.124Z"
+          }
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:39:22.411Z",
+      "updated_at": "2026-11-26T00:39:22.413Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "README.md": "02b78fd47abc864266dc8721890740ba96828c63ca821e107e952060e8959534",
+        "SPEC.md": "138bffab30574a0daa96a4a6a878c65514fe54c9ff188582047c2ef2d040e2f9",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/demo-script.md": "24b3640169681e09fb8e69d94df4a5f3a0132d653aef5ce1cf2c9a5aef925a40",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "50dc940294ab736877cec95bdcef3462a3c743bb8b4477ce468f59bc53d8dd04",
+        "evaluation/benchmark_results.json": "b4ba70371d8406f0daab57c773881b75cd96f83692a206d831d52dc3851fb4fd",
+        "evaluation/benchmark_retrieval.py": "aa43ad3fb774201903ff80fa35eabe5161618b7d0a6500d8cfa33b03966f39d8",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "9da2f18f8bb752d73291e390c328c37c150c98920f117ad0cd0b2bad4b4ad971",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "5d66d500421184bfbdc198bd6ed9dc80b83051f8a03c2501c5efa5ce8bff9fbe",
+        "src/rxdecode/checker.py": "bff26cd8a3412edabeeb8b98f2bf48e82f487f22abe9327ded93ab80aea0dd03",
+        "src/rxdecode/data.py": "4aef59586e8d865d8ed9b13bd77be22f6f36d71e31a9e2c94bc9832753058a9d",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "6842d3cb4156e2c065d1b1c1d588fb440786d0fb25eece6a3aecfa1a4bdaeae4",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "5c5d7a7e624ce4f3abaa084d8c3536399e6a33f42f5ef801ed1da635edabebe7",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "aaff7061de448c6c7b2976275769389f5462aa03ea18884cf9560442451009aa",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
+    },
+    {
+      "id": "GEMINI",
+      "outcome": "Gemini 2.5 Flash connected live to the deployed testing container for grounded chat and photo text extraction, free key first with paid key fallback",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-26"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-GEMINI",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_api.py tests/test_photo.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:39:24.947Z",
+      "updated_at": "2026-11-26T00:39:24.948Z"
+    },
+    {
+      "id": "MEMORYLIVE",
+      "outcome": "RxDecode runs against a deployed Memory-layer-pro in live mode; medicine lists and past checks persist across sessions and a new medicine is checked against the remembered list",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-27"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-MEMORYLIVE",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_memory_integration.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:39:27.467Z",
+      "updated_at": "2026-11-26T00:39:27.467Z"
+    },
+    {
+      "id": "OCR",
+      "outcome": "Strip and box photos are converted to text and matched to the brand table via the audited OCR path, with user confirmation before any use",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-28"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-OCR",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_photo.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [
+        "Arif's direction 2026-11-26: after OCR reads a photo (strip, box, or prescription), the chatbot shows the extracted text and matched medicine and asks the user whether it is correct; if not correct, ask the user to give the correct name (typed) or retake the photo. Never use an unconfirmed OCR result."
+      ],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:39:30.105Z",
+      "updated_at": "2026-11-26T00:47:17.107Z"
+    },
+    {
+      "id": "CHATBOT",
+      "outcome": "ChatGPT-vibe chatbot UI with photo attach and the multi-medicine collect-then-check flow, answers in-chat with citations and the disclaimer",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-29"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-CHATBOT",
+          "kind": "command",
+          "command": "python3 -m pytest tests/test_api.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [
+        "Arif's direction 2026-11-26: photo/prescription flow is OCR to text, then verify with the user whether the extracted text and matched medicine are correct; if not, ask for the correct name (typed). Only then add the medicine to the list and ask about other tabs."
+      ],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:39:32.649Z",
+      "updated_at": "2026-11-26T00:47:19.806Z"
+    },
+    {
+      "id": "DEPLOY",
+      "outcome": "Testing deployment live on a new VM port with the new chatbot UI and integrations, showcase on 8001 untouched, both verified publicly",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-30"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "deploy-doc",
+          "kind": "command",
+          "command": "test -f docs/testing-deployment.md",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:39:35.249Z",
+      "updated_at": "2026-11-26T00:39:35.250Z"
+    },
+    {
+      "id": "M6VERIFY",
+      "outcome": "AC-9 through AC-12 and NFR-6 verified on the testing deployment: Gemini live, memory live, photo to text, chatbot flow, and the self-contained front end",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "NFR-6"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests-M6VERIFY",
+          "kind": "command",
+          "command": "python3 -m pytest tests/ -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T00:40:10.074Z",
+      "updated_at": "2026-11-26T00:40:10.074Z"
     }
   ],
   "learning_proposals": [],
@@ -2164,6 +2532,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-11-25T03:00:43.167Z"
+    },
+    {
+      "id": "47017283-5459-46b8-b069-975577f9ec87",
+      "task": "AUDIT",
+      "kind": "gate",
+      "command": "test -f docs/open-source-audit.md",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 19796,
+      "child_pid": 20391,
+      "started_at": "2026-11-26T00:44:24.464Z",
+      "status": "passed",
+      "before_hash": "9b9dc77a2da5d16d5def7df1580eef341c61408a4a44d123c4748edb872ba9c7",
+      "config_hash": "e1d405558ef3c2975e5ea9001f612fe6454add5c083566e9f50e9bf6e0cfa8de",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-26T00:44:35.124Z"
     }
   ],
   "authorizations": [],

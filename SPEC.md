@@ -219,6 +219,63 @@ Memory integration (added 2026-11-25, Arif's direction):
   corrupts a check (I1 applies to remembered lists too: a remembered
   medicine is re-expanded and re-checked deterministically).
 
+Chatbot, Gemini live, memory live, OCR, deployments (added
+2026-11-26, Arif's direction — the chatbot UI, the Gemini
+connection, the live memory adoption, and the photo-to-text path
+are the next build; this section is the requirement for all of
+it):
+
+- FR-26: Gemini connection (live): the deployed RxDecode connects
+  to Gemini 2.5 Flash for grounded chat (FR-16) and photo text
+  extraction (FR-12), using the free key first with the paid key as
+  automatic fallback on limit errors (the Clinivault-proven
+  pattern). Keys live in environment only, never in the repo. The
+  deployment is verified live: a grounded chat answer and a photo
+  identification both succeed with the keys connected.
+- FR-27: Memory-layer-pro live adoption: RxDecode runs against a
+  deployed Memory-layer-pro (production-v2) in live mode
+  (RXDECODE_MEMORY_MODE=live, MEMORY_LAYER_URL +
+  MEMORY_LAYER_API_KEY), so a user's medicine list and past checks
+  persist across sessions and a new medicine is checked against the
+  remembered list. Mock mode remains for development and the
+  keyless demo. If the adapter is unreachable, FR-24 still applies
+  (stateless + says memory is unavailable).
+- FR-28: Photo to text (OCR): a strip/box photo is converted to
+  text and matched to the brand table. Two paths: (a) Gemini vision
+  (when a key is connected), (b) an open-source OCR engine running
+  locally (no key, no per-image cost), chosen by the FR-31 audit on
+  measured accuracy on the AC-4 strip-photo test set. The extracted
+  text and the matched brand are shown for user confirmation before
+  any use (FR-12). A low-confidence or unmatched photo asks for a
+  retake or a typed name — never a silent guess.
+- FR-29: ChatGPT-vibe chatbot with multi-medicine flow: the chat UI
+  is a real chatbot (message thread, composer, photo attach
+  in-chat, recent chats). When the user adds one medicine (by photo
+  or by name/brand), the chatbot asks "Are you using any other tabs
+  to compare?" If yes, the user adds the next medicine the same way
+  (photo, name, or brand name); the chatbot keeps collecting until
+  the user says no more, then runs the combined check (FR-5…FR-9)
+  and presents the result in-chat with citations and the
+  disclaimer. The flow never runs a check on a single unconfirmed
+  medicine and never guesses a brand from a photo.
+- FR-30: Testing and showcase deployments: the same RxDecode build
+  runs in two deployments on the Oracle dev VM: the showcase on port
+  8001 (the current live deployment, untouched) and a testing
+  deployment on a new port, carrying the new chatbot UI and the new
+  integrations, so the two can be compared side by side before the
+  showcase is replaced. Ports are opened in the VCN security list
+  for the testing deployment only after the container is verified
+  locally.
+- FR-31: Open-source audit: before the new integrations are built,
+  the project records an audit of the available open-source options
+  for each part it does not already use open source for — OCR for
+  strip photos, embeddings, and any other paid/external service in
+  the stack — listing each option, its licence, its measured fit on
+  the project's own test data where it matters, and whether it is
+  adopted, rejected (with the reason), or deferred. The audit is a
+  repo document; no paid service is kept where a measured
+  open-source option meets the bar.
+
 ## Non-functional requirements
 
 - NFR-1: `/v1/check` for up to 6 medicines answers in under 1 second
@@ -252,6 +309,10 @@ Memory integration (added 2026-11-25, Arif's direction):
 - NFR-5: The whole demo (FR-14 cases) must pass an automated evaluation:
   a frozen test set of medicine sets with expected
   interactions/duplications/flags, run in CI on every change.
+- NFR-6: The chatbot UI (photo attach, chat thread, trace) is a
+  single self-contained front end served by the API container (no
+  external CDN dependency for core function), loads over the public
+  demo link, and works in a phone browser.
 
 ## Invariants
 
@@ -340,6 +401,25 @@ Memory integration (added 2026-11-25, Arif's direction):
   session, a new medicine is checked against the remembered list,
   export returns the stored memories, forget removes them, and the
   explorer still answers with the adapter down (FR-24).
+- AC-9: Gemini live: with keys connected, a grounded chat answer
+  and a photo identification both succeed from the deployed testing
+  container; the free key is primary and the paid key is used only
+  after the free key hits a limit.
+- AC-10: Memory live: a medicine list saved through the deployed
+  Memory-layer-pro is recalled in a later session, a new medicine is
+  checked against the remembered list, export returns the stored
+  memories, forget removes them, and the explorer still answers with
+  the adapter down (FR-24).
+- AC-11: Photo to text: for the AC-4 strip-photo test set, the
+  chosen OCR path returns the correct brand in the top candidates
+  and the chatbot asks for confirmation before use; the open-source
+  OCR option is measured on the same set and the choice is recorded
+  with numbers.
+- AC-12: Chatbot flow: a two-medicine check started from a photo,
+  with the "any other tabs?" prompt answered yes and the second
+  medicine added by typed brand name, returns the correct combined
+  check in-chat; a single-medicine add never runs a check until the
+  user confirms there are no more.
 
 ## Milestones
 
@@ -360,6 +440,11 @@ Memory integration (added 2026-11-25, Arif's direction):
   report export (FR-13), demo mode (FR-14).
 - M5 — Demo hardening: Compose stack (FR-17), AC-1…AC-8 verified,
   investor demo script and cases frozen.
+- M6 — Chatbot + Gemini live + memory live + OCR: FR-26 (Gemini
+  live), FR-27 (memory live), FR-28 (photo to text), FR-29
+  (chatbot flow), FR-30 (testing/showcase deployments), FR-31
+  (open-source audit); AC-9…AC-12 verified on the testing
+  deployment before the showcase is replaced.
 
 ## Risks
 
@@ -380,6 +465,13 @@ Memory integration (added 2026-11-25, Arif's direction):
   sources, updatable without code changes.
 - R5: Photo identification can misread a strip. Mitigation: candidate
   match is always confirmed by the user before any use (FR-12).
+- R6: Gemini vision can misread a strip (same class as R5).
+  Mitigation: open-source OCR as a second path + user confirmation
+  before any use (FR-12, FR-28).
+- R7: Live memory stores a user's medicine list on a shared host.
+  Mitigation: Memory-layer-pro tenant scoping + privacy screening +
+  export/forget (FR-23, FR-27); the testing deployment uses a demo
+  tenant/identity only, and no real patient data.
 
 ## Open questions
 
@@ -415,3 +507,10 @@ stay marked draft per I4, which the demo states honestly.
 - Q8: After diabetes, which disease area is the expansion slide —
   hypertension or antibiotics? (Default: hypertension — same patients,
   same co-medicines, smallest dataset jump.)
+- Q9: Photo OCR engine — Gemini vision only, or open-source OCR as
+  the default with Gemini as the fallback? (Default: the FR-31
+  audit decides on measured accuracy; the spec does not pre-decide.)
+- Q10: Memory live tenant for the demo — a single shared demo
+  identity, or one tenant per demo user? (Default: a single demo
+  identity, as in mock mode; per-user tenants are a sellable-version
+  item.)

@@ -1,0 +1,30 @@
+{
+  "task": "AUDIT",
+  "gate": "audit-doc",
+  "kind": "command",
+  "attempt": "47017283-5459-46b8-b069-975577f9ec87",
+  "command": "test -f docs/open-source-audit.md",
+  "started_at": "2026-11-26T00:44:24.464Z",
+  "observed_at": "2026-11-26T00:44:35.124Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "df78642d379586bd8d4b033f453a9084f3b173fe",
+    "dirty": true
+  },
+  "source_hash": "9b9dc77a2da5d16d5def7df1580eef341c61408a4a44d123c4748edb872ba9c7",
+  "before_hash": "9b9dc77a2da5d16d5def7df1580eef341c61408a4a44d123c4748edb872ba9c7",
+  "config_hash": "e1d405558ef3c2975e5ea9001f612fe6454add5c083566e9f50e9bf6e0cfa8de",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "c9b7f2ed588c32aa0b42712e4b64ffc858d55b75609b8e2342990129edc591b4"
+}

@@ -10,7 +10,6 @@ never by the model.
 """
 from __future__ import annotations
 
-import os
 import re
 
 from .checker import check as run_check
@@ -65,32 +64,48 @@ def _extractive_answer(question: str, chunks: list[dict],
 
 
 def _gemini_answer(question: str, context_records: list[dict]) -> str | None:
-    """Gemini 2.5 Flash grounded generation; None on any failure."""
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not key:
+    """Gemini 2.5 Flash grounded generation; None on any failure.
+
+    FR-26: the free key is tried first; on a limit error (429) or a
+    server error (5xx) the paid fallback key is tried. An auth error
+    (401/403) never triggers the fallback."""
+    from .gemini import is_retryable_status, key_chain
+
+    keys = key_chain()
+    if not keys:
         return None
     try:
         import httpx
-        context = "\n".join(
-            f"[{r['record_id']}] {r['text']} (source: {r['source']})"
-            for r in context_records)
-        prompt = (
-            "You are RxDecode, an information explorer for qualified health "
-            "professionals. Answer ONLY from the records below. Cite record "
-            "ids like [gen_metformin] for every clinical claim. If the records "
-            "do not answer the question, reply with exactly: ABSTAIN\n\n"
-            f"Records:\n{context}\n\nQuestion: {question}")
-        r = httpx.post(
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            "gemini-2.5-flash:generateContent",
-            params={"key": key},
-            json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=30.0, trust_env=False)
-        r.raise_for_status()
-        text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        return None if text == "ABSTAIN" else text
     except Exception:
         return None
+    context = "\n".join(
+        f"[{r['record_id']}] {r['text']} (source: {r['source']})"
+        for r in context_records)
+    prompt = (
+        "You are RxDecode, an information explorer for qualified health "
+        "professionals. Answer ONLY from the records below. Cite record "
+        "ids like [gen_metformin] for every clinical claim. If the records "
+        "do not answer the question, reply with exactly: ABSTAIN\n\n"
+        f"Records:\n{context}\n\nQuestion: {question}")
+    for key in keys:
+        try:
+            r = httpx.post(
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                "gemini-2.5-flash:generateContent",
+                params={"key": key},
+                json={"contents": [{"parts": [{"text": prompt}]}]},
+                timeout=30.0, trust_env=False)
+            r.raise_for_status()
+            text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return None if text == "ABSTAIN" else text
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code if exc.response is not None else 0
+            if is_retryable_status(status):
+                continue  # try the fallback key
+            return None
+        except Exception:
+            return None
+    return None
 
 
 def _entity_tokens(dataset: Dataset) -> set[str]:
