@@ -1,0 +1,30 @@
+{
+  "task": "GEMINI",
+  "gate": "tests-GEMINI",
+  "kind": "command",
+  "attempt": "35cf00f2-0890-4dd4-b6b9-ace7e2291023",
+  "command": "python3 -m pytest tests/test_api.py tests/test_photo.py -q",
+  "started_at": "2026-11-26T04:37:19.439Z",
+  "observed_at": "2026-11-26T04:37:24.312Z",
+  "exit_code": 1,
+  "signal": null,
+  "stdout": "",
+  "stderr": "/usr/bin/python3: No module named pytest\n",
+  "failure": "command-failed",
+  "receipt": null,
+  "revision": {
+    "commit": "c648fc7b5e7fedc95f18c2a845695e55a0a5533a",
+    "dirty": true
+  },
+  "source_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+  "before_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+  "config_hash": "a7da1027e390f7327d956bb45422d9c47872e36a3392841ea1a5b03efb47e676",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "374f2f387edfd80210e7358a117cf3865e2bf6de42de94793d8fad32edf2850e"
+}

@@ -1,0 +1,30 @@
+{
+  "task": "GEMINI",
+  "gate": "tests-GEMINI",
+  "kind": "command",
+  "attempt": "ef9e10ac-0ca5-46da-9c0c-b6e844df2930",
+  "command": "python3 -m pytest tests/test_api.py tests/test_photo.py -q",
+  "started_at": "2026-11-26T04:38:16.780Z",
+  "observed_at": "2026-11-26T04:38:30.680Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": ".....................                                                    [100%]\n=============================== warnings summary ===============================\n../rxdecode-venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /home/hatch/workspace/rxdecode-venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n21 passed, 1 warning in 9.13s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "c648fc7b5e7fedc95f18c2a845695e55a0a5533a",
+    "dirty": true
+  },
+  "source_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+  "before_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+  "config_hash": "a7da1027e390f7327d956bb45422d9c47872e36a3392841ea1a5b03efb47e676",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+    "variables": {}
+  },
+  "hash": "a092dcaf6ff99ed7fd8709dbf1a18b3b13a6fabb8b4d52766c73e3638dd653b9"
+}

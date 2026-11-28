@@ -1,0 +1,13 @@
+{
+  "task": "AUDIT",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "e891675e-20d1-494d-9f63-aad41a8dc85e",
+  "human": "Arif",
+  "reason": "Arif reviewed the audit 2026-11-26 and approved it with one change: Gemini Flash is the primary OCR (handwriting accuracy on prescriptions, negligible cost), RapidOCR is the open-source fallback. Recorded as DECISION-ecede8e5 and reflected in docs/open-source-audit.md.",
+  "observed_at": "2026-11-26T04:36:36.658Z",
+  "source_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+  "config_hash": "d6052ee5cd671da219bec6a70926c086249f0661034800ec49ecbc6b325c4758",
+  "reviewed_proofs": "928bb94984d01acdf72ceb9ed03a0e8f5a5a35657c98d76a7ffd1f98d694e6f4",
+  "hash": "1fcac5fcd4749396fd5e9fc2ef80a6f161f5b919cb6b34b82e6e4838aefb37ae"
+}

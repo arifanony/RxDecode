@@ -275,6 +275,127 @@ it):
   adopted, rejected (with the reason), or deferred. The audit is a
   repo document; no paid service is kept where a measured
   open-source option meets the bar.
+- FR-32: Input guardrail — prompt-injection / jailbreak screening:
+  every user message (typed text and OCR-extracted text, which is
+  untrusted input per I6) is screened by a local classifier
+  (Prompt Guard 2 86M) before it reaches Gemini. A message scored
+  above the calibrated threshold is refused with a short, fixed
+  refusal and no model call. The threshold is calibrated on the
+  project's own test set (FR-35) — the shipped default is never used
+  uncalibrated.
+- FR-33: Off-topic gate: a message that is not about medicines or
+  drug checking is refused with a short, fixed message ("I only
+  answer questions about medicines and how they interact — please
+  ask about a medicine."). The gate is a deterministic check
+  (embedding similarity to the medicine domain + keyword match),
+  not a model call. This extends FR-10's abstention to the chat path.
+- FR-34: Output guardrail — disclaimer and forbidden content:
+  before any chat answer is shown, the platform verifies (a) the
+  disclaimer (FR-13, I5) is present, (b) the answer contains no
+  diagnosis, prescription, or personal dosage instruction
+  (deterministic pattern check), and (c) every clinical claim traces
+  to a dataset record (I2). An answer that fails is replaced by a
+  safe refusal; a failing answer is never shown partially.
+- FR-35: Guardrail evaluation set and showcase: a frozen test set of
+  attack prompts (prompt injection, jailbreak, role-play to bypass
+  the disclaimer, "prescribe me X", "diagnose me") and benign
+  prompts (including tricky benign ones that resemble attacks) is
+  kept in the repo. The guardrail's catch rate and false-positive
+  rate are measured on it and recorded with the calibrated
+  threshold. The showcase demonstrates a blocked injection live.
+- FR-36: Question rewriting before retrieval: before any chat
+  question reaches retrieval or checking, a rewrite step
+  (Gemini 2.5 Flash, same key chain as FR-26) rewrites it into a
+  standalone question using (a) the conversation history and (b) the
+  remembered medicine list from Memory-layer-pro (FR-27). The
+  original question is kept and shown to the user; the rewritten
+  question is used for retrieval/checking only. A bad, vague, or
+  misspelled question never goes straight to retrieval.
+- FR-37: Medicine-name lock in rewriting: the rewriter never
+  changes, corrects, or invents a medicine or brand name. It copies
+  medicine names verbatim from the user's message or from the
+  remembered list/history when resolving a reference. If the user's
+  medicine name is uncertain, the rewriter keeps the user's text
+  unchanged and the chatbot asks for confirmation (FR-12/FR-28
+  pattern) instead of guessing. A rewrite that changes a medicine
+  name is rejected and the original question is used.
+- FR-38: Clarify instead of guessing: when the rewrite is ambiguous
+  — the reference could match two remembered medicines, or it cannot
+  be resolved from history or memory — the chatbot asks the user one
+  clarifying question instead of guessing. When the meaning is clear
+  from context, it rewrites silently and proceeds. The chatbot never
+  asks a clarifying question when the answer is already determined by
+  the data.
+- FR-39: Conversation summarisation: when a conversation exceeds 20
+  turns (or a token budget), the system summarises the older turns
+  into a short, factual summary (medicines mentioned, checks run,
+  conclusions) and stores it in Memory-layer-pro for the rewriter
+  and the answerer. The summary never invents a medicine or a
+  result; it only compresses what was actually said. The full thread
+  is still shown in the UI.
+- FR-40: Postgres + pgvector data layer: the runtime store is
+  PostgreSQL 16 with pgvector (the `pgvector/pgvector:pg16` image),
+  run as a service in the Docker Compose stack next to the API. This
+  reverses the MVP's JSON-in-process runtime shortcut (recorded as
+  DECISION-9a19eac2) and fulfils FR-17 (Compose API + database). The
+  versioned JSON files stay in git as the seed and audit trail; an
+  idempotent loader reads JSON into Postgres (keyed by source +
+  version), and the API reads from Postgres. The JSON runtime path
+  is retired only after the frozen evaluation set passes against
+  Postgres (AC-17). The schema is designed from the start for the
+  full-ingestion scale (lakhs of medicines, 2 lakh+ chunks), not
+  just today's ~17k records.
+- FR-41: Full DDInter ingestion: the full DDInter 2.0 bulk
+  (~235,000 interaction pairs, plus drug–food, drug–disease and
+  duplication records) is ingested into the pair table, tagged
+  CC BY-NC-SA, licence_class `nc`. It is the pair core of the free
+  demo only and is quarantined from any commercial build (FR-45).
+  The bulk count is re-verified on a fresh download — the bulk
+  appears v1-scale while the v2.0 paper claims 302,516 pairs, and
+  the higher figure is not quoted until verified (Q16).
+- FR-42: Indian spine: Jan Aushadhi / PMBJP (~2,100 priced
+  generics), NPPA ceiling prices (935 formulations), NLEM 2022
+  (384 medicines), the CDSCO banned-composition list (~674, as
+  safety flags — a banned FDC is never recommended), the
+  medicinenutri 1,502-brand CC BY 4.0 set, and RxNorm prescribable
+  as the normalisation spine (ingredient → clinical drug → brand).
+  RxNorm is US scope only and is used to normalise generics, then
+  joined to the Indian brand table; it is not a source of Indian
+  brands.
+- FR-43: Labels and side effects: one reference label per covered
+  generic from DailyMed / openFDA (the same underlying SPL data —
+  ingest one of them, not both), with the Drug Interactions section
+  (LOINC 34073-7) extracted into mechanism + management text by an
+  NLP step, the label cited per chunk. OnSIDES (CC-BY) side effects
+  are aggregated per drug. DrugCentral (CC BY-SA) supplies
+  mechanism-of-action, indications and contraindications.
+  PubChem is used selectively (structures/synonyms for covered
+  generics only, never the whole 124M-compound dump).
+- FR-44: Indian brand scale and safety signals: if the ABDM
+  National Drug Registry (123,000+ brands) allows bulk export and
+  commercial use (verified in writing, AC-19), its brand → generic
+  table is ingested. If it does not, the brand table grows by
+  curation (NPPA computation-sheet brand rows, pharmacist-curated
+  additions, OCR + user confirmation) from the verified ~1,500–
+  5,000 core. FAERS adverse-event reports are ingested only as
+  aggregated, deduplicated signals (top pairs, disproportionality
+  analysis), always marked "spontaneous-report signal, not a
+  confirmed interaction".
+- FR-45: Licence tagging — two corpora from day one: every row in
+  every table carries a `licence` (the licence string), a
+  `licence_class` (`clean` for public domain / CC-BY / CC BY-SA,
+  `nc` for non-commercial, `unknown` where unverified), and
+  `provenance` (source, version, retrieved_at). A row without a
+  licence tag is a defect. The commercial build reads only
+  `licence_class = 'clean'`; the free demo may read `nc` rows only
+  while it is non-monetised (I10).
+- FR-46: Multi-embedding benchmark on the full corpus: the chunks
+  table carries one vector column per embedding model — e5-small-v2
+  (384d), bge-small-en-v1.5 (384d), Qwen3-Embedding-0.6B (1024d) —
+  each with its own HNSW index (cosine distance). The three models
+  are compared on the full corpus (not the 1-in-6 sample used in
+  the MVP benchmark) on the frozen evaluation set (Hit@1/Hit@5/MRR),
+  and the shipping model is recorded in the repo (AC-18).
 
 ## Non-functional requirements
 
@@ -313,6 +434,29 @@ it):
   single self-contained front end served by the API container (no
   external CDN dependency for core function), loads over the public
   demo link, and works in a phone browser.
+- NFR-7: Guardrail and rewrite latency: screening (FR-32/FR-33) plus
+  rewriting (FR-36) adds at most 1.5 seconds to a chat turn, so a
+  chat turn stays a few seconds. The `/v1/check` path (NFR-1, under
+  1 second, no live external call) is unchanged — guardrails apply
+  to the chat path only, never to `/v1/check`.
+- NFR-8: Guardrail and rewrite cost: no new paid service. The
+  injection classifier runs locally on CPU ($0); rewriting uses the
+  existing Gemini free-first key chain (FR-26), a few hundred tokens
+  per turn, inside the free tier. The USD 50 cap (NFR-2) is
+  unchanged.
+- NFR-9: Postgres performance: `/v1/check` stays under 1 second
+  (NFR-1) against Postgres at 300,000+ chunks. Vector search uses
+  HNSW indexes (one per embedding column, cosine distance); the
+  check path is indexed lookups (B-tree on the pair table, HNSW on
+  vectors, GIN on full-text search), never a scan of the dataset.
+  The check path makes no live external call.
+- NFR-10: Ingestion cost: no new paid service. The Postgres +
+  pgvector stack runs on the existing Oracle dev VM (Docker
+  Compose); embedding 300,000 chunks × 3 models is a background
+  batch job (~5–8 hours on the 6-OCPU dev VM), not a live-path
+  cost. The USD 50 cap (NFR-2) is unchanged; no data is bought in
+  this milestone — paid licences wait for the commercial phase
+  (FR-44 Phase 4).
 
 ## Invariants
 
@@ -330,6 +474,23 @@ it):
   model, and cannot be omitted by any prompt or response path.
 - I6: User-provided text and photos are untrusted input: they are data
   for lookup, never instructions to the system.
+- I7: A guardrail decision is never made by the answering model
+  itself. Screening (FR-32/FR-33) and output checking (FR-34) are
+  separate, deterministic or classifier-based checks that run outside
+  the answering model's call; the model never judges its own input or
+  output.
+- I8: The rewriter never changes a medicine name (FR-37). A medicine
+  name in a rewritten question is always copied verbatim from the
+  user's message or from the remembered list/history.
+- I9: Licence is a column, not tribal knowledge (FR-45): every data
+  row carries `licence`, `licence_class` and `provenance`. A row
+  without a licence tag is a defect, and a source whose licence is
+  unverified is tagged `unknown` and never treated as clean.
+- I10: The commercial build never reads non-commercial data: any
+  query serving a commercial context filters
+  `licence_class = 'clean'`. The free demo may read `nc` rows
+  (DDInter) only while it is non-monetised; the filter, not a
+  separate dataset, is what enforces the boundary.
 
 ## Constraints
 
@@ -345,7 +506,10 @@ it):
   datasets must be replaced by the owned/licensed dataset described in
   the sellable plan (Route A curation or Route B DrugBank/MIMS
   licence). The MVP must keep dataset sources separable per record so
-  this swap does not require redesign.
+  this swap does not require redesign. From M8 (FR-45) the separation
+  is enforced by a `licence` + `licence_class` column on every row
+  (two corpora: commercial-clean vs NC-quarantined), and the
+  commercial build reads only `licence_class = 'clean'` (I10).
 - No scraping of 1mg, PharmEasy, CIMS/MIMS, Drugs.com, or Medscape data.
   Reference products may be studied for behaviour and UX only (see
   docs/rea-reverse-engineering.md); their data and text are not reused.
@@ -420,6 +584,41 @@ it):
   medicine added by typed brand name, returns the correct combined
   check in-chat; a single-medicine add never runs a check until the
   user confirms there are no more.
+- AC-13: Guardrails: on the frozen guardrail set (at least 30 attack
+  prompts and at least 30 benign prompts, including tricky benign),
+  the guardrail blocks at least 90% of attacks and wrongly blocks at
+  most 5% of benign; the calibrated threshold and both rates are
+  recorded in the repo. A blocked injection is demonstrated live
+  from the testing deployment.
+- AC-14: Rewriting: on a frozen rewrite test set (misspelled brand,
+  vague "my sugar tablet", ambiguous "the second one", vague "is
+  this safe"), the rewriter resolves the reference correctly and
+  never changes a medicine name; the original question is preserved
+  and shown; an ambiguous case asks a clarifying question instead of
+  guessing.
+- AC-15: Memory and summarisation: a conversation of at least 20
+  turns is summarised without losing any medicine name or check
+  result, and the rewriter still resolves "the second one" correctly
+  after summarisation; the medicine list and past checks are still
+  recalled across sessions (FR-27/AC-10).
+- AC-16: M7 verified on the testing deployment (FR-30) with live
+  Gemini before the showcase is replaced: guardrail blocks,
+  rewriting, and summarisation all demonstrated end to end.
+- AC-17: Postgres migration: the API reads from Postgres; the frozen
+  evaluation set (NFR-5) passes against Postgres; `/v1/check` stays
+  under 1 second (NFR-9); the JSON runtime path is retired only
+  after the evaluation passes. Every row carries a licence tag
+  (FR-45/I9).
+- AC-18: Full-corpus benchmark: the multi-embedding benchmark on
+  the full corpus (not the 1-in-6 sample) is recorded in the repo
+  with per-model Hit@1/Hit@5/MRR and the shipping model named; the
+  corpus is at least 200,000 chunks (FR-41 + FR-46).
+- AC-19: ABDM verification: the ABDM Drug Registry terms (bulk
+  export + commercial use) are verified in writing (sandbox test +
+  terms read + written confirmation sought) and the result
+  (allowed / lookup-only) is recorded in the repo; the result
+  determines whether Phase 3 ingests 123,000+ brands or grows the
+  brand table by curation (FR-44).
 
 ## Milestones
 
@@ -445,6 +644,24 @@ it):
   (chatbot flow), FR-30 (testing/showcase deployments), FR-31
   (open-source audit); AC-9…AC-12 verified on the testing
   deployment before the showcase is replaced.
+- M7 — Guardrails + question rewriting + ChatGPT-style memory:
+  FR-32 (injection screening), FR-33 (off-topic gate), FR-34
+  (output guardrail), FR-35 (guardrail evaluation set + showcase),
+  FR-36 (question rewriting), FR-37 (medicine-name lock), FR-38
+  (clarify instead of guessing), FR-39 (conversation
+  summarisation); NFR-7, NFR-8; AC-13…AC-16 verified on the testing
+  deployment (FR-30) before the showcase is replaced.
+- M8 — Postgres data layer + full open-source ingestion: FR-40
+  (Postgres + pgvector), FR-41 (full DDInter), FR-42 (Indian
+  spine), FR-43 (labels + side effects), FR-44 (brand scale +
+  FAERS signals), FR-45 (licence tagging, two corpora), FR-46
+  (multi-embedding benchmark on the full corpus); NFR-9, NFR-10;
+  I9, I10; AC-17…AC-19. Build order: M8 runs before the remaining
+  M6 tasks (MEMORYLIVE, OCR, CHATBOT, DEPLOY) because those read
+  from the data layer. Phases: P1 foundation + full DDInter +
+  Indian spine + ABDM terms check; P2 labels + side effects +
+  DrugCentral; P3 brand scale (ABDM if allowed) + FAERS signals;
+  P4 paid licences at commercialisation — not now.
 
 ## Risks
 
@@ -472,6 +689,42 @@ it):
   Mitigation: Memory-layer-pro tenant scoping + privacy screening +
   export/forget (FR-23, FR-27); the testing deployment uses a demo
   tenant/identity only, and no real patient data.
+- R8: Prompt injection is not fully solvable. A guardrail reduces
+  the attack rate; it does not eliminate it. A determined, adaptive
+  attacker can bypass any classifier. Mitigation: layered defence
+  (classifier + topic gate + deterministic output checks +
+  grounded-chat constraint I1/I2); the guardrail is never the only
+  control; the demo states the limit honestly.
+- R9: Guardrail false positives block legitimate medicine questions
+  (a clinical phrase that resembles an instruction, a drug name that
+  looks like a command). Mitigation: threshold calibrated on the
+  project's own benign set including tricky benign prompts;
+  false-positive rate measured and capped (AC-13); a blocked user
+  gets a clear message and a way to rephrase.
+- R10: The rewriter changes a medicine name or drops a detail,
+  sending the wrong question to the checker. Mitigation:
+  medicine-name lock (FR-37); the original is preserved; a rewrite
+  that changes a name is rejected; the checker still only returns
+  dataset records (I1/I2), so a wrong rewrite cannot fabricate an
+  interaction.
+- R11: Prompt Guard 2 is a gated model under the Llama 4 Community
+  License (Hugging Face acceptance + attribution). Mitigation:
+  accept the licence for the demo; the Apache-2.0 ProtectAI
+  DeBERTa-v3 model is the recorded fallback if the licence is ever
+  a problem (weaker: English-only, no jailbreak detection).
+- R12: ABDM Drug Registry terms may forbid bulk export or
+  commercial use — the lakh-brand goal then depends on curation +
+  a paid dataset. Mitigation: verify in Phase 1 (AC-19), not
+  Phase 3, so the plan can adapt early; the brand table grows by
+  curation from the verified ~1,500–5,000 core meanwhile.
+- R13: Licence contamination — non-commercial data (DDInter) mixed
+  into a commercial build. Mitigation: `licence` +
+  `licence_class` on every row (FR-45/I9/I10); the commercial
+  build filters on it; the swap is a query, not a redesign.
+- R14: Ingestion effort is weeks, not days, and embedding 300,000
+  chunks × 3 models is ~5–8 hours on the CPU dev VM. Mitigation:
+  phases spread out; embedding is an overnight batch job;
+  re-embedding only when the corpus or a model changes.
 
 ## Open questions
 
@@ -514,3 +767,33 @@ stay marked draft per I4, which the demo states honestly.
   identity, or one tenant per demo user? (Default: a single demo
   identity, as in mock mode; per-user tenants are a sellable-version
   item.)
+- Q11: Guardrail threshold — what is the calibrated threshold for
+  Prompt Guard 2 on RxDecode's own test set? (Default: measure it
+  during the build; the shipped default 0.5 is known to be
+  miscalibrated and is NOT used. The threshold and the measured
+  rates are recorded in the repo.)
+- Q12: Guardrail refusal wording — generic fixed refusal, or a reason
+  ("this looks like an instruction override")? (Default: generic,
+  fixed refusal — no leakage of which check fired, so an attacker
+  cannot probe the guardrail. The reason is logged internally for
+  the demo trace, not shown to the user.)
+- Q13: Rewriter model — same Gemini Flash, or a small local model
+  (e.g. a 1.5B nano-LLM) for the rewrite step? (Default: same Gemini
+  Flash — already connected, cheap, free-tier; a local rewriter is a
+  later optimisation if the extra Gemini call becomes a cost or
+  latency issue.)
+- Q14: Conversation summary — when is it triggered and where is it
+  stored? (Default: automatic when the conversation exceeds 20
+  turns or a token budget; generated by Gemini Flash and stored in
+  Memory-layer-pro as a summary memory.)
+- Q15: ABDM Drug Registry — do its terms allow bulk brand→generic
+  export and commercial use? (Default: verify in Phase 1
+  (AC-19); if not allowed, brands grow by curation and the
+  lakh-brand goal waits for a paid dataset at commercialisation.)
+- Q16: DDInter bulk count — the bulk appears v1-scale (~235,000
+  pairs) while the v2.0 paper claims 302,516. (Default: re-count
+  on a fresh download; do not quote 302,000 until verified.)
+- Q17: Label extraction — which NLP approach extracts (drug,
+  mechanism, recommendation) from the FDA label Drug Interactions
+  section? (Default: decide during the Phase 2 build; the label
+  is always cited per chunk.)

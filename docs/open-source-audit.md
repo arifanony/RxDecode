@@ -20,7 +20,7 @@ open-source OCR in the stack.
 
 | Component | What RxDecode uses now | Available open-source options | Decision |
 |---|---|---|---|
-| OCR — primary, photo of strip/box | Gemini 2.5 Flash (closed) | RapidOCR 3.10.0 (Apache-2.0, PP-OCRv6 via ONNX); PaddleOCR 3.7.0 PP-OCRv6 (Apache-2.0 code + weights); PaddleOCR-VL 0.9B/1.6 (Apache-2.0) | ADOPT RapidOCR as primary OCR, with PaddleOCR (ONNX engine) as the same-model fallback. Validate on our own strip photos first; keep Gemini as fallback/verification, not primary. |
+| OCR — primary, photo of strip/box | Gemini 2.5 Flash (closed) | RapidOCR 3.10.0 (Apache-2.0, PP-OCRv6 via ONNX); PaddleOCR 3.7.0 PP-OCRv6 (Apache-2.0 code + weights); PaddleOCR-VL 0.9B/1.6 (Apache-2.0) | DECISION 2026-11-26 (Arif, overriding the audit's original order): Gemini 2.5 Flash is the PRIMARY OCR, RapidOCR is the fallback. Reason: the OCR must read handwritten prescriptions, and a vision model reads handwriting far better than printed-text OCR engines. Cost is negligible (~$0.0005 per full-HD phone photo, $0 on the free tier). RapidOCR stays as the one open-source fallback for when no Gemini key is connected. |
 | OCR — fallback / clean scans | Gemini 2.5 Flash | Tesseract 5.5.3/5.5.4 (Apache-2.0, `apt install tesseract-ocr`, ~10 MB, CPU-only) | ADOPT as a cheap second engine. Useful on clean flat box/label scans; do not use alone on photos. |
 | OCR — other engines | — | EasyOCR 1.7.2 (Apache-2.0); docTR 1.1.0 (Apache-2.0); Surya 2.5 (code Apache-2.0, weights modified OpenRAIL-M, free only under $5M funding/revenue); TrOCR (MIT, line recogniser only) | REJECT EasyOCR (stale Sep 2024, worst accuracy in tests). REJECT docTR as primary (accurate but ~6x slower than RapidOCR). DEFER Surya (licence threshold + GPU requirement). REJECT TrOCR as standalone OCR (no detection). |
 | OCR — page-level VLM readers | Gemini 2.5 Flash | PaddleOCR-VL-1.6 (Apache-2.0); olmOCR 2 7B (Apache-2.0); MinerU 4.0 (extra terms above 100M MAU / $20M/mo revenue); GOT-OCR2.0 (Apache-2.0); Qwen3-VL (Apache-2.0); SmolVLM2 / Moondream 2B (Apache-2.0) | DEFER all for the free-tier CPU MVP (GPU requirement and/or hallucination risk). PaddleOCR-VL is the first to revisit if a GPU host is ever funded. |
@@ -77,10 +77,13 @@ own photos.
 
 ## What this means for the build (M6)
 
-1. Add RapidOCR as the primary photo-to-text path and Tesseract as
-   a second engine (OCR task). Validate both on RxDecode's own
-   strip-photo test set (AC-4 set) before either replaces Gemini
-   vision; keep Gemini as fallback/verification.
+1. Gemini 2.5 Flash is the primary photo-to-text path (DECISION-ecede8e5,
+   Arif 2026-11-26 — handwriting accuracy on prescriptions, negligible
+   cost). Add RapidOCR as the open-source fallback and Tesseract as a
+   second engine (OCR task). Validate both on RxDecode's own
+   strip-photo test set (AC-4 set) and on handwritten prescriptions
+   before either replaces Gemini vision; the fallback runs when no
+   Gemini key is connected or the key is exhausted.
 2. Keep e5-small-v2, vector-only retrieval, Gemini free tier for
    chat, and the in-process vector store. Do not re-adopt hybrid or
    a reranker (measured and rejected).

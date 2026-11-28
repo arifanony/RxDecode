@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-11-25T01:22:11.878Z",
-    "updated_at": "2026-11-26T00:47:19.807Z"
+    "updated_at": "2026-11-26T05:15:44.833Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,24 +23,31 @@
     }
   },
   "lifecycle": {
-    "phase": "build",
+    "phase": "planning",
     "status": "active",
-    "active_task": "AUDIT",
+    "active_task": null,
     "blocker": null,
-    "next_action": "Run the task pre-flight."
+    "next_action": "Finish defining requirement-linked tasks, then run genesis plan check."
   },
   "commands": {},
   "workflow": {
     "type": "new-product",
     "started_at": "2026-11-25T01:22:17.482Z",
     "spec_check": {
-      "at": "2026-11-26T00:36:39.654Z",
-      "source_hash": "79928f776f1bbbab3ed45a8b04578c01a6307df2244d52c4ea940dec0af0f3c7",
+      "at": "2026-11-26T05:14:56.344Z",
+      "source_hash": "abd8eef1d04dcb2b49769819d80f7ccf77be72a0f0b0aabbd3767142098827e4",
       "requirements": [
         "AC-1",
         "AC-10",
         "AC-11",
         "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-18",
+        "AC-19",
         "AC-2",
         "AC-3",
         "AC-4",
@@ -74,30 +81,44 @@
         "FR-3",
         "FR-30",
         "FR-31",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-35",
+        "FR-36",
+        "FR-37",
+        "FR-38",
+        "FR-39",
         "FR-4",
+        "FR-40",
+        "FR-41",
+        "FR-42",
+        "FR-43",
+        "FR-44",
+        "FR-45",
+        "FR-46",
         "FR-5",
         "FR-6",
         "FR-7",
         "FR-8",
         "FR-9",
         "NFR-1",
+        "NFR-10",
         "NFR-2",
         "NFR-3",
         "NFR-4",
         "NFR-5",
-        "NFR-6"
+        "NFR-6",
+        "NFR-7",
+        "NFR-8",
+        "NFR-9"
       ]
     },
     "plan_check": {
-      "at": "2026-11-26T00:40:12.591Z",
-      "source_hash": "df85215c21ce2c00b65f2a99d10359adb324cc3c8e5528d5c63c3bdb68316a27"
+      "at": "2026-11-26T05:15:44.833Z",
+      "source_hash": "f733813110830b69f30e3995d13eacf4b61fcd779d8b318e37320419db38141a"
     },
-    "plan_approval": {
-      "human": "Arif",
-      "reason": "Arif approved the M6 plan (21 tasks covering 49 requirements) in chat on 2026-11-26",
-      "at": "2026-11-26T00:43:59.212Z",
-      "source_hash": "df85215c21ce2c00b65f2a99d10359adb324cc3c8e5528d5c63c3bdb68316a27"
-    }
+    "plan_approval": null
   },
   "artifacts": [
     {
@@ -110,6 +131,13 @@
         "AC-10",
         "AC-11",
         "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-18",
+        "AC-19",
         "AC-2",
         "AC-3",
         "AC-4",
@@ -143,25 +171,44 @@
         "FR-3",
         "FR-30",
         "FR-31",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-35",
+        "FR-36",
+        "FR-37",
+        "FR-38",
+        "FR-39",
         "FR-4",
+        "FR-40",
+        "FR-41",
+        "FR-42",
+        "FR-43",
+        "FR-44",
+        "FR-45",
+        "FR-46",
         "FR-5",
         "FR-6",
         "FR-7",
         "FR-8",
         "FR-9",
         "NFR-1",
+        "NFR-10",
         "NFR-2",
         "NFR-3",
         "NFR-4",
         "NFR-5",
-        "NFR-6"
+        "NFR-6",
+        "NFR-7",
+        "NFR-8",
+        "NFR-9"
       ],
-      "source_hash": "79928f776f1bbbab3ed45a8b04578c01a6307df2244d52c4ea940dec0af0f3c7",
+      "source_hash": "abd8eef1d04dcb2b49769819d80f7ccf77be72a0f0b0aabbd3767142098827e4",
       "approval": {
         "human": "Arif",
-        "reason": "Arif approved the M6 spec extension (FR-26 to FR-31, AC-9 to AC-12, NFR-6, M6) in chat on 2026-11-26",
-        "at": "2026-11-26T00:39:19.546Z",
-        "source_hash": "79928f776f1bbbab3ed45a8b04578c01a6307df2244d52c4ea940dec0af0f3c7"
+        "reason": "Arif approved the Postgres + full open-source ingestion plan in chat 2026-11-26 (message: 'Spec approved'): Postgres 16 + pgvector as the data layer, full DDInter + Indian spine + labels/side effects + ABDM brand scale, two-corpora licence tagging, multi-embedding benchmark on the full corpus, milestone M8 running before the remaining M6 tasks.",
+        "at": "2026-11-26T05:15:05.234Z",
+        "source_hash": "abd8eef1d04dcb2b49769819d80f7ccf77be72a0f0b0aabbd3767142098827e4"
       }
     }
   ],
@@ -227,6 +274,26 @@
       "recorded_at": "2026-11-25T03:01:08.112Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-ecede8e5",
+      "title": "OCR primary is Gemini Flash, RapidOCR is the fallback (handwriting)",
+      "text": "Arif 2026-11-26, on reviewing the FR-31 audit: the OCR must read handwritten prescriptions well, not just printed strips. Gemini 2.5 Flash is the primary photo-to-text path because a vision model reads handwriting (including messy handwritten prescriptions) far better than open-source OCR (RapidOCR/Tesseract are printed-text engines). Cost is negligible: about $0.0005 per full-HD phone photo, about 1,900-7,300 photos per $1, $0 on the Gemini free tier. RapidOCR stays as the one open-source fallback (per the audit) for when no Gemini key is connected or the key is exhausted. This reverses the audit's primary/fallback order (audit said RapidOCR primary, Gemini fallback) on handwriting grounds; the audit's finding that the gap is OCR and its adopt/reject/defer verdicts otherwise stand.",
+      "status": "accepted",
+      "source": null,
+      "recorded_at": "2026-11-26T04:35:44.077Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-9b616748",
+      "title": "Postgres + pgvector is the data layer; ingest all open-source drug data, paid only for commercial",
+      "text": "Arif 2026-11-26: go with Postgres + pgvector (it will work better). Long-term goal: ingest ALL available open-source medical data and APIs — every drug, every interaction, every disease — into RxDecode. Right now the dataset is ~17k records / ~17k chunks (7.76 MB); after full ingestion the corpus will be 2 lakh+ chunks, covering lakhs of Indian medicines and cross-disease interactions (neuro + diabetes + thyroid + cardiac + all others). Open-source data and APIs first; paid data/services only later, when the commercial view is taken up. The Postgres schema must be designed for this scale from the start (lakhs of medicines, 2 lakh+ chunks, multi-embedding columns), not just for today's 17k. This reverses the MVP JSON-in-process deviation (DECISION-9a19eac2) and fulfils FR-17 (Compose API + database).",
+      "status": "accepted",
+      "source": null,
+      "recorded_at": "2026-11-26T04:50:32.535Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -265,6 +332,15 @@
       "tags": [],
       "recorded_at": "2026-11-25T03:22:20.669Z",
       "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-b240e752",
+      "title": "M6 gates use bare python3 and need the venv bin dir in PATH",
+      "text": "The M6 task gates (GEMINI, MEMORYLIVE, OCR, CHATBOT, M6VERIFY) were created with bare 'python3 -m pytest ...' but system python3 has no pytest. The venv's python3 is a symlink to /usr/bin/python3, but invoking it via the venv bin dir makes it use the venv site-packages (pytest, numpy, redis, fastapi). Run gates with PATH prepended: PATH=/home/hatch/workspace/rxdecode-venv/bin:$PATH node genesis.mjs gate . <TASK>. The M7 tasks were created with the absolute venv python path and do not need this.",
+      "source": null,
+      "tags": [],
+      "recorded_at": "2026-11-26T04:38:46.817Z",
+      "paths": []
     }
   ],
   "tasks": [
@@ -287,9 +363,9 @@
           "status": "pass",
           "evidence": {
             "human": "Arif",
-            "reason": "Arif approved the M6 spec extension (FR-26 to FR-31, AC-9 to AC-12, NFR-6, M6) in chat on 2026-11-26",
-            "source_hash": "c4c79e21cc41bd3c4dbf69b4ad32e3f7b3f77d947cf125e0d614ff16e9cef7ce",
-            "observed_at": "2026-11-26T00:39:19.546Z"
+            "reason": "Arif approved the Postgres + full open-source ingestion plan in chat 2026-11-26 (message: 'Spec approved'): Postgres 16 + pgvector as the data layer, full DDInter + Indian spine + labels/side effects + ABDM brand scale, two-corpora licence tagging, multi-embedding benchmark on the full corpus, milestone M8 running before the remaining M6 tasks.",
+            "source_hash": "b2ce6e0d54b3002dbbd7bfa8049162a79de8166e2b85f730118d373201ac6257",
+            "observed_at": "2026-11-26T05:15:05.234Z"
           },
           "kind": "review"
         }
@@ -300,7 +376,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-25T01:22:17.482Z",
-      "updated_at": "2026-11-26T00:39:19.546Z"
+      "updated_at": "2026-11-26T05:15:05.234Z"
     },
     {
       "id": "DATA",
@@ -1485,7 +1561,7 @@
     {
       "id": "AUDIT",
       "outcome": "Open-source audit recorded in docs/open-source-audit.md covering OCR, embeddings and any paid or external service, with adopt, reject or defer per option",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -1504,11 +1580,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/AUDIT-audit-doc-47017283-5459-46b8-b069-975577f9ec87.json",
-            "hash": "c9b7f2ed588c32aa0b42712e4b64ffc858d55b75609b8e2342990129edc591b4",
-            "source_hash": "9b9dc77a2da5d16d5def7df1580eef341c61408a4a44d123c4748edb872ba9c7",
-            "config_hash": "e1d405558ef3c2975e5ea9001f612fe6454add5c083566e9f50e9bf6e0cfa8de",
-            "observed_at": "2026-11-26T00:44:35.124Z"
+            "path": ".genesis/evidence/AUDIT-audit-doc-59d46aa4-1034-448f-a0bd-69590417323a.json",
+            "hash": "42178e2d857162eedaa06858144ef81181ecd856c0f17ce1da81a207b709ace9",
+            "source_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+            "config_hash": "d6052ee5cd671da219bec6a70926c086249f0661034800ec49ecbc6b325c4758",
+            "observed_at": "2026-11-26T04:36:29.696Z"
           }
         },
         {
@@ -1516,8 +1592,14 @@
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/AUDIT-independent-review-e891675e-20d1-494d-9f63-aad41a8dc85e.json",
+            "hash": "1fcac5fcd4749396fd5e9fc2ef80a6f161f5b919cb6b34b82e6e4838aefb37ae",
+            "source_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+            "config_hash": "d6052ee5cd671da219bec6a70926c086249f0661034800ec49ecbc6b325c4758",
+            "observed_at": "2026-11-26T04:36:36.658Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -1526,7 +1608,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-26T00:39:22.411Z",
-      "updated_at": "2026-11-26T00:39:22.413Z",
+      "updated_at": "2026-11-26T04:36:40.124Z",
       "base_manifest": {
         ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
         "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
@@ -1576,7 +1658,7 @@
     {
       "id": "GEMINI",
       "outcome": "Gemini 2.5 Flash connected live to the deployed testing container for grounded chat and photo text extraction, free key first with paid key fallback",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -1593,8 +1675,14 @@
           "kind": "command",
           "command": "python3 -m pytest tests/test_api.py tests/test_photo.py -q",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/GEMINI-tests-GEMINI-ef9e10ac-0ca5-46da-9c0c-b6e844df2930.json",
+            "hash": "a092dcaf6ff99ed7fd8709dbf1a18b3b13a6fabb8b4d52766c73e3638dd653b9",
+            "source_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+            "config_hash": "a7da1027e390f7327d956bb45422d9c47872e36a3392841ea1a5b03efb47e676",
+            "observed_at": "2026-11-26T04:38:30.680Z"
+          }
         },
         {
           "id": "independent-review",
@@ -1607,16 +1695,65 @@
       ],
       "next_action": "Run the task pre-flight.",
       "blocker": null,
-      "notes": [],
+      "notes": [
+        "Code done 2026-11-26 (commit c648fc7): new rxdecode/gemini.py key chain; chat and vision try the free key first and the paid fallback on 429/5xx only, never on 401/403. 6 new fallback tests; full suite 52 passed, gate subset (test_api + test_photo) 21 passed. Live verification from the testing container rides with DEPLOY (AC-9)."
+      ],
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-26T00:39:24.947Z",
-      "updated_at": "2026-11-26T00:39:24.948Z"
+      "updated_at": "2026-11-26T00:51:52.944Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "README.md": "02b78fd47abc864266dc8721890740ba96828c63ca821e107e952060e8959534",
+        "SPEC.md": "24de6f1c446f4426e98c50c4c6157e089496c4f688b91f350351ade8cfeafaeb",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/demo-script.md": "24b3640169681e09fb8e69d94df4a5f3a0132d653aef5ce1cf2c9a5aef925a40",
+        "docs/open-source-audit.md": "c525bebc32e4c22d45258700ae798a93b1786770b14bbf1131857dc3d15cc88e",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "50dc940294ab736877cec95bdcef3462a3c743bb8b4477ce468f59bc53d8dd04",
+        "evaluation/benchmark_results.json": "b4ba70371d8406f0daab57c773881b75cd96f83692a206d831d52dc3851fb4fd",
+        "evaluation/benchmark_retrieval.py": "aa43ad3fb774201903ff80fa35eabe5161618b7d0a6500d8cfa33b03966f39d8",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "9da2f18f8bb752d73291e390c328c37c150c98920f117ad0cd0b2bad4b4ad971",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "c0081755d5608865fd3c14c18c8b14875111d90ec7265e59f1907ca7dd6eeb90",
+        "src/rxdecode/checker.py": "bff26cd8a3412edabeeb8b98f2bf48e82f487f22abe9327ded93ab80aea0dd03",
+        "src/rxdecode/data.py": "4aef59586e8d865d8ed9b13bd77be22f6f36d71e31a9e2c94bc9832753058a9d",
+        "src/rxdecode/gemini.py": "d7dd0e04639a1a4f088c3a5874fb9d4152bdf57a40ad61583216028c7af60c55",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "0324745b650f69c725b778b386fc34b094e7bac71de4d1313b3fc220c3714ebb",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "d749ab5021adf45204855a3bc22d899fa1f60c3c301107d3a25d6698794702c0",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "5c53bf28295c1e72524d0e2cfd9aad56e50b1e8b9bbf6873b943f94a73e59f54",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "MEMORYLIVE",
       "outcome": "RxDecode runs against a deployed Memory-layer-pro in live mode; medicine lists and past checks persist across sessions and a new medicine is checked against the remembered list",
-      "state": "queued",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -1651,7 +1788,54 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-11-26T00:39:27.467Z",
-      "updated_at": "2026-11-26T00:39:27.467Z"
+      "updated_at": "2026-11-26T00:39:27.467Z",
+      "base_manifest": {
+        ".gitignore": "af361747fb79e6f2ec08be809df7bc18969ffd752aa88271700250d5819fc22d",
+        "Dockerfile": "d07bc643a68dd77ab24f69876c59233fffba13295fd4bdd4ebc96a546e28315d",
+        "README.md": "02b78fd47abc864266dc8721890740ba96828c63ca821e107e952060e8959534",
+        "SPEC.md": "24de6f1c446f4426e98c50c4c6157e089496c4f688b91f350351ade8cfeafaeb",
+        "data/README.md": "51e4b5cffab0afe10325de42ca6f6b08fe6db7696e425c8c6a5e20c9c5bbab2c",
+        "data/brands.json": "942735c9254edec151d4887fb0d47333e86da53ad616caa48beece8ee23bbe22",
+        "data/build_catalogue.py": "65dc24eed10e6953c4511eb66a916bd5102579fe484bac91e4f57d4ca1522d97",
+        "data/build_interactions.py": "80dbdfadd2d9e5ac164bb793ca2721270cc30e5c5cb67876265fcbac4b681164",
+        "data/build_universe.py": "72e6713c4fd311b121308bf31c456e9b532b5c974ea94a84054ed37aef8b0ad4",
+        "data/catalogue.json": "cdcb3a65b741c9aebfa094ebfb1918b8af467659a9b223b9894dda36edb1497c",
+        "data/context_drugs.json": "7d3d56e481828c93cb07518385305026f1ecf6b8e8e8ecb823994fc7309c3fb5",
+        "data/interactions.json": "2cd71643c0c83053b309bf4389eda4d0ed96342f35271692d7368736f0125294",
+        "data/interactions_seed.json": "ac24a6afdbaf3f89e787234464150b773a4dba314d2654af22097a22454723e1",
+        "data/rxnorm_cache.json": "2f44de1dc39e3e35991f43a563f4a7d27e27c618d232fcd800ab4f524c0064d5",
+        "data/universe.json": "3bcef867817e11fd243e066b85d49feb0fa850e677437b87e0d6aa0cd2d41064",
+        "docker-compose.yml": "6db4d4d0fac575b9931d823e42f7b351e021e97234baf9c4e34c78d09b65fd57",
+        "docs/demo-script.md": "24b3640169681e09fb8e69d94df4a5f3a0132d653aef5ce1cf2c9a5aef925a40",
+        "docs/open-source-audit.md": "39b364fea63a58d4c80828ca40cc158bec0ccb9c9cce0383c19e9b605c138bcc",
+        "docs/rea-reverse-engineering.md": "7cb81a15fb47a93d312fff60ee22393d17eac3a2b06694b2c3da03b2c25fd045",
+        "docs/retrieval-benchmark.md": "50dc940294ab736877cec95bdcef3462a3c743bb8b4477ce468f59bc53d8dd04",
+        "evaluation/benchmark_results.json": "b4ba70371d8406f0daab57c773881b75cd96f83692a206d831d52dc3851fb4fd",
+        "evaluation/benchmark_retrieval.py": "aa43ad3fb774201903ff80fa35eabe5161618b7d0a6500d8cfa33b03966f39d8",
+        "evaluation/eval_set.json": "cddb57b0390647a3186de47278cf00b2c737ecee7cfdac1006075ed68ca041fa",
+        "evaluation/retrieval_config.json": "9da2f18f8bb752d73291e390c328c37c150c98920f117ad0cd0b2bad4b4ad971",
+        "evaluation/retrieval_eval.json": "4aa3dfe56ed7f66b3c6e016e38da9baa0136534f9a2c85e1525b9dc597f624b5",
+        "pyproject.toml": "1aa6d572c2fbc0fb6555efd3f2fc3286eb4c4f4064b5086651e1a51a4a90ac47",
+        "scripts/seed.py": "cf7ba891a82d10664058a28098100a40aa2a5f4e6627552ed2347fa080092e1d",
+        "src/rxdecode/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/rxdecode/api.py": "8f72499c178a2a15ec6509643cfc5ad5f2c4f726bb86335f17e136d539b8640a",
+        "src/rxdecode/chat.py": "c0081755d5608865fd3c14c18c8b14875111d90ec7265e59f1907ca7dd6eeb90",
+        "src/rxdecode/checker.py": "bff26cd8a3412edabeeb8b98f2bf48e82f487f22abe9327ded93ab80aea0dd03",
+        "src/rxdecode/data.py": "4aef59586e8d865d8ed9b13bd77be22f6f36d71e31a9e2c94bc9832753058a9d",
+        "src/rxdecode/gemini.py": "d7dd0e04639a1a4f088c3a5874fb9d4152bdf57a40ad61583216028c7af60c55",
+        "src/rxdecode/memory_client.py": "c7eecf606548a7d3b9ff5676587bbbae9647c8004a9869b8d6798dfecbc035aa",
+        "src/rxdecode/photo.py": "0324745b650f69c725b778b386fc34b094e7bac71de4d1313b3fc220c3714ebb",
+        "src/rxdecode/rag.py": "f5a74cff2c069e4da05d89efb7c00ea270b5e3c19cf63102000e9a4dca3932fe",
+        "tests/test_api.py": "d749ab5021adf45204855a3bc22d899fa1f60c3c301107d3a25d6698794702c0",
+        "tests/test_checker.py": "d7d622370606ca829c470f552c0502ae9eeace8ac2d60dd17385d6e7addaefb9",
+        "tests/test_data.py": "2507233c624b3a2b6fa121e608648b26ced3121852ee793638393211deceebd6",
+        "tests/test_eval.py": "8f4311c8bf578d509d709b85fefae078185a1922f1ba81607a033d96a5e66c16",
+        "tests/test_memory_integration.py": "793a9eb2e49afd8d324465e1bf1525e0e77b45e0bcee233daf26a1de03e10889",
+        "tests/test_photo.py": "5c53bf28295c1e72524d0e2cfd9aad56e50b1e8b9bbf6873b943f94a73e59f54",
+        "tests/test_rag.py": "8cacbf6918403a58e8425295393b86872e4ba2fde245fa5a9f60711284588ea8",
+        "tests/test_retrieval_benchmark.py": "f1024b39e12cbecbfd7ba45fed869d3b07606fc8047638507a56897944e050c9",
+        "web/index.html": "ac6ffb07238133f5ec6f1d5983624d3d51291dcda43c8628381960c28e0ae9b5"
+      }
     },
     {
       "id": "OCR",
@@ -1812,6 +1996,488 @@
       "limitations": [],
       "created_at": "2026-11-26T00:40:10.074Z",
       "updated_at": "2026-11-26T00:40:10.074Z"
+    },
+    {
+      "id": "GUARDSET",
+      "outcome": "Frozen guardrail evaluation set recorded in the repo (attack prompts + benign prompts incl. tricky benign), with the calibrated threshold and measured catch/false-positive rates",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-35"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "eval-set",
+          "kind": "command",
+          "command": "test -f tests/data/guardrail_eval.json",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T03:28:39.066Z",
+      "updated_at": "2026-11-26T03:28:39.067Z"
+    },
+    {
+      "id": "GUARDRAIL",
+      "outcome": "Prompt Guard 2 (86M) wired as a local in-app injection/jailbreak screen in src/rxdecode/guardrails.py; threshold calibrated on the frozen set; blocked messages get a fixed refusal with no model call",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-32",
+        "AC-13"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "guardrail-tests",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_guardrails.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T03:28:50.186Z",
+      "updated_at": "2026-11-26T03:28:50.186Z"
+    },
+    {
+      "id": "OFFTOPIC",
+      "outcome": "Deterministic off-topic gate (embedding similarity + keywords) and output guardrail (disclaimer present, no diagnosis/prescription/dosage, every claim cited) in the chat path; failing answers replaced by a safe refusal, never shown partially",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-33",
+        "FR-34"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "offtopic-tests",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_guardrails.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T03:28:52.776Z",
+      "updated_at": "2026-11-26T03:28:52.776Z"
+    },
+    {
+      "id": "REWRITE",
+      "outcome": "Question rewriting step (Gemini 2.5 Flash, same key chain) turns each chat question into a standalone question from history + remembered medicines; medicine-name lock enforced; ambiguous references ask one clarifying question instead of guessing",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-36",
+        "FR-37",
+        "FR-38",
+        "AC-14"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "rewrite-tests",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_rewrite.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T03:28:55.504Z",
+      "updated_at": "2026-11-26T03:28:55.504Z"
+    },
+    {
+      "id": "SUMMARY",
+      "outcome": "Rolling conversation summary: after 20 turns (or a token budget) older turns are summarised into a short factual summary stored in Memory-layer-pro for the rewriter and answerer; no medicine or result is lost",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-39",
+        "AC-15"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "summary-tests",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_summary.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T03:28:58.055Z",
+      "updated_at": "2026-11-26T03:28:58.056Z"
+    },
+    {
+      "id": "M7VERIFY",
+      "outcome": "M7 verified on the testing deployment (FR-30) with live Gemini before the showcase is replaced: guardrail blocks, rewriting, and summarisation demonstrated end to end",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "AC-16",
+        "NFR-7",
+        "NFR-8"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "full-suite",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T03:29:00.635Z",
+      "updated_at": "2026-11-26T03:29:00.635Z"
+    },
+    {
+      "id": "PGDATA",
+      "outcome": "Postgres 16 + pgvector runs in the Compose stack next to the API; schema migrations in db/migrations/; idempotent loader reads the versioned JSON into Postgres; the API reads from Postgres behind RXDECODE_DATA_MODE=postgres; every row carries licence + licence_class + provenance (FR-45); /v1/check stays under 1s (NFR-9).",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-40",
+        "FR-45",
+        "NFR-9"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_postgres.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:12.534Z",
+      "updated_at": "2026-11-26T05:15:12.534Z"
+    },
+    {
+      "id": "PGLOAD",
+      "outcome": "Full DDInter 2.0 bulk (~235k pairs + drug-food/drug-disease/duplication) ingested, tagged CC BY-NC-SA licence_class nc; Indian spine ingested (Jan Aushadhi ~2,100 generics, NPPA 935, NLEM 384, CDSCO banned ~674 as safety flags, medicinenutri 1,502 brands, RxNorm prescribable as the normalisation spine); bulk DDInter count re-verified on a fresh download.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-41",
+        "FR-42"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_ingestion.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:20.319Z",
+      "updated_at": "2026-11-26T05:15:20.320Z"
+    },
+    {
+      "id": "ABDMVERIFY",
+      "outcome": "ABDM National Drug Registry terms verified in writing: sandbox tested, portal terms read, written confirmation sought on bulk brand-to-generic export and commercial use; the result (allowed / lookup-only) recorded in docs/abdm-verification.md and it determines whether Phase 3 ingests 123,000+ brands or grows by curation.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-44",
+        "AC-19"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "test -f docs/abdm-verification.md",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:23.480Z",
+      "updated_at": "2026-11-26T05:15:23.481Z"
+    },
+    {
+      "id": "PGLABELS",
+      "outcome": "One reference label per covered generic from DailyMed/openFDA (one source, not both); Drug Interactions section (LOINC 34073-7) extracted into mechanism + management text with the label cited per chunk; OnSIDES side effects aggregated per drug; DrugCentral MoA/indications/contraindications ingested; PubChem used selectively for covered generics only.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-43"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_labels.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:26.668Z",
+      "updated_at": "2026-11-26T05:15:26.669Z"
+    },
+    {
+      "id": "PGBRANDS",
+      "outcome": "Brand scale: if ABDM allows bulk export, 123,000+ brands ingested; if not, the brand table grows by curation (NPPA computation-sheet brand rows, pharmacist-curated additions, OCR + user confirmation) from the verified core. FAERS ingested only as aggregated, deduplicated signals (top pairs, disproportionality analysis), always marked 'spontaneous-report signal, not a confirmed interaction'.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-44",
+        "FR-45"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest tests/test_brands.py -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:33.411Z",
+      "updated_at": "2026-11-26T05:15:33.412Z"
+    },
+    {
+      "id": "PGBENCH",
+      "outcome": "Multi-embedding benchmark on the FULL corpus: e5-small-v2 vs bge-small-en-v1.5 vs Qwen3-Embedding-0.6B, each in its own vector column with its own HNSW index, compared on the frozen evaluation set (Hit@1/Hit@5/MRR); the report is recorded in evaluation/retrieval_benchmark_full.json and the shipping model is named; corpus is at least 200,000 chunks.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "FR-46",
+        "AC-18"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "test -f evaluation/retrieval_benchmark_full.json",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:36.225Z",
+      "updated_at": "2026-11-26T05:15:36.234Z"
+    },
+    {
+      "id": "M8VERIFY",
+      "outcome": "M8 verified: the API reads from Postgres, the frozen evaluation set passes against Postgres, /v1/check stays under 1 second, the corpus is at least 200,000 chunks, every row carries a licence tag, the ABDM result is recorded, and no new paid service was added (USD 50 cap unchanged).",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "AC-17",
+        "AC-18",
+        "AC-19",
+        "NFR-9",
+        "NFR-10"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "executable",
+          "kind": "command",
+          "command": "/home/hatch/workspace/rxdecode-venv/bin/python -m pytest -q",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T05:15:39.191Z",
+      "updated_at": "2026-11-26T05:15:39.192Z"
     }
   ],
   "learning_proposals": [],
@@ -2121,6 +2787,51 @@
       "task": "DEMO",
       "human": "Marley",
       "reason": "Self-review against SPEC FR-17, AC-1..AC-8 (labelled self-review): full suite 45 passed, seed counts verified, keyless demo verified via live uvicorn boot, compose YAML validated; real docker compose up unrun in sandbox (no Docker daemon) - remains the one open check for his machine.",
+      "revision": null
+    },
+    {
+      "id": "4a08ce21-716f-474a-8c0a-7baf6a2398c5",
+      "at": "2026-11-26T04:36:11.122Z",
+      "action": "pause",
+      "task": "GEMINI",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "64cd6dd0-2b4a-4180-b0f3-b1353e7a4e5f",
+      "at": "2026-11-26T04:36:13.725Z",
+      "action": "resume",
+      "task": "AUDIT",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "e891675e-20d1-494d-9f63-aad41a8dc85e",
+      "at": "2026-11-26T04:36:36.658Z",
+      "action": "approve",
+      "task": "AUDIT",
+      "human": "Arif",
+      "reason": "Arif reviewed the audit 2026-11-26 and approved it with one change: Gemini Flash is the primary OCR (handwriting accuracy on prescriptions, negligible cost), RapidOCR is the open-source fallback. Recorded as DECISION-ecede8e5 and reflected in docs/open-source-audit.md.",
+      "revision": null
+    },
+    {
+      "id": "3912416d-79a1-4d31-9bad-ef5ec13f3072",
+      "at": "2026-11-26T04:37:14.304Z",
+      "action": "pause",
+      "task": "MEMORYLIVE",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "09b14c71-2ec9-44f4-858d-845ce10780bb",
+      "at": "2026-11-26T04:37:16.932Z",
+      "action": "resume",
+      "task": "GEMINI",
+      "human": null,
+      "reason": null,
       "revision": null
     }
   ],
@@ -2556,6 +3267,78 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-11-26T00:44:35.124Z"
+    },
+    {
+      "id": "59d46aa4-1034-448f-a0bd-69590417323a",
+      "task": "AUDIT",
+      "kind": "gate",
+      "command": "test -f docs/open-source-audit.md",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 5011,
+      "child_pid": 5506,
+      "started_at": "2026-11-26T04:36:24.442Z",
+      "status": "passed",
+      "before_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+      "config_hash": "d6052ee5cd671da219bec6a70926c086249f0661034800ec49ecbc6b325c4758",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-26T04:36:29.696Z"
+    },
+    {
+      "id": "35cf00f2-0890-4dd4-b6b9-ace7e2291023",
+      "task": "GEMINI",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_api.py tests/test_photo.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 8532,
+      "child_pid": 9001,
+      "started_at": "2026-11-26T04:37:19.439Z",
+      "status": "failed",
+      "before_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+      "config_hash": "a7da1027e390f7327d956bb45422d9c47872e36a3392841ea1a5b03efb47e676",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-11-26T04:37:24.312Z"
+    },
+    {
+      "id": "ef9e10ac-0ca5-46da-9c0c-b6e844df2930",
+      "task": "GEMINI",
+      "kind": "gate",
+      "command": "python3 -m pytest tests/test_api.py tests/test_photo.py -q",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 10056,
+      "child_pid": 10520,
+      "started_at": "2026-11-26T04:38:16.780Z",
+      "status": "passed",
+      "before_hash": "99d696169b4113e26443a62f1988594f770a51322b9668804158f44f992253a9",
+      "config_hash": "a7da1027e390f7327d956bb45422d9c47872e36a3392841ea1a5b03efb47e676",
+      "environment": {
+        "node": "v24.22.1",
+        "platform": "linux",
+        "arch": "x64",
+        "verifier": "cbdddbf25e5ed5f3406b93881ae54f64d11a8c54f0bfe177d19d9d9946a6a971",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-26T04:38:30.680Z"
     }
   ],
   "authorizations": [],
